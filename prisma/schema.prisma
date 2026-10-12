@@ -1,0 +1,138 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Category {
+  BREAD
+  ICE_CREAM
+  PIZZA
+  CAKE
+  MILKSHAKE
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  DELIVERED
+  CANCELLED
+}
+
+enum DeliveryMethod {
+  PICKUP
+  DELIVERY
+}
+
+model Product {
+  id          String      @id @default(cuid())
+  name        String
+  category    Category
+  price       Int         // in IDR (smallest unit, no decimals)
+  description String
+  imageUrl    String
+  isAvailable Boolean     @default(true)
+  isFeatured  Boolean     @default(false)
+  toppings    Topping[]
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Topping {
+  id         String      @id @default(cuid())
+  name       String
+  price      Int         // additional price in IDR
+  iconEmoji  String      @default("🍫")
+  product    Product     @relation(fields: [productId], references: [id])
+  productId  String
+  createdAt  DateTime    @default(now())
+}
+
+model Bundle {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  price       Int
+  imageUrl    String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Order {
+  id               String         @id @default(cuid())
+  customerName     String
+  customerWhatsapp String
+  deliveryMethod   DeliveryMethod
+  deliveryAddress  String?
+  orderNotes       String?
+  status           OrderStatus    @default(PENDING)
+  subtotal         Int
+  deliveryFee      Int            @default(0)
+  discountAmount   Int            @default(0)
+  totalAmount      Int
+  xenditInvoiceId  String?
+  xenditInvoiceUrl String?
+  promoCode        String?
+  items            OrderItem[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model OrderItem {
+  id               String   @id @default(cuid())
+  order            Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId          String
+  product          Product  @relation(fields: [productId], references: [id])
+  productId        String
+  quantity         Int
+  selectedToppings String[] // array of topping names
+  unitPrice        Int
+  createdAt        DateTime @default(now())
+}
+
+model CustomCakeOrder {
+  id             String         @id @default(cuid())
+  customerName   String
+  customerPhone  String
+  size           String         // "16cm" | "20cm" | "24cm"
+  flavor         String         // "Chocolate" | "Vanilla" | "Red Velvet" | "Cheese"
+  frosting       String         // "Whipped Cream" | "Buttercream" | "Ganache"
+  message        String?
+  pickupDate     DateTime
+  deliveryMethod DeliveryMethod
+  deliveryAddress String?
+  totalAmount    Int
+  xenditInvoiceId  String?
+  xenditInvoiceUrl String?
+  status         OrderStatus    @default(PENDING)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model DiscountCode {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  discountPercent Int      // e.g. 10 = 10%
+  isActive        Boolean  @default(true)
+  usageLimit      Int?
+  usageCount      Int      @default(0)
+  expiresAt       DateTime?
+  createdAt       DateTime @default(now())
+}
+
+model InstagramPost {
+  id        String   @id @default(cuid())
+  imageUrl  String
+  color     String?  @default("#F5F7FB")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
