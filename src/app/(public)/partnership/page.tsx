@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kemitraan B2B — FreeNow Bakery & Ice Cream Makassar",
     description: "Peluang kerja sama B2B dan Corporate Order dengan FreeNow Bakery Makassar.",
-    creator: "@official.freenow",
-    site: "@official.freenow",
+    creator: "@coffeehouselab",
+    site: "@coffeehouselab",
     images: ["/hero-section/Meta%20Data.png"],
   },
 };
@@ -45,15 +45,15 @@ const partnershipJsonLd = {
     url: "https://www.freenow-bakery.com",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Jl. Sunu Komp. Unhas No. 154",
-      addressLocality: "Makassar",
-      addressRegion: "Sulawesi Selatan",
+      streetAddress: "Jl. Cikini Raya No. 45",
+      addressLocality: "Menteng",
+      addressRegion: "Jakarta Pusat",
       addressCountry: "ID",
     },
   },
   areaServed: {
     "@type": "City",
-    name: "Makassar",
+    name: "Jakarta Pusat",
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -122,7 +122,7 @@ const PARTNERSHIP_TYPES = [
 ];
 
 export default function PartnershipPage() {
-  const waNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "628553215888";
+  const waNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890";
   
   return (
     <div className="pt-[72px] min-h-screen pb-20 md:pb-32" style={{ background: "#F5F7FB" }}>
@@ -205,7 +205,7 @@ export default function PartnershipPage() {
           </div>
           <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto relative z-10">
             <a 
-              href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo FreeNow! Saya ingin berdiskusi mengenai peluang kemitraan B2B.")}`}
+              href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Coffeehouse Lab! Saya ingin berdiskusi mengenai peluang kemitraan B2B.")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary flex items-center justify-center gap-2 px-8 py-3.5 shadow-md hover:shadow-lg transition-all"
@@ -213,7 +213,7 @@ export default function PartnershipPage() {
               <MessageCircle size={18} /> Chat WhatsApp
             </a>
             <a 
-              href="mailto:officialfreenow@gmail.com"
+              href="mailto:partner@coffeehouselab.com"
               className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-600 text-sm border border-white/20 transition-colors backdrop-blur-sm shadow-xs"
             >
               <Mail size={18} /> Kirim Proposal

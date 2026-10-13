@@ -5,7 +5,7 @@ import { Toaster } from "react-hot-toast";
 import CartProvider from "@/components/cart/CartProvider";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
 
-const SITE_URL = "https://www.freenow-bakery.com";
+const SITE_URL = "https://coffeehouselab.vercel.app";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -17,32 +17,28 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "FreeNow Bakery & Ice Cream #ToppingLebihBanyak | Makassar",
-    template: "%s | FreeNow Bakery & Ice Cream",
+    default: "Coffeehouse Lab | Specialty Coffee Roasters & Cafe Sanctuary",
+    template: "%s | Coffeehouse Lab",
   },
   description:
-    "Pesan Ice Cream, Roti, Pizza, Kue & Milkshake online di FreeNow Bakery & Ice Cream, Jl. Poros Sunu, Makassar. #ToppingLebihBanyak buka setiap hari 07.00 sampai 23.00 WITA.",
+    "Specialty coffee roastery, artisanal pour-over slow bar, espresso lab creations, and tranquil cafe sanctuaries by Coffeehouse Lab. Buka setiap hari 07.00 sampai 23.00 WIB.",
   keywords: [
-    "FreeNow",
-    "Bakery Makassar",
-    "Ice Cream Makassar",
-    "Es Krim Makassar",
-    "Toko Kue Makassar",
-    "Kue Ulang Tahun Makassar",
-    "Pesan Online Makassar",
-    "ToppingLebihBanyak",
-    "Topping Lebih Banyak",
-    "Pizza Makassar",
-    "Milkshake Makassar",
-    "Roti Makassar",
-    "Bakeri Jl Poros Sunu",
-    "Jajan Makassar",
-    "Dessert Makassar",
-    "FreeNow Official",
-    "Toko Kue Online Makassar",
+    "Coffeehouse Lab",
+    "Specialty Coffee Makassar",
+    "Coffee Roaster Makassar",
+    "Cafe Makassar",
+    "Pour Over Coffee",
+    "Espresso Bar",
+    "Cold Brew",
+    "Single Origin Coffee",
+    "Coffee Sanctuary",
+    "Biji Kopi Specialty",
+    "Cafe Terdekat Makassar",
+    "Tempat Ngopi Makassar",
+    "Artisanal Coffee",
   ],
-  authors: [{ name: "FreeNow Bakery & Ice Cream" }],
-  creator: "FreeNow Bakery & Ice Cream",
+  authors: [{ name: "Coffeehouse Lab" }],
+  creator: "Coffeehouse Lab",
   category: "food",
   alternates: {
     canonical: SITE_URL,
@@ -50,27 +46,35 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    siteName: "FreeNow Bakery & Ice Cream",
+    siteName: "Coffeehouse Lab",
     url: SITE_URL,
-    title: "FreeNow Bakery & Ice Cream #ToppingLebihBanyak",
+    title: "Coffeehouse Lab | Specialty Coffee Roasters & Cafe Sanctuary",
     description:
-      "Toko Kue & Es Krim Premium Makassar. Jl. Poros Sunu. Buka setiap hari 07.00 sampai 23.00 WITA.",
+      "Specialty coffee roastery, artisanal pour-over bars, and serene cafe sanctuaries. Buka setiap hari 07.00 sampai 23.00 WIB.",
     images: [
       {
         url: "/hero-section/Meta%20Data.png",
         width: 1200,
         height: 630,
-        alt: "FreeNow Bakery & Ice Cream — Toko Kue & Es Krim Premium Makassar",
+        alt: "Coffeehouse Lab — Specialty Coffee Roasters & Cafe Sanctuary",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FreeNow Bakery & Ice Cream #ToppingLebihBanyak",
-    description: "Toko Kue & Es Krim Premium Makassar. Jl. Poros Sunu. Buka setiap hari 07.00–23.00 WITA.",
-    creator: "@official.freenow",
-    site: "@official.freenow",
+    title: "Coffeehouse Lab | Specialty Coffee Roasters & Cafe Sanctuary",
+    description: "Specialty coffee roastery & cafe sanctuary. Buka setiap hari 07.00–23.00 WIB.",
+    creator: "@coffeehouselab",
+    site: "@coffeehouselab",
     images: ["/hero-section/Meta%20Data.png"],
+  },
+  icons: {
+    icon: [
+      { url: "/Logo/CoffehouseLab.jpg", sizes: "any" },
+      { url: "/Logo/CoffehouseLab.jpg", type: "image/jpeg" },
+    ],
+    shortcut: "/Logo/CoffehouseLab.jpg",
+    apple: "/Logo/CoffehouseLab.jpg",
   },
   robots: {
     index: true,
@@ -78,59 +82,57 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true },
   },
   other: {
-    "geo.region": "ID-SN",
-    "geo.placename": "Makassar",
-    "geo.position": "-5.126273;119.429121",
-    "ICBM": "-5.126273, 119.429121",
+    "geo.region": "ID-JK",
+    "geo.placename": "Jakarta Pusat",
+    "geo.position": "-6.1915;106.8335",
+    "ICBM": "-6.1915, 106.8335",
   },
 };
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Bakery",
+  "@type": "CafeOrCoffeeShop",
   "@id": `${SITE_URL}/#localbusiness`,
-  name: "FreeNow Bakery & Ice Cream",
-  alternateName: ["FreeNow", "FreeNow Bakery", "FreeNow Ice Cream"],
-  slogan: "Topping Lebih Banyak",
+  name: "Coffeehouse Lab",
+  alternateName: ["Coffeehouse Lab Roastery", "The Coffeehouse Lab"],
+  slogan: "Crafted with Precision. Roasted with Passion.",
   description:
-    "FreeNow Bakery & Ice Cream adalah toko kue dan es krim premium di Makassar yang menawarkan Ice Cream, Roti, Pizza, Kue, dan Milkshake dengan pilihan topping melimpah. Buka setiap hari pukul 07:00–23:00 WITA di Jl. Poros Sunu, Makassar.",
+    "Coffeehouse Lab adalah specialty coffee roastery dan kafe sanctuary di Jakarta Pusat yang menyajikan Single Origin Pour Over, Espresso Lab creations, Cold Brew Alchemy, dan artisanal pastries. Buka setiap hari pukul 07:00–23:00 WIB.",
   url: SITE_URL,
-  telephone: "+62" + (process.env.NEXT_PUBLIC_STORE_WHATSAPP || "628553215888"),
-  email: "officialfreenow@gmail.com",
+  telephone: "+62" + (process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890"),
+  email: "hello@coffeehouselab.com",
   foundingDate: "2020",
-  // Multiple images help AI & search engines understand the brand visually
   image: [
     `${SITE_URL}/hero-section/Meta%20Data.png`,
-    `${SITE_URL}/Logo/freenow.jpeg`,
+    `${SITE_URL}/Logo/CoffehouseLab.jpg`,
   ],
   logo: {
     "@type": "ImageObject",
-    url: `${SITE_URL}/Logo/freenow.jpeg`,
+    url: `${SITE_URL}/Logo/CoffehouseLab.jpg`,
     width: 512,
     height: 512,
   },
   menu: `${SITE_URL}/book`,
-  acceptsReservations: false,
-  paymentAccepted: "Cash, Transfer Bank, QRIS",
+  acceptsReservations: true,
+  paymentAccepted: "Cash, Transfer Bank, QRIS, Debit/Credit Card",
   currenciesAccepted: "IDR",
-  // Explicitly states which geographic area the business serves
   areaServed: {
     "@type": "City",
-    name: "Makassar",
-    sameAs: "https://www.wikidata.org/wiki/Q3932",
+    name: "Jakarta Pusat",
+    sameAs: "https://www.wikidata.org/wiki/Q10111",
   },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Jl. Sunu Komp. Unhas No. 154",
-    addressLocality: "Makassar",
-    addressRegion: "Sulawesi Selatan",
-    postalCode: "90231",
+    streetAddress: "Jl. Cikini Raya No. 45",
+    addressLocality: "Menteng",
+    addressRegion: "Jakarta Pusat",
+    postalCode: "10330",
     addressCountry: "ID",
   },
   geo: {
     "@type": "GeoCoordinates",
-    latitude: -5.126273,
-    longitude: 119.429121,
+    latitude: -6.1915,
+    longitude: 106.8335,
   },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -141,18 +143,16 @@ const localBusinessJsonLd = {
     opens: "07:00",
     closes: "23:00",
   },
-  priceRange: "Rp10.000–Rp150.000",
-  servesCuisine: ["Ice Cream", "Bakery", "Pizza", "Milkshake", "Kue", "Roti"],
-  hasMap: "https://www.google.com/maps/place/FreeNow+Bakery/@-5.126273,119.4265403,17z",
-  // Aggregate rating signals to AI that this is a reputable, rated business
+  priceRange: "Rp18.000–Rp85.000",
+  servesCuisine: ["Specialty Coffee", "Espresso", "Pour Over", "Cold Brew", "Artisanal Bakery"],
+  hasMap: "https://maps.google.com/?q=Jl.+Cikini+Raya+No.+45+Menteng+Jakarta+Pusat",
   aggregateRating: {
     "@type": "AggregateRating",
-    ratingValue: "4.8",
+    ratingValue: "4.9",
     bestRating: "5",
     worstRating: "1",
-    ratingCount: "120",
+    ratingCount: "240",
   },
-  // OrderAction tells AI that this site supports online ordering
   potentialAction: {
     "@type": "OrderAction",
     target: {
@@ -172,20 +172,20 @@ const localBusinessJsonLd = {
     },
   },
   sameAs: [
-    "https://www.instagram.com/freenowofficial",
-    "https://www.tiktok.com/@official.freenow",
-    "https://www.google.com/maps/place/FreeNow+Bakery/@-5.126273,119.4265403,17z",
+    "https://www.instagram.com/coffeehouselab",
+    "https://www.tiktok.com/@coffeehouselab",
+    "https://maps.google.com/?q=Jl.+Cikini+Raya+No.+45+Menteng+Jakarta+Pusat",
   ],
-  keywords: "es krim makassar, bakery makassar, pizza makassar, milkshake makassar, kue ulang tahun makassar, topping lebih banyak, freenow",
+  keywords: "specialty coffee jakarta pusat, roastery jakarta, cafe sanctuary menteng, coffeehouse lab, manual brew cikini",
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
-  name: "FreeNow Bakery & Ice Cream",
+  name: "Coffeehouse Lab",
   url: SITE_URL,
-  description: "Toko Kue & Es Krim Premium Makassar — #ToppingLebihBanyak",
+  description: "Specialty Coffee Roasters & Cafe Sanctuary — Coffeehouse Lab",
   inLanguage: "id-ID",
   publisher: { "@id": `${SITE_URL}/#localbusiness` },
   potentialAction: {
@@ -195,30 +195,29 @@ const websiteJsonLd = {
   },
 };
 
-// Organization schema — gives AI a standalone entity record for the brand
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
-  name: "FreeNow Bakery & Ice Cream",
+  name: "Coffeehouse Lab",
   url: SITE_URL,
   logo: {
     "@type": "ImageObject",
-    url: `${SITE_URL}/Logo/freenow.jpeg`,
+    url: `${SITE_URL}/Logo/CoffehouseLab.jpg`,
     width: 512,
     height: 512,
   },
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+62" + (process.env.NEXT_PUBLIC_STORE_WHATSAPP || "628553215888"),
-    contactType: "customer service",
-    availableLanguage: ["Indonesian"],
+    telephone: "+62" + (process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890"),
+    contactType: "customer concierge",
+    availableLanguage: ["Indonesian", "English"],
     contactOption: "TollFree",
     areaServed: "ID",
   },
   sameAs: [
-    "https://www.instagram.com/freenowofficial",
-    "https://www.tiktok.com/@official.freenow",
+    "https://www.instagram.com/coffeehouselab",
+    "https://www.tiktok.com/@coffeehouselab",
   ],
 };
 
@@ -243,7 +242,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col antialiased">
+      <body className="min-h-full flex flex-col antialiased bg-white text-[#3D3935]">
         <CartProvider>
           {children}
         </CartProvider>
@@ -254,16 +253,16 @@ export default function RootLayout({
             duration: 3000,
             className: "custom-toast",
             style: {
-              background: "#FFFFFA",
-              color: "#362321",
-              border: "1px solid rgba(200, 163, 110, 0.3)",
-              boxShadow: "0 8px 32px rgba(54, 35, 33, 0.12)",
+              background: "#FFFFFF",
+              color: "#3D3935",
+              border: "1px solid #EDEEEE",
+              boxShadow: "0 8px 32px rgba(0, 112, 66, 0.08)",
             },
             success: {
-              iconTheme: { primary: "#C8A36E", secondary: "#FFFFFA" },
+              iconTheme: { primary: "#007042", secondary: "#FFFFFF" },
             },
             error: {
-              iconTheme: { primary: "#A60A0C", secondary: "#FFFFFA" },
+              iconTheme: { primary: "#7A003C", secondary: "#FFFFFF" },
             },
           }}
         />

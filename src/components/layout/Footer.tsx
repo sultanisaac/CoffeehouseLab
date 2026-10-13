@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MessageCircle, MapPin, Clock, Phone, Mail } from "lucide-react";
+import { MessageCircle, MapPin, Clock, Mail } from "lucide-react";
 
 function TiktokIcon({ size = 18 }: { size?: number }) {
   return (
@@ -21,82 +21,89 @@ function InstagramIcon({ size = 18 }: { size?: number }) {
 }
 
 const footerLinks = [
-  { href: "/book", label: "Menu" },
-  { href: "/branches", label: "Cabang" },
+  { href: "/book", label: "Menu Book" },
+  { href: "/branches", label: "Cabang & Sanctuary" },
   { href: "/about", label: "Tentang Kami" },
   { href: "/contact", label: "Kontak" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/career", label: "Karir" },
-  { href: "/partnership", label: "Kemitraan" },
+  { href: "/faq", label: "FAQ Kopi" },
+  { href: "/career", label: "Karir Barista" },
+  { href: "/partnership", label: "Kemitraan B2B" },
 ];
 
 export default function Footer() {
-  const waNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "628553215888";
+  const waNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890";
 
   return (
     <footer
       id="main-footer"
+      className="border-b-[8px] border-[#382F2D]"
       style={{
-        background: "#362321",
-        color: "rgba(255,255,255,0.85)",
+        background: "#1E3932",
+        color: "rgba(255,255,255,0.9)",
       }}
     >
-      <div className="section-container pt-20 pb-16 md:pt-28 md:pb-20">
+      <div className="section-container pt-18 pb-14 md:pt-24 md:pb-18">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl overflow-hidden relative shadow-md">
-                <Image src="/Logo/freenow.jpeg" alt="FreeNow Bakery Logo" fill className="object-cover" />
+              <div className="w-12 h-12 rounded-full overflow-hidden relative shadow-md border border-white/20 flex-shrink-0 bg-white">
+                <Image
+                  src="/Logo/CoffehouseLab.jpg"
+                  alt="Coffeehouse Lab Logo"
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
               </div>
               <div>
-                <div className="font-700 text-white text-lg leading-tight">
-                  FreeNow
+                <div className="font-800 text-white text-xl leading-tight font-sans">
+                  Coffeehouse<span style={{ color: "#5CA61F" }}>Lab</span>
                 </div>
-                <div className="text-sm" style={{ color: "#C8A36E" }}>
-                  Bakery & Ice Cream
+                <div className="text-xs uppercase tracking-wider" style={{ color: "#D2A049" }}>
+                  Roastery & Artisanal Sanctuary
                 </div>
               </div>
             </div>
-            <p className="text-sm leading-relaxed mb-5" style={{ color: "rgba(255,255,255,0.65)" }}>
-              Ice Cream · Tea · Coffee · Bakery<br />
-              #ToppingLebihBanyak 🍦
+            <p className="text-sm leading-relaxed mb-6" style={{ color: "rgba(255,255,255,0.72)" }}>
+              Specialty Coffee · Pour Over · Espresso Lab · Artisanal Pastry<br />
+              <strong className="text-white font-600">Crafted with Precision. Roasted with Passion.</strong>
               <br />
-              <span className="text-xs mt-2 block" style={{ color: "rgba(255,255,255,0.4)" }}>
-                Made with ❤️ in Makassar
+              <span className="text-xs mt-2 block" style={{ color: "rgba(255,255,255,0.45)" }}>
+                Third Place Coffee Sanctuary in Jakarta Pusat
               </span>
             </p>
             {/* Socials */}
             <div className="flex items-center gap-3">
               <a
-                href="https://www.instagram.com/freenowofficial"
+                href="https://www.instagram.com/coffeehouselab"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-110"
-                style={{ background: "rgba(200,163,110,0.15)" }}
-                aria-label="Instagram FreeNow"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:bg-[#007042]"
+                style={{ background: "rgba(255,255,255,0.1)", color: "#FFFFFF" }}
+                aria-label="Instagram Coffeehouse Lab"
                 id="footer-instagram-link"
               >
                 <InstagramIcon size={18} />
               </a>
               <a
-                href={`https://wa.me/${waNumber}`}
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Coffeehouse Lab! Saya ingin bertanya seputar produk & reservasi meja 😊")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-110"
-                style={{ background: "rgba(200,163,110,0.15)" }}
-                aria-label="WhatsApp FreeNow"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:bg-[#007042]"
+                style={{ background: "rgba(255,255,255,0.1)", color: "#D2A049" }}
+                aria-label="WhatsApp Coffeehouse Lab"
                 id="footer-whatsapp-link"
               >
-                <MessageCircle size={18} style={{ color: "#C8A36E" }} />
+                <MessageCircle size={18} />
               </a>
               <a
-                href="https://www.tiktok.com/@official.freenow"
+                href="https://www.tiktok.com/@coffeehouselab"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-110"
-                style={{ background: "rgba(200,163,110,0.15)" }}
-                aria-label="TikTok FreeNow"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:bg-[#007042]"
+                style={{ background: "rgba(255,255,255,0.1)", color: "#FFFFFF" }}
+                aria-label="TikTok Coffeehouse Lab"
                 id="footer-tiktok-link"
               >
                 <TiktokIcon size={18} />
@@ -107,18 +114,18 @@ export default function Footer() {
           {/* Navigation */}
           <div>
             <h3
-              className="font-600 text-sm uppercase tracking-wider mb-6"
-              style={{ color: "#C8A36E" }}
+              className="font-700 text-xs uppercase tracking-widest mb-6"
+              style={{ color: "#D2A049" }}
             >
-              Halaman
+              Navigasi Halaman
             </h3>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3.5">
               {footerLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   className="text-sm transition-colors hover:text-white"
-                  style={{ color: "rgba(255,255,255,0.65)" }}
+                  style={{ color: "rgba(255,255,255,0.72)" }}
                 >
                   {link.label}
                 </Link>
@@ -126,56 +133,54 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Contact */}
+          {/* Contact & Sanctuary */}
           <div>
             <h3
-              className="font-600 text-sm uppercase tracking-wider mb-6"
-              style={{ color: "#C8A36E" }}
+              className="font-700 text-xs uppercase tracking-widest mb-6"
+              style={{ color: "#D2A049" }}
             >
-              Info Toko
+              Info Roastery & Sanctuary
             </h3>
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-4">
               <div className="flex items-start gap-3">
-                <MapPin size={16} style={{ color: "#C8A36E", flexShrink: 0, marginTop: "2px" }} />
+                <MapPin size={17} style={{ color: "#5CA61F", flexShrink: 0, marginTop: "2px" }} />
                 <a 
-                  href="https://www.google.com/maps/place/FreeNow+Bakery/@-5.126273,119.4265403,17z/data=!3m1!4b1!4m6!3m5!1s0x2dbefd0000bd8501:0xb3d219cdb807ac1e!8m2!3d-5.126273!4d119.4291206!16s%2Fg%2F11ms089gjs?entry=ttu&g_ep=EgoyMDI2MDkwMS4wIKXMDSoASAFQAw%3D%3D"
+                  href="https://maps.google.com/?q=Jl.+Cikini+Raya+No.+45+Menteng+Jakarta+Pusat"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm transition-colors hover:text-white" 
-                  style={{ color: "rgba(255,255,255,0.65)" }}
+                  className="text-sm transition-colors hover:text-white leading-relaxed" 
+                  style={{ color: "rgba(255,255,255,0.72)" }}
                 >
-                  Jl. Sunu Komp. Unhas No. 154, Makassar,<br />
-                  Sulawesi Selatan, Indonesia
+                  Jl. Cikini Raya No. 45, Menteng, Jakarta Pusat,<br />
+                  DKI Jakarta 10330, Indonesia
                 </a>
               </div>
               <div className="flex items-center gap-3">
-                <Clock size={16} style={{ color: "#C8A36E", flexShrink: 0 }} />
-                <span className="text-sm" style={{ color: "rgba(255,255,255,0.65)" }}>
-                  Setiap hari, 07.00 sampai 23.00 WITA
+                <Clock size={17} style={{ color: "#5CA61F", flexShrink: 0 }} />
+                <span className="text-sm" style={{ color: "rgba(255,255,255,0.72)" }}>
+                  Setiap hari, 07.00 – 23.00 WIB
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <MessageCircle size={16} style={{ color: "#C8A36E", flexShrink: 0 }} />
+                <MessageCircle size={17} style={{ color: "#5CA61F", flexShrink: 0 }} />
                 <a
-                  href={`https://wa.me/${waNumber}`}
+                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Coffeehouse Lab! Saya ingin bertanya seputar produk & reservasi meja 😊")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm transition-colors hover:text-white"
-                  style={{ color: "rgba(255,255,255,0.65)" }}
+                  style={{ color: "rgba(255,255,255,0.72)" }}
                 >
-                  +{waNumber}
+                  +{waNumber} (Concierge)
                 </a>
               </div>
               <div className="flex items-center gap-3">
-                <Mail size={16} style={{ color: "#C8A36E", flexShrink: 0 }} />
+                <Mail size={17} style={{ color: "#5CA61F", flexShrink: 0 }} />
                 <a
-                  href="mailto:officialfreenow@gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:hello@coffeehouselab.com"
                   className="text-sm transition-colors hover:text-white"
-                  style={{ color: "rgba(255,255,255,0.65)" }}
+                  style={{ color: "rgba(255,255,255,0.72)" }}
                 >
-                  officialfreenow@gmail.com
+                  hello@coffeehouselab.com
                 </a>
               </div>
             </div>
@@ -184,17 +189,18 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div
-          className="flex flex-col md:flex-row items-center justify-between gap-3 mt-16 pt-8"
-          style={{ borderTop: "1px solid rgba(200,163,110,0.15)" }}
+          className="flex flex-col md:flex-row items-center justify-between gap-3 mt-14 pt-8"
+          style={{ borderTop: "1px solid rgba(255,255,255,0.12)" }}
         >
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>
-            © {new Date().getFullYear()} FreeNow Bakery & Ice Cream. All rights reserved.
+          <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
+            © {new Date().getFullYear()} Coffeehouse Lab. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/terms" className="text-xs transition-colors hover:text-white" style={{ color: "rgba(255,255,255,0.4)" }}>
-              Syarat Ketentuan
+            <Link href="/terms" className="text-xs transition-colors hover:text-white" style={{ color: "rgba(255,255,255,0.5)" }}>
+              Syarat & Ketentuan
             </Link>
-            <Link href="/privacy" className="text-xs transition-colors hover:text-white" style={{ color: "rgba(255,255,255,0.4)" }}>
+            <span style={{ color: "rgba(255,255,255,0.2)" }}>|</span>
+            <Link href="/privacy" className="text-xs transition-colors hover:text-white" style={{ color: "rgba(255,255,255,0.5)" }}>
               Kebijakan Privasi
             </Link>
           </div>

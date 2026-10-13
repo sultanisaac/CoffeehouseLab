@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FAQ — Pertanyaan Umum FreeNow Bakery & Ice Cream Makassar",
     description: "Jawaban pertanyaan seputar jam buka, cabang, harga menu, dan topping berlimpah.",
-    creator: "@official.freenow",
-    site: "@official.freenow",
+    creator: "@coffeehouselab",
+    site: "@coffeehouselab",
     images: ["/hero-section/Meta%20Data.png"],
   },
 };
@@ -43,18 +43,18 @@ const faqJsonLd = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Apa jam buka FreeNow Bakery & Ice Cream?",
+      name: "Apa jam buka Coffeehouse Lab?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Seluruh outlet FreeNow Bakery & Ice Cream buka setiap hari mulai pukul 07.00 hingga 23.00 WITA, termasuk hari libur nasional dan akhir pekan.",
+        text: "Sanctuary Coffeehouse Lab buka setiap hari mulai pukul 07.00 hingga 23.00 WIB, termasuk hari libur nasional dan akhir pekan.",
       },
     },
     {
       "@type": "Question",
-      name: "Di mana saja lokasi cabang FreeNow di Makassar?",
+      name: "Di mana lokasi roastery & sanctuary Coffeehouse Lab?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "FreeNow memiliki beberapa outlet di Makassar: Cabang Pusat Sunu (Jl. Poros Sunu), Cabang Kewargaan (Kec. Rappocini), Cabang Perintis Kemerdekaan (dekat Kampus UNHAS Tamalanrea), dan Cabang Hertasning. Detail alamat dan rute maps dapat dilihat di freenow-bakery.com/branches.",
+        text: "Coffeehouse Lab berlokasi di Jl. Cikini Raya No. 45, Menteng, Jakarta Pusat. Detail alamat dan rute maps dapat dilihat di halaman Kontak atau Cabang.",
       },
     },
     {
@@ -120,7 +120,7 @@ const faqBreadcrumbJsonLd = {
 };
 
 export default function FAQPage() {
-  const waNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "628553215888";
+  const waNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890";
 
   return (
     <div className="pt-[72px] min-h-screen pb-20 md:pb-32" style={{ background: "#F5F7FB" }}>
@@ -172,7 +172,7 @@ export default function FAQPage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo FreeNow! Saya ingin bertanya mengenai...")}`}
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Coffeehouse Lab! Saya ingin bertanya mengenai...")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary w-full sm:w-auto px-6 py-3 justify-center"

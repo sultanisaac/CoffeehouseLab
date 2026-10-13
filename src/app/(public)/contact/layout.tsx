@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami",
-  description: "Ada pertanyaan atau pesanan khusus? Hubungi tim FreeNow Bakery & Ice Cream Makassar. Temukan lokasi toko kami di Jl. Poros Sunu.",
+  description: "Ada pertanyaan atau pesanan khusus? Hubungi tim Coffeehouse Lab. Temukan lokasi roastery & sanctuary kami di Menteng, Jakarta Pusat.",
   openGraph: {
-    title: "Kontak - FreeNow Bakery & Ice Cream",
-    description: "Hubungi tim FreeNow Bakery & Ice Cream Makassar.",
-    url: "https://freenow-bakeryicecream.vercel.app/contact",
+    title: "Kontak - Coffeehouse Lab",
+    description: "Hubungi tim Coffeehouse Lab Roastery & Cafe Sanctuary Jakarta Pusat.",
+    url: "https://www.coffeehouselab.com/contact",
   },
   alternates: {
     canonical: "/contact",

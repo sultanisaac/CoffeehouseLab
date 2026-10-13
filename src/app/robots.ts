@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: "https://www.freenow-bakery.com/sitemap.xml",
-    host: "https://www.freenow-bakery.com",
+    sitemap: "https://coffeehouselab.vercel.app/sitemap.xml",
+    host: "https://coffeehouselab.vercel.app",
   };
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
 import EventSection from "@/components/home/EventSection";
 import AboutSnippet from "@/components/home/AboutSnippet";
+import RoastSpectrum from "@/components/home/RoastSpectrum";
 import FeaturedMenu from "@/components/home/FeaturedMenu";
 import Testimonials from "@/components/home/Testimonials";
 import InstagramGrid from "@/components/home/InstagramGrid";
@@ -9,39 +10,36 @@ import VisitUs from "@/components/home/VisitUs";
 import { getAllTestimonials } from "@/lib/redis";
 
 export const metadata: Metadata = {
-  title: "FreeNow Bakery & Ice Cream #ToppingLebihBanyak | Makassar",
+  title: "Coffeehouse Lab | Specialty Coffee Roasters & Artisanal Cafe Sanctuary",
   description:
-    "Toko Kue, Es Krim, Roti, Pizza & Milkshake Premium di Makassar dengan #ToppingLebihBanyak. Buka setiap hari 07.00–23.00 WITA. Pesan & kunjungi outlet terdekat!",
+    "Specialty coffee roastery in Central Jakarta featuring curated Single Origin beans, Espresso Lab, Cold Brew Alchemy, precision roast profiles, and a serene sanctuary. Open daily 07:00 AM – 11:00 PM WIB.",
   keywords: [
-    "FreeNow",
-    "FreeNow Bakery",
-    "FreeNow Ice Cream",
-    "Bakery Makassar",
-    "Toko Kue Makassar",
-    "Ice Cream Makassar",
-    "Es Krim Makassar",
-    "#ToppingLebihBanyak",
-    "Roti Makassar",
-    "Pizza Makassar",
-    "Milkshake Makassar",
-    "Kuliner Makassar",
-    "Toko Roti Terdekat Makassar",
+    "Coffeehouse Lab",
+    "Specialty Coffee Central Jakarta",
+    "Coffee Roaster Jakarta",
+    "Single Origin Coffee",
+    "Pour Over V60",
+    "Cold Brew Jakarta",
+    "Espresso Bar",
+    "Menteng Cafe Sanctuary",
+    "Artisanal Coffee",
+    "Gayo Toraja Coffee Beans",
   ],
-  alternates: { canonical: "https://www.freenow-bakery.com" },
+  alternates: { canonical: "https://www.coffeehouselab.com" },
   openGraph: {
-    title: "FreeNow Bakery & Ice Cream #ToppingLebihBanyak | Makassar",
-    description: "Toko Kue & Es Krim Premium Makassar. Buka setiap hari 07.00–23.00 WITA dengan pilihan topping berlimpah.",
-    url: "https://www.freenow-bakery.com",
+    title: "Coffeehouse Lab | Specialty Coffee Roasters & Artisanal Cafe Sanctuary",
+    description: "Specialty coffee roastery & cafe sanctuary in Central Jakarta. Curated single origin, espresso lab, and an authentic coffee ritual.",
+    url: "https://www.coffeehouselab.com",
     type: "website",
-    locale: "id_ID",
-    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "FreeNow Bakery & Ice Cream Makassar" }],
+    locale: "en_US",
+    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "Coffeehouse Lab Central Jakarta" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FreeNow Bakery & Ice Cream #ToppingLebihBanyak | Makassar",
-    description: "Toko Kue & Es Krim Premium Makassar. Buka setiap hari 07.00–23.00 WITA.",
-    creator: "@official.freenow",
-    site: "@official.freenow",
+    title: "Coffeehouse Lab | Specialty Coffee Roasters & Artisanal Cafe Sanctuary",
+    description: "Specialty coffee roastery & cafe sanctuary in Central Jakarta. Open daily 07:00 AM – 11:00 PM WIB.",
+    creator: "@coffeehouselab",
+    site: "@coffeehouselab",
     images: ["/hero-section/Meta%20Data.png"],
   },
 };
@@ -53,8 +51,8 @@ const homeBreadcrumbJsonLd = {
     {
       "@type": "ListItem",
       position: 1,
-      name: "Beranda",
-      item: "https://www.freenow-bakery.com",
+      name: "Home",
+      item: "https://www.coffeehouselab.com",
     },
   ],
 };
@@ -71,6 +69,7 @@ export default async function HomePage() {
       <HeroSection />
       <EventSection />
       <AboutSnippet />
+      <RoastSpectrum />
       <FeaturedMenu />
       <Testimonials testimonials={testimonials} />
       <InstagramGrid />

@@ -46,6 +46,85 @@ export function slugifyBranchName(name: string): string {
     .replace(/-+/g, "-");
 }
 
+export const DEFAULT_SANCTUARIES: BranchConfig[] = [
+  {
+    id: "flagship-lab",
+    slug: "flagship-lab",
+    name: "Flagship Lab & Roastery",
+    color: "#007042",
+    address: "Jl. Cikini Raya No. 45, Menteng, Jakarta Pusat",
+    city: "Central Jakarta",
+    phone: "6281234567890",
+    imageUrl: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&auto=format&fit=crop&q=80",
+    googleMapsUrl: "https://maps.google.com/?q=Jl.+Cikini+Raya+No.+45+Jakarta+Pusat",
+    openingHours: "07:00 – 23:00 WIB",
+    facilities: ["Slow Pour-Over Bar", "Micro-Batch Roastery", "Fiber Wi-Fi & Workspaces", "Pet-Friendly Garden", "Quiet Meeting Room"],
+    status: "ACTIVE",
+    description: "Our flagship roastery sanctuary. Experience daily slow bar pour-overs, SCA cupping profiles, and serene ambient workspaces in the heart of Menteng.",
+    specialHighlight: {
+      title: "Live Micro-Batch Roasting & Cupping Bar",
+      badge: "Flagship Specialty",
+      description: "Watch our master roasters dial in origin curves every morning, with complimentary single-origin cupping flights at our dedicated slow bar.",
+      imageUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1000&auto=format&fit=crop&q=80",
+    },
+    galleryImages: [
+      "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1000&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&auto=format&fit=crop&q=80",
+    ],
+  },
+  {
+    id: "reserve-sanctuary",
+    slug: "reserve-sanctuary",
+    name: "Reserve Coffee Sanctuary",
+    color: "#D2A049",
+    address: "Jl. Senopati No. 88, Kebayoran Baru, Jakarta Selatan",
+    city: "South Jakarta",
+    phone: "6281234567890",
+    imageUrl: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&auto=format&fit=crop&q=80",
+    googleMapsUrl: "https://maps.google.com/?q=Jl.+Senopati+No.+88+Jakarta",
+    openingHours: "07:00 – 23:00 WIB",
+    facilities: ["Espresso Reserve Bar", "Nitro Cold Brew on Tap", "Outdoor Veranda", "Artisanal Bakery Pairing", "Meeting Pods"],
+    status: "ACTIVE",
+    description: "An elegant urban retreat designed for tranquil mornings and focused afternoons, featuring experimental single origins and cold brew alchemy.",
+    specialHighlight: {
+      title: "Cold Drip Alchemy & Nitro Cascara on Tap",
+      badge: "Reserve Signature",
+      description: "18-hour cold extractions paired with artisanal sourdough brioches and house cascara fizz, served in an acoustically quiet garden setting.",
+      imageUrl: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=1000&auto=format&fit=crop&q=80",
+    },
+    galleryImages: [
+      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1000&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1000&auto=format&fit=crop&q=80",
+    ],
+  },
+  {
+    id: "express-coffee-bar",
+    slug: "express-coffee-bar",
+    name: "Express Coffee Bar",
+    color: "#1E3932",
+    address: "SCBD Lot 11, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan",
+    city: "SCBD Jakarta",
+    phone: "6281234567890",
+    imageUrl: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&auto=format&fit=crop&q=80",
+    googleMapsUrl: "https://maps.google.com/?q=SCBD+Lot+11+Jakarta",
+    openingHours: "07:00 – 21:00 WIB",
+    facilities: ["Quick Brew Pick-up", "Cold Drip on Tap", "Grab & Go Pastry", "High-Speed Wi-Fi", "Mobile Ordering"],
+    status: "ACTIVE",
+    description: "High-efficiency specialty coffee bar for busy professionals. Precision espresso, rapid pour-overs, and batch-brewed reserve coffees on the go.",
+    specialHighlight: {
+      title: "Rapid Artisanal Extraction & Mobile Order",
+      badge: "CBD Express",
+      description: "Sub-two-minute specialty espresso and batch brew pick-up crafted with precision scales and temperature curves for morning commuters.",
+      imageUrl: "https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=1000&auto=format&fit=crop&q=80",
+    },
+    galleryImages: [
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1000&auto=format&fit=crop&q=80",
+    ],
+  },
+];
+
 export const BRANCHES: Record<BranchId, BranchConfig> = {
   branch1: {
     id: "branch1",

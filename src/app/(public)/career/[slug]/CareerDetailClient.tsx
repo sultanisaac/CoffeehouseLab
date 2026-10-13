@@ -41,7 +41,8 @@ ${formData.coverLetter}
 _Saya akan mengirimkan file CV dan foto KTP saya setelah pesan ini._`;
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/628553215888?text=${encodedMessage}`;
+    const storePhone = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890";
+    const whatsappUrl = `https://wa.me/${storePhone}?text=${encodedMessage}`;
     
     // Redirect to WhatsApp
     window.open(whatsappUrl, '_blank');

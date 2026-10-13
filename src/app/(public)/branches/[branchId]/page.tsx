@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getBranch } from "@/lib/redis";
 import BranchDetailClient from "./BranchDetailClient";
+import { DEFAULT_SANCTUARIES } from "@/lib/branches";
 
 export const dynamic = "force-dynamic";
+
+const SITE_URL = "https://coffeehouselab.vercel.app";
 
 export async function generateMetadata({
   params,
@@ -11,19 +14,24 @@ export async function generateMetadata({
   params: Promise<{ branchId: string }>;
 }): Promise<Metadata> {
   const { branchId } = await params;
-  const branch = await getBranch(branchId);
-
+  let branch = await getBranch(branchId);
   if (!branch) {
-    return { title: "Cabang Tidak Ditemukan | FreeNow Bakery & Ice Cream" };
+    branch = DEFAULT_SANCTUARIES.find(
+      (b) => b.id === branchId || b.slug === branchId
+    ) ?? null;
   }
 
-  const title = `${branch.name} - Info Lengkap, Lokasi & Fasilitas | FreeNow Bakery`;
+  if (!branch) {
+    return { title: "Sanctuary Not Found | Coffeehouse Lab" };
+  }
+
+  const title = `${branch.name} — Sanctuary Details & Brew Bar | Coffeehouse Lab`;
   const description =
     branch.description ||
-    `Kunjungi outlet ${branch.name}. Nikmati aneka soft ice cream segar, roti lembut berkualitas, dan suasana nyaman di ${
-      branch.city || "Makassar"
-    } dengan #ToppingLebihBanyak.`;
-  const canonicalUrl = `https://www.freenow-bakery.com/branches/${branch.slug || branch.id}`;
+    `Visit Coffeehouse Lab ${branch.name}. Experience slow bar pour-overs, freshly roasted specialty beans, and serene cafe ambiance in ${
+      branch.city || "Central Jakarta"
+    }.`;
+  const canonicalUrl = `${SITE_URL}/branches/${branch.slug || branch.id}`;
   const imageUrl = branch.imageUrl || "/hero-section/Meta%20Data.png";
 
   return {
@@ -31,11 +39,11 @@ export async function generateMetadata({
     description,
     keywords: [
       branch.name,
-      "FreeNow Bakery Makassar",
-      "FreeNow Ice Cream",
-      branch.city || "Makassar",
-      "Toko Kue " + (branch.city || "Makassar"),
-      "#ToppingLebihBanyak",
+      "Coffeehouse Lab",
+      "Specialty Coffee Sanctuary",
+      branch.city || "Jakarta Pusat",
+      "Pour Over Bar " + (branch.city || "Jakarta"),
+      "Roastery",
       ...(branch.facilities || []),
     ],
     alternates: { canonical: canonicalUrl },
@@ -44,7 +52,7 @@ export async function generateMetadata({
       description,
       url: canonicalUrl,
       type: "website",
-      locale: "id_ID",
+      locale: "en_US",
       images: [
         {
           url: imageUrl,
@@ -58,13 +66,13 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      creator: "@official.freenow",
-      site: "@official.freenow",
+      creator: "@coffeehouselab",
+      site: "@coffeehouselab",
       images: [imageUrl],
     },
     other: {
-      "geo.region": "ID-SN",
-      "geo.placename": branch.city || "Makassar",
+      "geo.region": "ID-JK",
+      "geo.placename": branch.city || "Jakarta Pusat",
     },
   };
 }
@@ -75,7 +83,12 @@ export default async function BranchDetailPage({
   params: Promise<{ branchId: string }>;
 }) {
   const { branchId } = await params;
-  const branch = await getBranch(branchId);
+  let branch = await getBranch(branchId);
+  if (!branch) {
+    branch = DEFAULT_SANCTUARIES.find(
+      (b) => b.id === branchId || b.slug === branchId
+    ) ?? null;
+  }
 
   if (!branch) {
     notFound();
@@ -86,32 +99,32 @@ export default async function BranchDetailPage({
     redirect(`/branches/${branch.slug}`);
   }
 
-  const branchCanonical = `https://www.freenow-bakery.com/branches/${branch.slug || branch.id}`;
+  const branchCanonical = `${SITE_URL}/branches/${branch.slug || branch.id}`;
 
   const branchLocalBusinessJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Bakery",
+    "@type": "CafeOrCoffeeShop",
     "@id": `${branchCanonical}#localbusiness`,
     name: branch.name,
     url: branchCanonical,
-    telephone: branch.phone ? `+${branch.phone}` : "+628553215888",
-    image: branch.imageUrl ? [branch.imageUrl, ...(branch.galleryImages || [])] : ["https://www.freenow-bakery.com/hero-section/Meta%20Data.png"],
+    telephone: branch.phone ? `+${branch.phone}` : "+6281234567890",
+    image: branch.imageUrl ? [branch.imageUrl, ...(branch.galleryImages || [])] : [`${SITE_URL}/hero-section/Meta%20Data.png`],
     description: branch.description,
     address: {
       "@type": "PostalAddress",
-      streetAddress: branch.address || "Makassar",
-      addressLocality: branch.city || "Makassar",
-      addressRegion: "Sulawesi Selatan",
+      streetAddress: branch.address || "Jl. Cikini Raya No. 45, Menteng",
+      addressLocality: branch.city || "Jakarta Pusat",
+      addressRegion: "DKI Jakarta",
       addressCountry: "ID",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: branch.id === "branch1" ? -5.126273 : -5.1477,
-      longitude: branch.id === "branch1" ? 119.429121 : 119.4327,
+      latitude: branch.id === "branch1" ? -6.1901 : -6.1855,
+      longitude: branch.id === "branch1" ? 106.8406 : 106.8375,
     },
     openingHours: branch.openingHours || "07:00 - 23:00",
-    servesCuisine: ["Bakery", "Ice Cream", "Pizza", "Milkshake", "Kue"],
-    hasMap: branch.googleMapsUrl || "https://maps.google.com/?q=FreeNow+Bakery+Makassar",
+    servesCuisine: ["Specialty Coffee", "Pour Over", "Espresso", "Cold Brew", "Artisanal Bakery"],
+    hasMap: branch.googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(branch.name + " Coffeehouse Lab")}`,
     amenityFeature: (branch.facilities || []).map((f) => ({
       "@type": "LocationFeatureSpecification",
       name: f,
@@ -119,8 +132,8 @@ export default async function BranchDetailPage({
     })),
     parentOrganization: {
       "@type": "Organization",
-      name: "FreeNow Bakery & Ice Cream",
-      url: "https://www.freenow-bakery.com",
+      name: "Coffeehouse Lab",
+      url: SITE_URL,
     },
   };
 
@@ -131,14 +144,14 @@ export default async function BranchDetailPage({
       {
         "@type": "ListItem",
         position: 1,
-        name: "Beranda",
-        item: "https://www.freenow-bakery.com",
+        name: "Home",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Cabang & Outlet",
-        item: "https://www.freenow-bakery.com/branches",
+        name: "Sanctuaries & Locations",
+        item: `${SITE_URL}/branches`,
       },
       {
         "@type": "ListItem",

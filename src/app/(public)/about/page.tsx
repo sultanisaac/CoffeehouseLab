@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tentang Kami — FreeNow Bakery & Ice Cream Makassar",
     description: "Cerita, nilai, dan semangat di balik FreeNow Bakery & Ice Cream Makassar.",
-    creator: "@official.freenow",
-    site: "@official.freenow",
+    creator: "@coffeehouselab",
+    site: "@coffeehouselab",
     images: ["/hero-section/Meta%20Data.png"],
   },
 };
@@ -48,14 +48,14 @@ const aboutJsonLd = {
     slogan: "#ToppingLebihBanyak",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Jl. Sunu Komp. Unhas No. 154",
-      addressLocality: "Makassar",
-      addressRegion: "Sulawesi Selatan",
+      streetAddress: "Jl. Cikini Raya No. 45",
+      addressLocality: "Menteng",
+      addressRegion: "Jakarta Pusat",
       addressCountry: "ID",
     },
     areaServed: {
       "@type": "City",
-      name: "Makassar",
+      name: "Jakarta Pusat",
     },
     knowsAbout: [
       "Artisan Bakery",
@@ -98,7 +98,7 @@ export default function AboutPage() {
     storyTitle: "Kenapa ",
     storyHighlight: "FreeNow",
     storyParagraph1: 'FreeNow Bakery & Ice Cream lahir dari keyakinan sederhana: makanan yang enak seharusnya bisa dinikmati siapa saja, kapan saja, dengan bebas. Nama "FreeNow" mencerminkan kebebasan itu bebas memilih topping, bebas menikmati setiap gigitan.',
-    storyParagraph2: "Berlokasi di Jl. Poros Sunu, Makassar, toko kami buka setiap hari dari pagi hingga malam. Kami menyajikan ice cream, roti, pizza, kue, dan milkshake semua dengan standar kualitas tertinggi.",
+    storyParagraph2: "Berlokasi di Jl. Cikini Raya, Menteng, Jakarta Pusat, sanctuary kami buka setiap hari dari pagi hingga malam. Kami menyajikan racikan kopi specialty, single origin pour over, espresso lab, dan pastry artisanal berkualitas tertinggi.",
     storyParagraph3: "Tagline #ToppingLebihBanyak bukan sekadar slogan ini adalah janji kami untuk selalu memberikan lebih dari yang kamu harapkan.",
     storyImage: "/tentang kami/761084920_17870795220630736_6881527873763140849_n.png"
   };

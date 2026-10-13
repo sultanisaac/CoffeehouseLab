@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Menu Buku Digital | FreeNow Bakery & Ice Cream",
+  title: "Digital Tasting Menu Book",
   description:
-    "Jelajahi menu FreeNow Bakery & Ice Cream dalam tampilan buku digital interaktif. Ice Cream, Roti, Pizza, Kue & Milkshake tersedia.",
+    "Explore the Coffeehouse Lab menu as an interactive digital tasting book — espresso, slow bar pour-overs, cold brew, botanical refreshers, and artisanal bakery pairings.",
 };
 
 export default function MenuBookLayout({ children }: { children: React.ReactNode }) {
