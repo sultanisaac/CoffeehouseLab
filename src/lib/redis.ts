@@ -1,5 +1,5 @@
 import { Redis } from "@upstash/redis";
-import { BRANCHES, BranchConfig, BranchId, slugifyBranchName } from "./branches";
+import { BRANCHES, BranchConfig, BranchId, DEFAULT_SANCTUARIES, slugifyBranchName } from "./branches";
 
 // Upstash Redis client singleton
 export const redis = new Redis({
@@ -335,18 +335,28 @@ export async function updateOrder(id: string, updates: Partial<Order>): Promise<
 export async function getBranches(): Promise<BranchConfig[]> {
   try {
     const deletedIds = (await redis.smembers("branches:deleted")) || [];
-    const dynamicIds = (await redis.lrange<string>("branches:all", 0, -1)) || [];
-    const defaultKeys = Object.keys(BRANCHES);
+    let dynamicIds = (await redis.lrange<string>("branches:all", 0, -1)) || [];
 
-    // Combine all branch IDs uniquely while preserving order
-    const allIds = Array.from(new Set([...defaultKeys, ...dynamicIds])).filter(
+    // Auto-seed Coffeehouse Lab sanctuaries if Redis branches:all is empty
+    if (dynamicIds.length === 0) {
+      for (const sanctuary of DEFAULT_SANCTUARIES) {
+        await redis.srem("branches:deleted", sanctuary.id);
+        if (sanctuary.slug) await redis.srem("branches:deleted", sanctuary.slug);
+        await redis.set(`branch:${sanctuary.id}`, sanctuary);
+        await redis.rpush("branches:all", sanctuary.id);
+      }
+      dynamicIds = (await redis.lrange<string>("branches:all", 0, -1)) || [];
+    }
+
+    const allIds = Array.from(new Set(dynamicIds)).filter(
       (id) => !deletedIds.includes(id)
     );
 
     const branches = await Promise.all(
       allIds.map(async (key) => {
         const stored = await redis.get<BranchConfig>(`branch:${key}`);
-        const branch = stored || (BRANCHES[key as BranchId] ?? null);
+        const fallback = DEFAULT_SANCTUARIES.find((s) => s.id === key || s.slug === key);
+        const branch = stored || fallback;
         if (!branch) return null;
         return {
           ...branch,
@@ -355,13 +365,14 @@ export async function getBranches(): Promise<BranchConfig[]> {
       })
     );
 
-    return branches.filter(Boolean) as BranchConfig[];
+    const activeBranches = branches.filter(Boolean) as BranchConfig[];
+    return activeBranches.length > 0 ? activeBranches : DEFAULT_SANCTUARIES;
   } catch (error: any) {
     if (error?.digest === "DYNAMIC_SERVER_USAGE") {
       throw error;
     }
     console.error("[GET_BRANCHES_REDIS_ERROR]", error);
-    return Object.values(BRANCHES);
+    return DEFAULT_SANCTUARIES;
   }
 }
 
@@ -386,12 +397,14 @@ export async function getBranch(idOrSlug: string): Promise<BranchConfig | null> 
       };
     }
 
-    // 2. Direct static lookup by BranchId
-    const staticBranch = BRANCHES[trimmed as BranchId];
-    if (staticBranch && !deletedIds.includes(staticBranch.id)) {
+    // 2. Direct lookup in DEFAULT_SANCTUARIES
+    const defaultSanctuary = DEFAULT_SANCTUARIES.find(
+      (s) => s.id.toLowerCase() === normalized || s.slug?.toLowerCase() === normalized
+    );
+    if (defaultSanctuary && !deletedIds.includes(defaultSanctuary.id)) {
       return {
-        ...staticBranch,
-        slug: staticBranch.slug || slugifyBranchName(staticBranch.name) || staticBranch.id,
+        ...defaultSanctuary,
+        slug: defaultSanctuary.slug || slugifyBranchName(defaultSanctuary.name) || defaultSanctuary.id,
       };
     }
 
@@ -411,8 +424,10 @@ export async function getBranch(idOrSlug: string): Promise<BranchConfig | null> 
       throw error;
     }
     console.error("[GET_BRANCH_REDIS_ERROR]", error);
-    const staticBranch = BRANCHES[trimmed as BranchId];
-    return staticBranch ?? null;
+    const defaultSanctuary = DEFAULT_SANCTUARIES.find(
+      (s) => s.id.toLowerCase() === normalized || s.slug?.toLowerCase() === normalized
+    );
+    return defaultSanctuary ?? null;
   }
 }
 
@@ -427,10 +442,10 @@ export async function saveBranch(branch: BranchConfig): Promise<BranchConfig> {
     await redis.srem("branches:deleted", prepared.slug);
   }
 
-  const isNew = !(await redis.get(`branch:${prepared.id}`));
   await redis.set(`branch:${prepared.id}`, prepared);
 
-  if (isNew) {
+  const existingIds = (await redis.lrange<string>("branches:all", 0, -1)) || [];
+  if (!existingIds.includes(prepared.id)) {
     await redis.rpush("branches:all", prepared.id);
   }
   return prepared;
@@ -630,21 +645,21 @@ export async function getAllEventPromos(): Promise<EventPromoItem[]> {
     const oldPromo = globalSettings?.eventPromo;
 
     const seedPromo: EventPromoItem = {
-      id: "cabang-pongtiku-opening",
-      subtitle: oldPromo?.subtitle || "Event & Promo Spesial",
-      title: oldPromo?.title || "FREEN, KABAR BAIK! ❤️🍞",
+      id: "cikini-flagship-opening",
+      subtitle: oldPromo?.subtitle || "Special Event & Seasonal Tasting",
+      title: oldPromo?.title || "EXCLUSIVE LAB EXPERIENCES ☕✨",
       imageUrl: oldPromo?.imageUrl || "/hero-section/Fajar.jpeg",
-      badgeIcon: oldPromo?.badgeIcon || "🔥",
-      badgeText: oldPromo?.badgeText || "PROMO SPESIAL",
-      heading: oldPromo?.heading || "Cabang Pongtiku resmi dibuka! 🎉",
-      description: oldPromo?.description || "Mulai 5 September 2026, kalian sudah bisa menikmati Roti Fajar hangat dengan berbagai varian rasa favorit setiap pagi. 🤤✨\n\nDan karena ini pembukaan cabang baru, kami menyiapkan promo spesial untuk kalian!\n\n• Beli 1 Roti Fajar varian apa saja\n• GRATIS 1 Roti Brios! 🎁",
-      locationName: oldPromo?.locationName || "Lokasi",
-      locationText: oldPromo?.locationText || "Jl. Pongtiku No.2, Malimongan Baru, Kec. Bontoala, Kota Makassar, Sulawesi Selatan 90152, Indonesia",
-      locationUrl: oldPromo?.locationUrl || "https://www.google.com/maps/search/?api=1&query=Jl.+Pongtiku+No.2,+Malimongan+Baru,+Kec.+Bontoala,+Kota+Makassar,+Sulawesi+Selatan+90152,+Indonesia",
-      timeName: oldPromo?.timeName || "Jam Operasional",
-      timeText: oldPromo?.timeText || "04.30 – 07.00 WITA\nSetiap Pagi",
-      reminderText: oldPromo?.reminderText || "Pasang alarm dari sekarang ⏰ karena rotinya fresh setiap pagi dan jangan sampai kehabisan! ❤️",
-      hashtags: oldPromo?.hashtags || "#SarapanMakassar #ToppingLebihBanyak",
+      badgeIcon: oldPromo?.badgeIcon || "☕",
+      badgeText: oldPromo?.badgeText || "FLAGSHIP OPENING",
+      heading: oldPromo?.heading || "Flagship Sanctuary Cikini is Officially Open! 🎉",
+      description: oldPromo?.description || "Experience our artisanal single-origin pour-over bar, slow brew alchemy, and specialty coffee tasting flight.\n\nEnjoy our opening celebration offer:\n• Complimentary Single Origin Filter Tasting with any Pour-Over Order! 🎁",
+      locationName: oldPromo?.locationName || "Location",
+      locationText: oldPromo?.locationText || "Jl. Cikini Raya No. 45, Menteng, Central Jakarta, DKI Jakarta 10330",
+      locationUrl: oldPromo?.locationUrl || "https://maps.google.com/?q=Jl.+Cikini+Raya+No.+45+Menteng+Jakarta+Pusat",
+      timeName: oldPromo?.timeName || "Operating Hours",
+      timeText: oldPromo?.timeText || "07:00 AM – 11:00 PM WIB\nDaily",
+      reminderText: oldPromo?.reminderText || "Visit our slow bar or book your table early. We look forward to welcoming you! ☕",
+      hashtags: oldPromo?.hashtags || "#CoffeehouseLab #SpecialtyCoffee #JakartaRoastery",
       isActive: oldPromo?.isActive ?? true,
       createdAt: new Date().toISOString(),
     };

@@ -4,37 +4,39 @@ import BranchesClient from "./BranchesClient";
 
 export const dynamic = "force-dynamic";
 
+const SITE_URL = "https://coffeehouselab.vercel.app";
+const PAGE_TITLE = "Coffee Sanctuaries & Roastery Bars | Coffeehouse Lab";
+const PAGE_DESCRIPTION =
+  "Locate Coffeehouse Lab specialty coffee sanctuaries and roastery bars. Experience slow bar pour-overs, micro-batch roasts, and serene workspaces in Central Jakarta.";
+
 export const metadata: Metadata = {
-  title: "Daftar Cabang & Lokasi Outlet FreeNow Bakery & Ice Cream Makassar",
-  description:
-    "Kunjungi cabang FreeNow Bakery & Ice Cream terdekat di Makassar: Sunu Pusat, Kewargaan, Perintis Kemerdekaan, Hertasning. Nikmati sensasi soft ice cream lezat, aneka roti lembut beraroma butter, dan #ToppingLebihBanyak.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: [
-    "Cabang FreeNow",
-    "Lokasi FreeNow Makassar",
-    "Outlet FreeNow Bakery",
-    "FreeNow Sunu",
-    "FreeNow Kewargaan",
-    "FreeNow Perintis",
-    "FreeNow Hertasning",
-    "Toko Kue Terdekat Makassar",
-    "Bakery Terdekat Makassar",
-    "Ice Cream Terdekat Makassar",
+    "Coffeehouse Lab Locations",
+    "Coffeehouse Lab Branches",
+    "Specialty Coffee Sanctuaries",
+    "Coffee Roastery Jakarta",
+    "Slow Pour Over Bar Jakarta",
+    "Workspace Cafe Central Jakarta",
+    "Menteng Coffeehouse",
+    "Coffee Sanctuaries",
   ],
-  alternates: { canonical: "https://www.freenow-bakery.com/branches" },
+  alternates: { canonical: `${SITE_URL}/branches` },
   openGraph: {
-    title: "Daftar Cabang FreeNow Bakery & Ice Cream Makassar",
-    description: "Temukan outlet FreeNow terdekat di Makassar. Nikmati kelezatan pastry & ice cream dengan #ToppingLebihBanyak!",
-    url: "https://www.freenow-bakery.com/branches",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/branches`,
     type: "website",
-    locale: "id_ID",
-    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "Cabang FreeNow Bakery & Ice Cream Makassar" }],
+    locale: "en_US",
+    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "Coffeehouse Lab Sanctuaries & Roasteries" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daftar Cabang FreeNow Bakery & Ice Cream Makassar",
-    description: "Temukan outlet FreeNow terdekat di Makassar dengan #ToppingLebihBanyak.",
-    creator: "@official.freenow",
-    site: "@official.freenow",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    creator: "@coffeehouselab",
+    site: "@coffeehouselab",
     images: ["/hero-section/Meta%20Data.png"],
   },
 };
@@ -45,25 +47,25 @@ export default async function BranchesPage() {
   const branchesItemListJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Daftar Cabang FreeNow Bakery & Ice Cream Makassar",
-    description: "Daftar seluruh outlet resmi FreeNow Bakery & Ice Cream di Kota Makassar",
+    name: "Coffeehouse Lab Sanctuaries & Roastery Locations",
+    description: "Official listing of Coffeehouse Lab specialty coffee sanctuaries and roastery bars.",
     numberOfItems: branches.length,
     itemListElement: branches.map((b, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       item: {
-        "@type": "Bakery",
+        "@type": "CafeOrCoffeeShop",
         name: b.name,
         address: {
           "@type": "PostalAddress",
-          streetAddress: b.address || "Makassar",
-          addressLocality: b.city || "Makassar",
-          addressRegion: "Sulawesi Selatan",
+          streetAddress: b.address || "Jl. Cikini Raya No. 45, Menteng",
+          addressLocality: b.city || "Jakarta Pusat",
+          addressRegion: "DKI Jakarta",
           addressCountry: "ID",
         },
-        url: `https://www.freenow-bakery.com/branches/${b.slug || b.id}`,
-        telephone: b.phone ? `+${b.phone}` : "+628553215888",
-        image: b.imageUrl || "https://www.freenow-bakery.com/hero-section/Meta%20Data.png",
+        url: `${SITE_URL}/branches/${b.slug || b.id}`,
+        telephone: b.phone ? `+${b.phone}` : "+6281234567890",
+        image: b.imageUrl || `${SITE_URL}/hero-section/Meta%20Data.png`,
       },
     })),
   };
@@ -75,14 +77,14 @@ export default async function BranchesPage() {
       {
         "@type": "ListItem",
         position: 1,
-        name: "Beranda",
-        item: "https://www.freenow-bakery.com",
+        name: "Home",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Cabang & Outlet",
-        item: "https://www.freenow-bakery.com/branches",
+        name: "Sanctuaries & Locations",
+        item: `${SITE_URL}/branches`,
       },
     ],
   };

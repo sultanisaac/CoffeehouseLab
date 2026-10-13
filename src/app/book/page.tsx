@@ -2,35 +2,39 @@ import type { Metadata } from "next";
 import { getAllProducts, getCategories, getGlobalSettings } from "@/lib/redis";
 import MenuBookClient from "./MenuBookClient";
 
+const SITE_URL = "https://coffeehouselab.vercel.app";
+const PAGE_TITLE = "Digital Tasting Menu Book — Specialty Coffee & Artisanal Pairings";
+const PAGE_DESCRIPTION =
+  "Browse the Coffeehouse Lab digital tasting book: espresso lab classics, single-origin slow bar pour-overs, cold brew alchemy, botanical refreshers, and artisanal bakery pairings in Central Jakarta.";
+
 export const metadata: Metadata = {
-  title: "Buku Menu FreeNow — Es Krim, Roti, Pizza & Milkshake Makassar",
-  description:
-    "Lihat buku menu lengkap FreeNow Bakery & Ice Cream Makassar: Es Krim, Roti Manis, Pizza, Kue Ulang Tahun, dan Milkshake dengan #ToppingLebihBanyak. Harga mulai Rp 10.000.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   keywords: [
-    "Menu FreeNow",
-    "Buku Menu FreeNow",
-    "Harga Menu FreeNow Makassar",
-    "Menu Es Krim Makassar",
-    "Daftar Menu Roti Makassar",
-    "Pizza Makassar",
-    "Milkshake Makassar",
-    "#ToppingLebihBanyak",
+    "Coffeehouse Lab Menu",
+    "Coffeehouse Lab Tasting Book",
+    "Specialty Coffee Menu Jakarta",
+    "Pour Over Jakarta",
+    "Espresso Bar Menu",
+    "Cold Brew Jakarta",
+    "Single Origin Coffee",
+    "Artisanal Pastry Pairings",
   ],
-  alternates: { canonical: "https://www.freenow-bakery.com/book" },
+  alternates: { canonical: `${SITE_URL}/book` },
   openGraph: {
-    title: "Buku Menu FreeNow — Es Krim, Roti, Pizza & Milkshake Makassar",
-    description: "Menu lengkap FreeNow Bakery & Ice Cream Makassar. Harga mulai Rp 10.000 dengan pilihan topping berlimpah.",
-    url: "https://www.freenow-bakery.com/book",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/book`,
     type: "website",
-    locale: "id_ID",
-    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "Menu FreeNow Bakery & Ice Cream" }],
+    locale: "en_US",
+    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "Coffeehouse Lab Digital Tasting Menu Book" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Buku Menu FreeNow — Es Krim, Roti, Pizza & Milkshake Makassar",
-    description: "Menu lengkap FreeNow Bakery & Ice Cream Makassar dengan #ToppingLebihBanyak.",
-    creator: "@official.freenow",
-    site: "@official.freenow",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    creator: "@coffeehouselab",
+    site: "@coffeehouselab",
     images: ["/hero-section/Meta%20Data.png"],
   },
 };
@@ -48,15 +52,15 @@ export default async function MenuBookPage() {
   const menuJsonLd = {
     "@context": "https://schema.org",
     "@type": "Menu",
-    name: "Buku Menu FreeNow Bakery & Ice Cream Makassar",
-    description: "Daftar menu lengkap roti, ice cream, kue, pizza, dan milkshake dengan #ToppingLebihBanyak di FreeNow Makassar.",
-    url: "https://www.freenow-bakery.com/book",
-    inLanguage: "id-ID",
+    name: "Coffeehouse Lab Digital Tasting Menu",
+    description: "Specialty coffee, slow bar pour-overs, cold brew, botanical refreshers, and artisanal bakery pairings at Coffeehouse Lab, Central Jakarta.",
+    url: `${SITE_URL}/book`,
+    inLanguage: "en",
     hasMenuItem: availableProducts.map((p) => ({
       "@type": "MenuItem",
       name: p.name,
-      description: p.description || `${p.name} - FreeNow Bakery & Ice Cream Makassar dengan #ToppingLebihBanyak`,
-      image: p.imageUrl || "https://www.freenow-bakery.com/hero-section/Meta%20Data.png",
+      description: p.description || `${p.name} — crafted fresh at Coffeehouse Lab, Central Jakarta`,
+      image: p.imageUrl || `${SITE_URL}/hero-section/Meta%20Data.png`,
       offers: {
         "@type": "Offer",
         price: p.price,
@@ -73,14 +77,14 @@ export default async function MenuBookPage() {
       {
         "@type": "ListItem",
         position: 1,
-        name: "Beranda",
-        item: "https://www.freenow-bakery.com",
+        name: "Home",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Buku Menu Digital",
-        item: "https://www.freenow-bakery.com/book",
+        name: "Digital Tasting Menu Book",
+        item: `${SITE_URL}/book`,
       },
     ],
   };

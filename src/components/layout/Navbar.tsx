@@ -4,18 +4,18 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { ShoppingBag, Menu, X, Utensils } from "lucide-react";
+import { ShoppingBag, Menu, X, Coffee } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
 
 const navLinks = [
-  { href: "/", label: "Beranda" },
-  { href: "/branches", label: "Cabang" },
-  { href: "/about", label: "Tentang Kami" },
+  { href: "/", label: "Home" },
+  { href: "/branches", label: "Locations" },
+  { href: "/about", label: "Our Story" },
   { href: "/faq", label: "FAQ" },
-  { href: "/career", label: "Karir" },
-  { href: "/partnership", label: "Kemitraan" },
-  { href: "/contact", label: "Kontak" },
+  { href: "/career", label: "Careers" },
+  { href: "/partnership", label: "Partnership" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -47,17 +47,20 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-40 transition-all duration-300"
         style={{
           background: isSolid
-            ? "rgba(255, 255, 250, 0.96)"
+            ? "rgba(255, 255, 255, 0.98)"
             : "transparent",
           backdropFilter: isSolid ? "blur(16px)" : "none",
           borderBottom: isSolid
-            ? "1px solid rgba(200, 163, 110, 0.2)"
+            ? "1px solid #EDEEEE"
             : "none",
           boxShadow: isSolid
-            ? "0 2px 20px rgba(54, 35, 33, 0.06)"
+            ? "0 2px 20px rgba(0, 0, 0, 0.05)"
             : "none",
         }}
       >
+        {/* Top 10px Siren Green Accent Bar */}
+        <div className="top-accent-bar" />
+
         <div className="section-container">
           <nav
             className="flex items-center justify-between h-18"
@@ -67,47 +70,53 @@ export default function Navbar() {
             <Link
               href="/"
               id="navbar-logo"
-              className="flex items-center gap-2 transition-opacity hover:opacity-80"
+              className="flex items-center gap-2.5 transition-opacity hover:opacity-85"
             >
-              <div className="w-10 h-10 rounded-xl overflow-hidden relative shadow-md">
-                <Image src="/Logo/freenow.jpeg" alt="FreeNow Bakery Logo" fill className="object-cover" />
+              <div className="w-10 h-10 rounded-full overflow-hidden relative shadow-md border border-white/20 flex-shrink-0 bg-white">
+                <Image
+                  src="/Logo/CoffehouseLab.jpg"
+                  alt="Coffeehouse Lab Logo"
+                  fill
+                  sizes="40px"
+                  className="object-cover"
+                />
               </div>
               <div>
                 <div
-                  className="font-700 text-base leading-tight"
-                  style={{ color: isSolid ? "#362321" : "white" }}
+                  className="font-800 text-[17px] leading-tight tracking-tight font-sans"
+                  style={{ color: isSolid ? "#1E3932" : "white" }}
                 >
-                  FreeNow
+                  Coffeehouse<span style={{ color: "#007042" }}>Lab</span>
                 </div>
                 <div
-                  className="text-xs leading-tight"
-                  style={{ color: isSolid ? "#C8A36E" : "rgba(255,255,255,0.8)" }}
+                  className="text-[10px] uppercase tracking-wider font-600 leading-tight"
+                  style={{ color: isSolid ? "#8D644B" : "rgba(255,255,255,0.85)" }}
                 >
-                  Bakery & Ice Cream
+                  Roastery & Sanctuary
                 </div>
               </div>
             </Link>
 
             {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-7">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-sm font-500 transition-colors relative group"
+                    className="text-[13px] uppercase font-700 tracking-wider transition-colors relative group py-1"
                     style={{
                       color: isActive
-                        ? isSolid ? "#A60A0C" : "white"
-                        : isSolid ? "#362321" : "white",
+                        ? isSolid ? "#007042" : "#E7F1BF"
+                        : isSolid ? "#3D3935" : "white",
                     }}
                   >
                     {link.label}
                     <span
                       className="absolute -bottom-1 left-0 h-0.5 rounded-full transition-all duration-200"
                       style={{
-                        background: "#C8A36E",
+                        background: "#007042",
                         width: isActive ? "100%" : "0%",
                       }}
                     />
@@ -123,15 +132,15 @@ export default function Navbar() {
                 <button
                   id="cart-btn"
                   onClick={openCart}
-                  className="relative p-2 rounded-xl transition-colors"
-                  style={{ color: isSolid ? "#362321" : "white" }}
-                  aria-label={`Keranjang (${totalItems} item)`}
+                  className="relative p-2 rounded-full transition-colors hover:bg-black/5"
+                  style={{ color: isSolid ? "#1E3932" : "white" }}
+                  aria-label={`Cart (${totalItems} items)`}
                 >
                   <ShoppingBag size={22} />
                   {totalItems > 0 && (
                      <span
                       className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs font-700 flex items-center justify-center"
-                      style={{ background: "#A60A0C", color: "white" }}
+                      style={{ background: "#007042", color: "white" }}
                     >
                       {totalItems > 9 ? "9+" : totalItems}
                     </span>
@@ -144,10 +153,10 @@ export default function Navbar() {
                 <Link
                   href="/book"
                   id="navbar-cta-btn"
-                  className="btn-primary text-sm px-5 py-2.5 flex items-center gap-2"
+                  className="btn-primary text-xs tracking-wider uppercase px-5 py-2.5 flex items-center gap-2"
                 >
-                  <Utensils size={16} />
-                  Lihat Menu
+                  <Coffee size={15} />
+                  Coffee Menu
                 </Link>
               </div>
 
@@ -156,8 +165,8 @@ export default function Navbar() {
                 id="mobile-menu-btn"
                 onClick={() => setIsMobileOpen(!isMobileOpen)}
                 className="lg:hidden p-2 rounded-xl transition-colors"
-                style={{ color: isSolid ? "#362321" : "white" }}
-                aria-label="Buka menu"
+                style={{ color: isSolid ? "#1E3932" : "white" }}
+                aria-label="Open menu"
               >
                 {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
@@ -167,23 +176,23 @@ export default function Navbar() {
           {/* Mobile Menu */}
           {isMobileOpen && (
             <div
-              className="lg:hidden py-6 h-[calc(100vh-72px)] flex flex-col overflow-y-auto"
-              style={{ borderTop: "1px solid rgba(200, 163, 110, 0.2)" }}
+              className="lg:hidden py-6 h-[calc(100vh-82px)] flex flex-col overflow-y-auto bg-white"
+              style={{ borderTop: "1px solid #EDEEEE" }}
             >
               <div className="flex flex-col h-full flex-grow">
                 {/* Centered Links */}
-                <div className="flex flex-col gap-6 flex-grow items-center justify-center pb-12">
+                <div className="flex flex-col gap-4 flex-grow items-center justify-center pb-8">
                   {navLinks.map((link) => {
                     const isActive = pathname === link.href;
                     return (
                       <Link
                         key={link.href}
                         href={link.href}
-                        className="px-8 py-3 rounded-xl text-2xl font-600 transition-colors text-center"
+                        className="px-8 py-3 rounded-full text-xl font-700 transition-colors text-center uppercase tracking-wide"
                         style={{
-                          color: isActive ? "#A60A0C" : "#362321",
+                          color: isActive ? "#007042" : "#3D3935",
                           background: isActive
-                            ? "rgba(166, 10, 12, 0.06)"
+                            ? "rgba(0, 112, 66, 0.08)"
                             : "transparent",
                         }}
                       >
@@ -194,14 +203,14 @@ export default function Navbar() {
                 </div>
                 
                 {/* Bottom Anchor CTA */}
-                <div className="mt-auto pb-8 px-2 w-full">
+                <div className="mt-auto pb-8 px-4 w-full">
                   <Link
                     href="/book"
-                    className="btn-primary w-full text-base py-4 flex items-center justify-center gap-2"
+                    className="btn-primary w-full text-sm uppercase tracking-wider py-4 flex items-center justify-center gap-2"
                     id="mobile-cta-btn"
                   >
-                    <Utensils size={16} />
-                    Lihat Menu
+                    <Coffee size={16} />
+                    Explore Coffee Menu
                   </Link>
                 </div>
               </div>

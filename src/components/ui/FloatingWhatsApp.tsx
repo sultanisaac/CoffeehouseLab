@@ -45,21 +45,21 @@ const SOCIAL_ITEMS = [
     label: "Instagram",
     bg: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)",
     icon: <InstagramIcon />,
-    href: () => "https://www.instagram.com/freenowofficial",
+    href: () => "https://www.instagram.com/coffeehouselab",
   },
   {
     key: "tiktok",
     label: "TikTok",
     bg: "#010101",
     icon: <TikTokIcon />,
-    href: () => "https://www.tiktok.com/@official.freenow",
+    href: () => "https://www.tiktok.com/@coffeehouselab",
   },
   {
     key: "email",
     label: "Email",
-    bg: "#4F7FFF",
+    bg: "#007042",
     icon: <Mail size={18} />,
-    href: () => "mailto:officialfreenow@gmail.com",
+    href: () => "mailto:hello@coffeehouselab.com",
   },
 ];
 
@@ -116,8 +116,8 @@ export default function FloatingWhatsApp() {
   }
 
   const isBookPage = pathname?.startsWith("/book");
-  const phone = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "628553215888";
-  const message = encodeURIComponent("Halo FreeNow! Saya ingin bertanya tentang produk 😊");
+  const phone = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890";
+  const message = encodeURIComponent("Halo Coffeehouse Lab! Saya ingin bertanya tentang produk & reservasi meja 😊");
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
@@ -276,7 +276,7 @@ export default function FloatingWhatsApp() {
           className="fn-btn-hover"
           style={{
             ...sharedBtnStyle,
-            background: isOpen ? "#362321" : "#A60A0C",
+            background: isOpen ? "#1E3932" : "#007042",
             position: "relative",
             overflow: "hidden",
           }}

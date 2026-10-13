@@ -20,9 +20,9 @@ import {
   ImageIcon,
   CheckCircle,
   AlertCircle,
-  BookOpen
+  BookOpen,
 } from "lucide-react";
-import type { BranchConfig } from "@/lib/branches";
+import { slugifyBranchName, type BranchConfig } from "@/lib/branches";
 import BranchGuideModal from "../cabang/BranchGuideModal";
 import ImageCropperModal from "@/components/ui/ImageCropperModal";
 
@@ -45,18 +45,18 @@ interface Props {
 }
 
 const PRESET_FACILITIES = [
-  "Dine-In Nyaman",
-  "AC Dingin",
-  "Free Wi-Fi",
-  "Parkir Luas",
-  "Area Outdoor",
-  "Musholla",
+  "Slow Pour-Over Bar",
+  "Micro-Batch Roastery",
+  "Fiber Wi-Fi & Workspaces",
+  "Pet-Friendly Garden",
+  "Quiet Meeting Room",
+  "Nitro Cold Brew on Tap",
+  "Artisanal Bakery Pairing",
+  "Outdoor Veranda",
+  "Quick Brew Pick-up",
   "Power Plug / Colokan",
-  "Drive-Thru / Takeaway",
-  "Live Bakery Display",
-  "Gelato Bar",
+  "AC Dingin & Nyaman",
   "Area Belajar / Co-Working",
-  "Area Semi-Outdoor",
 ];
 
 interface GallerySlot {
@@ -131,10 +131,10 @@ export default function BranchSettings({ initialBranches }: Props) {
       id: `branch_${Date.now()}`,
       slug: "",
       name: "",
-      color: "#C8A36E",
+      color: "#007042",
       address: "",
-      city: "Makassar",
-      phone: "628553215888",
+      city: "Jakarta",
+      phone: "6281234567890",
       managerName: "",
       managerPhone: "",
       employeeCount: 4,
@@ -142,13 +142,13 @@ export default function BranchSettings({ initialBranches }: Props) {
       password: "cabang123",
       imageUrl: "",
       googleMapsUrl: "",
-      openingHours: "07:00 - 23:00 WITA",
-      facilities: ["Dine-In Nyaman", "AC Dingin", "Free Wi-Fi"],
+      openingHours: "07:00 – 23:00 WIB",
+      facilities: ["Slow Pour-Over Bar", "Fiber Wi-Fi & Workspaces", "Pet-Friendly Garden"],
       status: "ACTIVE",
       description: "",
       specialHighlight: {
         title: "",
-        badge: "Spesial Cabang",
+        badge: "Sanctuary Specialty",
         description: "",
         imageUrl: "",
       },
@@ -367,10 +367,11 @@ export default function BranchSettings({ initialBranches }: Props) {
 
       const branchPayload: BranchConfig = {
         id: editingBranch.id || `branch_${Date.now()}`,
+        slug: editingBranch.slug ? slugifyBranchName(editingBranch.slug) : slugifyBranchName(editingBranch.name || ""),
         name: editingBranch.name,
-        color: editingBranch.color || "#C8A36E",
+        color: editingBranch.color || "#007042",
         address: editingBranch.address || "",
-        city: editingBranch.city || "Makassar",
+        city: editingBranch.city || "Jakarta",
         phone: editingBranch.phone || "",
         managerName: editingBranch.managerName || "",
         managerPhone: editingBranch.managerPhone || "",
@@ -379,14 +380,14 @@ export default function BranchSettings({ initialBranches }: Props) {
         password: editingBranch.password || "cabang123",
         imageUrl: finalImageUrl,
         googleMapsUrl: editingBranch.googleMapsUrl || "",
-        openingHours: editingBranch.openingHours || "07:00 - 23:00 WITA",
+        openingHours: editingBranch.openingHours || "07:00 – 23:00 WIB",
         facilities: editingBranch.facilities || [],
         status: (editingBranch.status as "ACTIVE" | "COMING_SOON") || "ACTIVE",
         description: editingBranch.description || "",
         specialHighlight: editingBranch.specialHighlight?.title
           ? {
               title: editingBranch.specialHighlight.title,
-              badge: editingBranch.specialHighlight.badge || "Spesial",
+              badge: editingBranch.specialHighlight.badge || "Sanctuary Specialty",
               description: editingBranch.specialHighlight.description || "",
               imageUrl: finalHighlightImageUrl,
             }
@@ -605,32 +606,34 @@ export default function BranchSettings({ initialBranches }: Props) {
             </div>
 
             {/* Card Action Footer */}
-            <div className="px-5 py-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+            <div className="px-5 py-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 bg-stone-50/60">
               <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  href={`/admin/cabang/${branch.slug || branch.id}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-700 rounded-xl text-white bg-[#362321] hover:bg-black transition-colors shadow-xs"
-                >
-                  <Building2 size={13} /> Dashboard & Pengaturan
-                </Link>
-                <button
-                  onClick={() => handleEditClick(branch)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-600 rounded-xl text-[#362321] bg-stone-100 hover:bg-[#C8A36E]/20 transition-colors"
-                >
-                  <Edit3 size={13} /> Quick Edit
-                </button>
                 <Link
                   href={`/branches/${branch.slug || branch.id}`}
                   target="_blank"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-500 rounded-xl text-stone-600 hover:text-[#362321] hover:bg-stone-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-700 rounded-xl text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all shadow-xs"
+                  title="Lihat halaman publik sanctuary ini di /branches/[slug]"
                 >
-                  <Globe size={13} /> Web
+                  <Globe size={13} className="text-[#007042]" />
+                  <span>Lihat Web (/branches/{branch.slug || branch.id})</span>
                 </Link>
+                <Link
+                  href={`/admin/cabang/${branch.slug || branch.id}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-700 rounded-xl text-white bg-[#1E3932] hover:bg-black transition-colors shadow-xs"
+                >
+                  <Building2 size={13} /> Dashboard Cabang
+                </Link>
+                <button
+                  onClick={() => handleEditClick(branch)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-600 rounded-xl text-stone-700 bg-white border border-stone-200 hover:bg-stone-50 transition-colors shadow-xs"
+                >
+                  <Edit3 size={13} /> Edit Outlet
+                </button>
               </div>
 
               <button
                 onClick={() => handleDelete(branch.id, branch.name)}
-                className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors ml-auto"
                 title={`Hapus Cabang ${branch.name}`}
               >
                 <Trash2 size={15} />
@@ -651,7 +654,8 @@ export default function BranchSettings({ initialBranches }: Props) {
                   {isCreating ? "Tambah Cabang Baru" : `Edit Cabang: ${editingBranch.name}`}
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Upload 1 foto utama dan 4 foto tambahan galeri untuk halaman publik /branches/{editingBranch.id}
+                  Upload foto utama toko dan 4 foto galeri untuk halaman publik{" "}
+                  <strong className="text-[#007042]">/branches/{editingBranch.slug || editingBranch.id}</strong>
                 </p>
               </div>
               <button
@@ -898,20 +902,20 @@ export default function BranchSettings({ initialBranches }: Props) {
               {/* SECTION 4: BASIC STORE INFORMATION */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-600 text-gray-700 mb-1">Nama Cabang / Outlet *</label>
+                  <label className="block text-xs font-600 text-gray-700 mb-1">Nama Cabang / Sanctuary *</label>
                   <input
                     type="text"
                     required
                     value={editingBranch.name || ""}
                     onChange={(e) => setEditingBranch({ ...editingBranch, name: e.target.value })}
-                    placeholder="Contoh: FreeNow Pettarani"
-                    className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[#C8A36E]"
+                    placeholder="Contoh: Flagship Lab & Roastery"
+                    className="w-full text-sm px-3.5 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:border-[#007042]"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-600 text-gray-700 mb-1">URL Slug Publik (/branches/[slug])</label>
-                  <div className="flex items-center rounded-xl border border-gray-200 overflow-hidden focus-within:border-[#C8A36E]">
+                  <div className="flex items-center rounded-xl border border-gray-200 overflow-hidden focus-within:border-[#007042]">
                     <span className="bg-stone-100 px-3 py-2.5 text-xs text-stone-500 font-500 border-r border-gray-200">
                       /branches/
                     </span>
@@ -919,10 +923,13 @@ export default function BranchSettings({ initialBranches }: Props) {
                       type="text"
                       value={editingBranch.slug || ""}
                       onChange={(e) => setEditingBranch({ ...editingBranch, slug: e.target.value })}
-                      placeholder="nama-cabang"
-                      className="w-full text-sm px-3 py-2.5 focus:outline-none font-600 text-[#A60A0C]"
+                      placeholder="flagship-lab"
+                      className="w-full text-sm px-3 py-2.5 focus:outline-none font-600 text-[#007042]"
                     />
                   </div>
+                  <span className="text-[11px] text-stone-500 mt-1 block">
+                    Menghubungkan cabang ini ke halaman publik: <strong>/branches/{editingBranch.slug || "nama-slug"}</strong>
+                  </span>
                 </div>
 
                 <div>

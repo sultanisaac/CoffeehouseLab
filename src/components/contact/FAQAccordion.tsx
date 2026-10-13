@@ -19,14 +19,14 @@ const FAQS = [
     a: "Ya, semua bahan yang kami gunakan 100% halal dan berkualitas premium, tanpa menggunakan bahan pengawet berbahaya.",
   },
   {
-    q: "Apakah FreeNow membuka lowongan pekerjaan?",
+    q: "Apakah Coffeehouse Lab membuka lowongan pekerjaan?",
     a: (
       <>
         Ya! Untuk informasi lowongan kerja (loker) terbaru, silakan kunjungi halaman{" "}
-        <Link href="/career" className="underline font-600" style={{ color: "#A60A0C" }}>
+        <Link href="/career" className="underline font-600 text-[#007042]">
           Karir
         </Link>
-        . Kamu bisa langsung melamar dengan mengirimkan CV dan Foto KTP melalui chat WhatsApp.
+        . Kamu bisa langsung melamar dengan mengirimkan data diri melalui WhatsApp.
       </>
     ),
   },
@@ -34,8 +34,8 @@ const FAQS = [
     q: "Apakah saya bisa menjadi mitra B2B atau supplier?",
     a: (
       <>
-        Tentu. Kami terbuka untuk kerja sama corporate, catering, dan supplier bahan baku. Kunjungi halaman{" "}
-        <Link href="/partnership" className="underline font-600" style={{ color: "#A60A0C" }}>
+        Tentu. Kami terbuka untuk kerja sama corporate, catering kantor, wholesale beans, dan supplier bahan baku. Kunjungi halaman{" "}
+        <Link href="/partnership" className="underline font-600 text-[#007042]">
           Kemitraan
         </Link>{" "}
         untuk informasi lebih lanjut.
@@ -43,20 +43,20 @@ const FAQS = [
     ),
   },
   {
-    q: "Apakah saya bisa makan di tempat (dine-in)?",
-    a: "Tentu bisa! Kami menyediakan area untuk dine-in (makan di tempat) bagi pelanggan yang ingin langsung menikmati roti dan ice cream di toko kami.",
+    q: "Apakah saya bisa minum kopi di tempat (dine-in)?",
+    a: "Tentu bisa! Kami menyediakan area sanctuary yang nyaman, estetik, dan berfasilitas Wi-Fi cepat untuk menikmati racikan kopi dan suasana santai.",
   },
   {
-    q: "Apakah harga di website sama dengan harga di toko offline?",
-    a: "Ya, harga yang tertera di website sama persis dengan harga jika kamu membeli langsung di toko, tanpa biaya tersembunyi.",
+    q: "Apakah harga di website sama dengan harga di cafe?",
+    a: "Ya, harga yang tertera di website sama persis dengan harga jika kamu membeli langsung di cafe sanctuary kami, tanpa biaya tersembunyi.",
   },
   {
-    q: "Apakah FreeNow melayani pesanan dalam jumlah besar (Bulk Order) untuk acara?",
-    a: "Tentu! Kami melayani pesanan dalam jumlah besar untuk acara kantor, sekolah, arisan, dan lainnya. Silakan hubungi kami melalui WhatsApp minimal H-3 untuk mendiskusikan pesananmu.",
+    q: "Apakah Coffeehouse Lab melayani pesanan dalam jumlah besar (Bulk Order) untuk acara?",
+    a: "Tentu! Kami melayani pesanan coffee catering, cold brew bottles, dan pastry box dalam jumlah besar untuk acara kantor atau gathering. Silakan hubungi kami via WhatsApp minimal H-3.",
   },
   {
-    q: "Bagaimana cara mengetahui promo terbaru dari FreeNow?",
-    a: "Kamu bisa mengecek banner promo di website kami atau follow akun TikTok (@official.freenow) dan sosial media kami lainnya untuk info diskon terbaru!",
+    q: "Bagaimana cara mengetahui promo terbaru dari Coffeehouse Lab?",
+    a: "Kamu bisa mengecek promo di website kami atau follow akun Instagram (@coffeehouselab) dan TikTok (@coffeehouselab) kami untuk info promo serta single-origin seasonal terbaru!",
   },
 ];
 

@@ -1,32 +1,62 @@
 @import "tailwindcss";
 
 /* ==========================================
-   FreeNow Bakery & Ice Cream Design System
+   Coffeehouse Lab Design System & Tokens
    ========================================== */
 
 @theme inline {
   /* Brand Color Palette */
-  --color-bg-primary: #F5F7FB;
-  --color-bg-secondary: #FFFFFA;
-  --color-bg-warm: #F8F3E8;
-  --color-brand-red: #A60A0C;
-  --color-brand-red-dark: #850809;
-  --color-brand-gold: #C8A36E;
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F7F7F7;
+  --color-bg-warm: #F2EFE9;
+  
+  /* Primary Coffeehouse Lab Greens */
+  --color-sbux-green-primary: #007042;
+  --color-sbux-green-dark: #016241;
+  --color-sbux-green-forest: #1A3C34;
+  --color-sbux-green-pine: #1E3932;
+  --color-sbux-green-leaf: #2A8A15;
+  --color-sbux-green-spring: #5CA61F;
+  --color-sbux-green-matcha: #E7F1BF;
+
+  /* Roast Spectrum (Classification System) */
+  --color-sbux-roast-blonde: #E6A513;
+  --color-sbux-roast-medium: #B15B11;
+  --color-sbux-roast-dark: #7A003C;
+
+  /* Reserve, Lab & Craft Accents */
+  --color-sbux-dewata-terracotta: #8D644B;
+  --color-sbux-gold-reward: #D2A049;
+
+  /* Neutrals & Surfaces */
+  --color-sbux-black-espresso: #382F2D;
+  --color-sbux-charcoal: #3D3935;
+  --color-sbux-gray-text: #666666;
+  --color-sbux-gray-muted: #8A8885;
+  --color-sbux-border-light: #EDEEEE;
+  --color-sbux-surface-warm: #F7F7F7;
+  --color-sbux-surface-soft: #F0F0F0;
+  --color-sbux-surface-pure: #FFFFFF;
+
+  /* Compatibility Aliases */
+  --color-brand-red: #007042;
+  --color-brand-red-dark: #016241;
+  --color-brand-gold: #D2A049;
   --color-brand-gold-light: #DFC094;
-  --color-brand-dark: #362321;
-  --color-brand-dark-muted: #5a3b38;
+  --color-brand-dark: #382F2D;
+  --color-brand-dark-muted: #3D3935;
 
   /* Typography */
   --font-sans: var(--font-outfit);
 
   /* Border Radius */
   --radius-card: 16px;
-  --radius-btn: 12px;
+  --radius-btn: 9999px;
 
   /* Shadows */
-  --shadow-card: 0 4px 24px rgba(54, 35, 33, 0.08);
-  --shadow-card-hover: 0 12px 40px rgba(54, 35, 33, 0.16);
-  --shadow-btn: 0 4px 16px rgba(166, 10, 12, 0.3);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 12px 32px rgba(0, 112, 66, 0.12);
+  --shadow-btn: 0 4px 16px rgba(0, 112, 66, 0.28);
 }
 
 /* ==========================================
@@ -34,6 +64,25 @@
    ========================================== */
 :root {
   --navbar-height: 72px;
+  --sbux-green-primary: #007042;
+  --sbux-green-dark: #016241;
+  --sbux-green-forest: #1A3C34;
+  --sbux-green-pine: #1E3932;
+  --sbux-green-leaf: #2A8A15;
+  --sbux-green-spring: #5CA61F;
+  --sbux-green-matcha: #E7F1BF;
+  --sbux-roast-blonde: #E6A513;
+  --sbux-roast-medium: #B15B11;
+  --sbux-roast-dark: #7A003C;
+  --sbux-dewata-terracotta: #8D644B;
+  --sbux-gold-reward: #D2A049;
+  --sbux-black-espresso: #382F2D;
+  --sbux-charcoal: #3D3935;
+  --sbux-gray-text: #666666;
+  --sbux-border-light: #EDEEEE;
+  --sbux-surface-warm: #F7F7F7;
+  --sbux-surface-soft: #F0F0F0;
+  --sbux-surface-pure: #FFFFFF;
 }
 
 /* ==========================================
@@ -50,8 +99,8 @@ html {
 }
 
 body {
-  background-color: #F5F7FB;
-  color: #362321;
+  background-color: #FFFFFF;
+  color: #3D3935;
   font-family: var(--font-outfit), system-ui, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -64,18 +113,25 @@ body {
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
-    color: #362321;
+    color: #3D3935;
     line-height: 1.2;
   }
 }
 
 /* ==========================================
-   Utility Classes
+   Utility Classes & Buttons
    ========================================== */
+
+/* Top 10px Green Accent Bar */
+.top-accent-bar {
+  height: 10px;
+  background-color: #007042;
+  width: 100%;
+}
 
 /* Gradient Text */
 .text-gradient {
-  background: linear-gradient(135deg, #A60A0C 0%, #C8A36E 100%);
+  background: linear-gradient(135deg, #007042 0%, #D2A049 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -83,65 +139,71 @@ body {
 
 /* Glassmorphism Card */
 .glass-card {
-  background: rgba(255, 255, 250, 0.7);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(200, 163, 110, 0.2);
+  border: 1px solid rgba(237, 238, 238, 0.8);
   border-radius: 16px;
 }
 
-/* Primary Button */
-.btn-primary {
+/* Primary Pill Button */
+.btn-primary,
+.btn-pill-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #A60A0C;
-  color: white;
-  font-weight: 600;
-  padding: 12px 28px;
-  border-radius: 12px;
+  background: #007042;
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 12px 30px;
+  border-radius: 9999px;
   border: none;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 16px rgba(166, 10, 12, 0.3);
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(0, 112, 66, 0.25);
   text-decoration: none;
   font-size: 15px;
   white-space: nowrap;
 }
 
-.btn-primary:hover {
-  background: #850809;
-  box-shadow: 0 6px 24px rgba(166, 10, 12, 0.45);
+.btn-primary:hover,
+.btn-pill-primary:hover {
+  background: #016241;
+  box-shadow: 0 6px 24px rgba(0, 112, 66, 0.35);
   transform: translateY(-1px);
 }
 
-.btn-primary:active {
+.btn-primary:active,
+.btn-pill-primary:active {
   transform: translateY(0);
 }
 
-/* Outlined Gold Button */
-.btn-outline {
+/* Secondary Ghost / Outline Button */
+.btn-outline,
+.btn-pill-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   background: transparent;
-  color: #C8A36E;
+  color: #007042;
   font-weight: 600;
   padding: 11px 28px;
-  border-radius: 12px;
-  border: 2px solid #C8A36E;
+  border-radius: 9999px;
+  border: 1.5px solid #007042;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
   text-decoration: none;
   font-size: 15px;
   white-space: nowrap;
 }
 
-.btn-outline:hover {
-  background: #C8A36E;
-  color: #362321;
+.btn-outline:hover,
+.btn-pill-outline:hover {
+  background: rgba(0, 112, 66, 0.08);
+  color: #016241;
+  border-color: #016241;
   transform: translateY(-1px);
 }
 
@@ -258,16 +320,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F7FB;
+  background: #F7F7F7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C8A36E;
+  background: #D2A049;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A60A0C;
+  background: #007042;
 }
 
 /* ==========================================
@@ -276,7 +338,7 @@ body {
 .cart-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(54, 35, 33, 0.5);
+  background: rgba(30, 57, 50, 0.5);
   backdrop-filter: blur(4px);
   z-index: 50;
   animation: fadeInUp 0.2s ease;
@@ -288,10 +350,10 @@ body {
 .form-input {
   width: 100%;
   padding: 12px 16px;
-  background: #FFFFFA;
-  border: 1.5px solid rgba(200, 163, 110, 0.3);
+  background: #FFFFFF;
+  border: 1.5px solid #EDEEEE;
   border-radius: 10px;
-  color: #362321;
+  color: #3D3935;
   font-family: inherit;
   font-size: 15px;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -299,26 +361,26 @@ body {
 }
 
 .form-input:focus {
-  border-color: #C8A36E;
-  box-shadow: 0 0 0 3px rgba(200, 163, 110, 0.15);
+  border-color: #007042;
+  box-shadow: 0 0 0 3px rgba(0, 112, 66, 0.15);
 }
 
 .form-input.error {
-  border-color: #A60A0C;
-  box-shadow: 0 0 0 3px rgba(166, 10, 12, 0.1);
+  border-color: #7A003C;
+  box-shadow: 0 0 0 3px rgba(122, 0, 60, 0.1);
 }
 
 .form-label {
   display: block;
   font-size: 14px;
   font-weight: 500;
-  color: #362321;
+  color: #3D3935;
   margin-bottom: 6px;
 }
 
 .form-error {
   font-size: 13px;
-  color: #A60A0C;
+  color: #7A003C;
   margin-top: 4px;
 }
 
@@ -434,3 +496,22 @@ body {
   background-repeat: no-repeat;
   background-color: #ffffff;
 }
+
+/* ==========================================
+   Infinite Marquee
+   ========================================== */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
