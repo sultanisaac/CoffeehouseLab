@@ -7,11 +7,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const career = await getCareerById(slug);
   
   if (!career || !career.isActive) {
-    return { title: "Lowongan Tidak Ditemukan | FreeNow Bakery" };
+    return { title: "Position Not Found | Coffeehouse Lab" };
   }
   
   return {
-    title: `Lowongan: ${career.title} | FreeNow Bakery`,
+    title: `${career.title} | Coffeehouse Lab Careers`,
     description: career.description,
   };
 }

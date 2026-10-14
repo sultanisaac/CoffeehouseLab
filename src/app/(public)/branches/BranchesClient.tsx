@@ -396,10 +396,10 @@ export default function BranchesClient({ branches }: Props) {
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/partnership"
+                href="/contact"
                 className="btn-pill-primary inline-flex items-center gap-2 px-7 py-3.5 text-xs uppercase tracking-wider shadow-lg"
               >
-                Explore Roastery Partnership <ArrowRight size={15} />
+                Inquire Roastery Solutions <ArrowRight size={15} />
               </Link>
               <Link
                 href="/book"

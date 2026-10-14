@@ -20,7 +20,7 @@ export default function CareerDetailClient({ career }: Props) {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -28,156 +28,196 @@ export default function CareerDetailClient({ career }: Props) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Construct WhatsApp Message
-    const message = `Halo, saya tertarik melamar untuk posisi: *${formData.position}*
-    
-Berikut adalah data diri saya:
-- Nama Lengkap: ${formData.name}
 
-Surat Lamaran Singkat:
+    const message = `Hello Coffeehouse Lab Recruitment Team,
+
+I would like to submit my application for the *${formData.position}* position.
+
+Applicant Details:
+Full Name: ${formData.name}
+
+Brief Cover Letter:
 ${formData.coverLetter}
 
-_Saya akan mengirimkan file CV dan foto KTP saya setelah pesan ini._`;
+I will attach my CV and supporting portfolio documents directly following this message.`;
 
     const encodedMessage = encodeURIComponent(message);
     const storePhone = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890";
     const whatsappUrl = `https://wa.me/${storePhone}?text=${encodedMessage}`;
-    
-    // Redirect to WhatsApp
-    window.open(whatsappUrl, '_blank');
-    
-    toast.success("Mengarahkan ke WhatsApp...");
+
+    window.open(whatsappUrl, "_blank");
+
+    toast.success("Redirecting to WhatsApp Recruitment Chat");
     setIsSubmitting(false);
   };
 
   return (
-    <div className="pt-[72px] min-h-screen pb-20 md:pb-32" style={{ background: "#F5F7FB" }}>
-      {/* Header */}
-      <ScrollReveal className="py-12 md:py-16" style={{ background: "linear-gradient(135deg, #362321 0%, #5a2020 100%)" }}>
-        <div className="max-w-[800px] mx-auto px-4 md:px-6">
-          <Link href="/career" className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-6 text-sm font-600 transition-colors">
-            <ArrowLeft size={16} /> Kembali ke Daftar Karir
+    <div className="min-h-screen" style={{ backgroundColor: "#F7F7F7" }}>
+      {/* ── Compact Editorial Hero Header ── */}
+      <section className="relative pt-24 pb-14 md:pt-28 md:pb-16 overflow-hidden bg-[#1A3C34] text-white">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1A3C34]/95 via-[#1A3C34]/90 to-[#1A3C34] z-[1] pointer-events-none" />
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#E6A513_1px,transparent_1px)] [background-size:24px_24px] z-[2] pointer-events-none" />
+
+        <div className="section-container relative z-10 max-w-4xl mx-auto px-4">
+          <Link
+            href="/career"
+            className="inline-flex items-center gap-2 text-white/75 hover:text-white mb-6 text-xs font-700 uppercase tracking-wider transition-colors"
+          >
+            <ArrowLeft size={16} /> Back to Open Positions
           </Link>
-          <h1 className="text-4xl md:text-5xl font-800 mb-6" style={{ color: "white" }}>{career.title}</h1>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-900 tracking-tight text-white mb-4">
+            {career.title}
+          </h1>
+
           <div className="flex flex-wrap items-center gap-3">
-            <span className="px-4 py-1.5 rounded-full text-sm font-600 flex items-center gap-1.5" style={{ background: "rgba(200,163,110,0.2)", color: "#C8A36E" }}>
-              <Clock size={14} /> {career.type}
+            <span className="px-3.5 py-1.5 rounded-full text-xs font-700 uppercase tracking-wider flex items-center gap-1.5 bg-white/10 text-white border border-white/10">
+              <Clock size={13} className="text-[#E6A513]" /> {career.type}
             </span>
-            <span className="px-4 py-1.5 rounded-full text-sm font-600 flex items-center gap-1.5" style={{ background: "rgba(255,255,255,0.1)", color: "white" }}>
-              <MapPin size={14} /> {career.location}
+            <span className="px-3.5 py-1.5 rounded-full text-xs font-700 uppercase tracking-wider flex items-center gap-1.5 bg-white/10 text-white border border-white/10">
+              <MapPin size={13} className="text-[#E6A513]" /> {career.location}
             </span>
           </div>
         </div>
-      </ScrollReveal>
+      </section>
 
-      {/* Spacing wrapper to avoid margin collapsing */}
-      <div className="pt-12 md:pt-16">
-        <ScrollReveal className="section-container relative z-10">
-          <div className="max-w-[800px] mx-auto flex flex-col gap-8">
-          
-          {/* Main Content - Job Details */}
-          <div className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
-            <div className={`grid grid-cols-1 ${career.imageUrl ? 'md:grid-cols-5 gap-8 md:gap-12' : 'gap-0'}`}>
-              
-              {/* Left side: Text Content */}
-              <div className={career.imageUrl ? 'md:col-span-3' : ''}>
-                <h2 className="text-2xl font-800 text-[#362321] mb-6">Deskripsi Pekerjaan</h2>
-                <p className="text-gray-600 leading-relaxed mb-8 whitespace-pre-wrap">
-                  {career.description}
-                </p>
-
-                <h2 className="text-2xl font-800 text-[#362321] mb-6">Persyaratan & Kualifikasi</h2>
-                <ul className="flex flex-col gap-4">
-                  {career.requirements.map((req, i) => (
-                    <li key={i} className="flex items-start gap-3 text-gray-600 leading-relaxed">
-                      <CheckCircle size={20} className="mt-0.5 flex-shrink-0 text-[#C8A36E]" />
-                      {req}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Right side: Image (if any) */}
-              {career.imageUrl && (
-                <div className="md:col-span-2">
-                  <div className="relative w-full h-[300px] md:h-full md:min-h-[400px] rounded-2xl overflow-hidden shadow-sm border border-gray-100">
-                    <Image 
-                      src={career.imageUrl} 
-                      alt={career.title} 
-                      fill 
-                      className="object-cover" 
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Application Form */}
-          <div className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100">
-            <h3 className="text-2xl font-800 text-[#362321] mb-2">Formulir Lamaran</h3>
-            <p className="text-sm text-gray-500 mb-8">Isi data diri Anda untuk melamar posisi {career.title}.</p>
-            
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-              <div>
-                <label className="block text-sm font-600 text-gray-700 mb-2">Posisi yang Dilamar</label>
-                <input
-                  type="text"
-                  value={career.title}
-                  disabled
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-500 font-500 text-sm outline-none cursor-not-allowed"
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-600 text-gray-700 mb-2">Nama Lengkap</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  placeholder="Contoh: Budi Santoso"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-[#C8A36E] focus:ring-1 focus:ring-[#C8A36E] transition-all text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-600 text-gray-700 mb-2">Surat Lamaran Singkat</label>
-                <textarea
-                  name="coverLetter"
-                  value={formData.coverLetter}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  placeholder="Ceritakan sedikit tentang diri Anda dan mengapa Anda cocok..."
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-[#C8A36E] focus:ring-1 focus:ring-[#C8A36E] transition-all text-sm resize-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-600 text-gray-700 mb-2">Instruksi Pengiriman Dokumen</label>
-                <div className="w-full flex items-start gap-3 p-4 border border-[#C8A36E]/30 rounded-xl bg-[#C8A36E]/5 text-sm text-[#362321]">
-                  <MessageCircle className="flex-shrink-0 text-[#C8A36E] mt-0.5" size={20} />
-                  <div>
-                    <span className="font-600 block mb-1">Kirim CV & Foto KTP via WhatsApp Chat</span>
-                    <p className="text-gray-600">
-                      Setelah menekan tombol di bawah, Anda akan diarahkan ke WhatsApp. <b>Mohon lampirkan dan kirim dokumen CV serta Foto KTP Anda langsung di dalam chat tersebut.</b>
+      {/* ── Main Content Section ── */}
+      <section className="section-container py-12 md:py-16">
+        <ScrollReveal>
+          <div className="max-w-4xl mx-auto flex flex-col gap-8">
+            {/* Job Details Card */}
+            <div className="bg-white p-8 md:p-10 rounded-3xl border border-[#EDEEEE] shadow-sm">
+              <div className={`grid grid-cols-1 ${career.imageUrl ? "md:grid-cols-5 gap-8 md:gap-12" : "gap-0"}`}>
+                <div className={career.imageUrl ? "md:col-span-3" : ""}>
+                  <div className="mb-8">
+                    <span className="text-xs font-700 uppercase tracking-widest text-[#007042] block mb-1">
+                      Role Overview
+                    </span>
+                    <h2 className="text-2xl font-900 text-[#1A3C34] tracking-tight mb-4">
+                      About the Position
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#555555] leading-relaxed whitespace-pre-wrap font-normal">
+                      {career.description}
                     </p>
                   </div>
+
+                  <div>
+                    <span className="text-xs font-700 uppercase tracking-widest text-[#007042] block mb-1">
+                      Candidate Profile
+                    </span>
+                    <h2 className="text-2xl font-900 text-[#1A3C34] tracking-tight mb-4">
+                      Requirements and Qualifications
+                    </h2>
+                    <ul className="flex flex-col gap-3.5">
+                      {career.requirements.map((req, i) => (
+                        <li key={i} className="flex items-start gap-3 text-sm text-[#666666] leading-relaxed">
+                          <CheckCircle size={18} className="mt-0.5 flex-shrink-0 text-[#007042]" />
+                          <span>{req}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
+
+                {career.imageUrl && (
+                  <div className="md:col-span-2">
+                    <div className="relative w-full h-[300px] md:h-full md:min-h-[380px] rounded-2xl overflow-hidden shadow-sm border border-[#EDEEEE]">
+                      <Image
+                        src={career.imageUrl}
+                        alt={career.title}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
+            </div>
 
-              <button type="submit" disabled={isSubmitting} className="w-full py-4 mt-4 flex items-center justify-center gap-2 font-700 text-base rounded-xl transition-colors shadow-sm disabled:opacity-70 disabled:cursor-not-allowed" style={{ background: "#25D366", color: "white" }}>
-                {isSubmitting ? "Memproses..." : "Lanjut ke WhatsApp"} {!isSubmitting && <Send size={18} />}
-              </button>
-            </form>
+            {/* Application Form Card */}
+            <div className="bg-white p-8 md:p-10 rounded-3xl border border-[#EDEEEE] shadow-sm">
+              <span className="text-xs font-700 uppercase tracking-widest text-[#007042] block mb-1">
+                Direct Application
+              </span>
+              <h3 className="text-2xl font-900 text-[#1A3C34] tracking-tight mb-2">
+                Submit Your Application
+              </h3>
+              <p className="text-sm text-[#666666] mb-8 font-normal">
+                Complete your details below to begin the application dialogue with our recruitment team.
+              </p>
+
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <div>
+                  <label className="block text-xs font-700 uppercase tracking-wider text-[#1A3C34] mb-2">
+                    Target Role
+                  </label>
+                  <input
+                    type="text"
+                    value={career.title}
+                    disabled
+                    className="w-full px-4 py-3 rounded-2xl border border-[#EDEEEE] bg-[#F7F7F7] text-[#1A3C34] font-600 text-sm outline-none cursor-not-allowed"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-700 uppercase tracking-wider text-[#1A3C34] mb-2">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    placeholder="Enter your full legal name"
+                    className="w-full px-4 py-3.5 rounded-2xl border border-[#EDEEEE] outline-none focus:border-[#007042] focus:ring-1 focus:ring-[#007042] transition-all text-sm text-[#1A3C34] placeholder:text-[#A0A0A0]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-700 uppercase tracking-wider text-[#1A3C34] mb-2">
+                    Brief Introduction or Cover Letter
+                  </label>
+                  <textarea
+                    name="coverLetter"
+                    value={formData.coverLetter}
+                    onChange={handleChange}
+                    required
+                    rows={5}
+                    placeholder="Share your background, hospitality experience, or sensory coffee journey..."
+                    className="w-full px-4 py-3.5 rounded-2xl border border-[#EDEEEE] outline-none focus:border-[#007042] focus:ring-1 focus:ring-[#007042] transition-all text-sm text-[#1A3C34] placeholder:text-[#A0A0A0] resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-700 uppercase tracking-wider text-[#1A3C34] mb-2">
+                    Document Submission Process
+                  </label>
+                  <div className="w-full flex items-start gap-3.5 p-4 border border-[#007042]/20 rounded-2xl bg-[#007042]/5 text-sm text-[#1A3C34]">
+                    <MessageCircle className="flex-shrink-0 text-[#007042] mt-0.5" size={20} />
+                    <div>
+                      <span className="font-700 block mb-1">WhatsApp Fast Track Application</span>
+                      <p className="text-xs text-[#555555] leading-relaxed">
+                        Submitting this form connects you directly with the Coffeehouse Lab talent coordinator on WhatsApp. Please attach your PDF resume and relevant certifications in the conversation thread.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full py-4 mt-3 flex items-center justify-center gap-2 font-700 text-xs uppercase tracking-wider rounded-full transition-all shadow-md bg-[#25D366] hover:bg-[#20bd5a] text-white disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  {isSubmitting ? "Connecting..." : "Continue to WhatsApp Application"}
+                  {!isSubmitting && <Send size={15} />}
+                </button>
+              </form>
+            </div>
           </div>
-
-        </div>
-      </ScrollReveal>
-      </div>
+        </ScrollReveal>
+      </section>
     </div>
   );
 }
+

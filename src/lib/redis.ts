@@ -477,37 +477,89 @@ export interface Career {
 
 export async function getAllCareers(): Promise<Career[]> {
   const ids = await redis.lrange<string>("careers:all", 0, -1);
-  if (!ids || ids.length === 0) {
-    // Seed initial careers if none exist
-    const seedCareers: Career[] = [
+  const seedCareers: Career[] = [
       {
-        id: "store-crew-barista",
-        title: "Store Crew / Barista",
-        type: "Full-Time",
-        location: "Makassar",
-        description: "Melayani pelanggan dengan senyum, menyiapkan pesanan ice cream, kopi, dan memastikan toko selalu bersih dan nyaman.",
-        requirements: ["Pria/Wanita, maks 25 tahun", "Berpenampilan menarik dan komunikatif", "Bersedia bekerja dengan sistem shift", "Pengalaman di bidang F&B menjadi nilai plus"],
+        id: "specialty-barista",
+        title: "Specialty Coffee Barista",
+        type: "Full Time / Part Time",
+        location: "Cikini, Central Jakarta",
+        description: "Crafting exceptional espresso extractions, dialing in single origin pour overs, and delivering mindful, warm sanctuary hospitality.",
+        requirements: [
+          "Passion for specialty coffee and sensory cupping",
+          "Experience with commercial espresso machines and manual brewing is preferred",
+          "Warm communication and hospitable demeanor",
+          "Enthusiasm to grow within our Coffee Master certification pathway",
+        ],
         isActive: true,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
       },
       {
-        id: "baker-pastry-cook",
-        title: "Baker / Pastry Cook",
-        type: "Full-Time",
-        location: "Makassar",
-        description: "Bertanggung jawab atas produksi roti, kue, dan pastry harian dengan standar kualitas FreeNow Bakery.",
-        requirements: ["Pria/Wanita, maks 30 tahun", "Lulusan Tata Boga atau memiliki pengalaman min 1 tahun sebagai baker", "Jujur, teliti, dan disiplin", "Memahami standar kebersihan dapur"],
+        id: "roastery-lab-apprentice",
+        title: "Roastery Lab Apprentice & QC Assistant",
+        type: "Full Time",
+        location: "Cikini, Central Jakarta",
+        description: "Assisting our Head Roaster with Giesen drum roasting batches, green bean moisture evaluation, daily sensory cuppings, and packaging logistics.",
+        requirements: [
+          "Keen sensory palate and attention to thermodynamic detail",
+          "Physical stamina for green bean handling and inventory",
+          "Disciplined workspace cleanliness adhering to SCA standards",
+          "Basic coffee roasting theory or strong enthusiasm to be trained",
+        ],
         isActive: true,
-        createdAt: new Date().toISOString()
-      }
+        createdAt: new Date().toISOString(),
+      },
+      {
+        id: "cafe-shift-lead",
+        title: "Cafe Shift Lead & Hospitality Supervisor",
+        type: "Full Time",
+        location: "Cikini, Central Jakarta",
+        description: "Supervising daily sanctuary floor operations, mentoring junior baristas, ensuring seamless guest experiences, and maintaining beverage quality consistency.",
+        requirements: [
+          "Minimum 2 years experience in specialty cafe operations",
+          "Demonstrated leadership and team mentoring abilities",
+          "High standards for bar cleanliness, inventory, and equipment care",
+          "Strong hospitality ethos and attention to guest comfort",
+        ],
+        isActive: true,
+        createdAt: new Date().toISOString(),
+      },
+      {
+        id: "pastry-culinary-specialist",
+        title: "Artisanal Pastry & Food Specialist",
+        type: "Full Time",
+        location: "Cikini, Central Jakarta",
+        description: "Baking fresh artisanal brioche, sourdough items, and handcrafted pastries designed to pair harmoniously with our coffee roast spectrum.",
+        requirements: [
+          "Background in artisanal baking or pastry preparation",
+          "Familiarity with temperature control, proofing, and presentation",
+          "Food safety discipline and kitchen hygiene standards",
+          "Enthusiasm for food and coffee pairing craft",
+        ],
+        isActive: true,
+        createdAt: new Date().toISOString(),
+      },
     ];
+  if (!ids || ids.length === 0) {
     for (const career of seedCareers) {
       await saveCareer(career);
     }
     return seedCareers;
   }
   const careers = await mgetInChunks<Career>(ids.map((id) => `career:${id}`));
-  return careers.filter(Boolean) as Career[];
+  const validCareers = careers.filter(Boolean) as Career[];
+
+  // Auto-upgrade legacy bakery careers to Coffeehouse Lab positions
+  if (validCareers.some((c) => c.location?.includes("Makassar") || c.description?.includes("FreeNow"))) {
+    for (const oldId of ids) {
+      await deleteCareer(oldId);
+    }
+    for (const career of seedCareers) {
+      await saveCareer(career);
+    }
+    return seedCareers;
+  }
+
+  return validCareers;
 }
 
 export async function getCareerById(id: string): Promise<Career | null> {
