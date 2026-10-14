@@ -1,103 +1,54 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import FAQAccordion from "@/components/contact/FAQAccordion";
-import ScrollReveal from "@/components/ui/ScrollReveal";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, HelpCircle, Mail, MapPin } from "lucide-react";
+import FAQClient from "@/components/faq/FAQClient";
+import { FAQ_DATA } from "@/lib/faqData";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
-  title: "FAQ — Pertanyaan Umum FreeNow Bakery & Ice Cream Makassar",
+  title: "Frequently Asked Questions | Coffeehouse Lab",
   description:
-    "Temukan jawaban seputar jam buka, daftar cabang Makassar, harga menu, pemesanan, topping berlimpah, dan layanan FreeNow Bakery & Ice Cream.",
+    "Explore answers regarding our single origin roasts, grind sizes, plant milk options, whole bean ordering, and sanctuary amenities in Cikini, Central Jakarta.",
   keywords: [
-    "FAQ FreeNow",
-    "Jam Buka FreeNow",
-    "Lokasi Cabang FreeNow",
-    "Harga FreeNow Bakery",
-    "Topping FreeNow",
-    "Pesan Kue Ulang Tahun Makassar",
-    "Es Krim Makassar FAQ",
+    "FAQ Coffeehouse Lab",
+    "Specialty Coffee FAQ",
+    "Coffeehouse Lab Hours",
+    "Coffeehouse Lab Cikini",
+    "Single Origin Grind Size",
+    "Coffee Sanctuary Amenities",
+    "Barista Oat Milk Jakarta",
   ],
-  alternates: { canonical: "https://www.freenow-bakery.com/faq" },
+  alternates: { canonical: "https://coffeehouselab.com/faq" },
   openGraph: {
-    title: "FAQ — Pertanyaan Umum FreeNow Bakery & Ice Cream Makassar",
-    description: "Jawaban lengkap seputar FreeNow Bakery & Ice Cream Makassar — jam buka, cabang, harga, dan layanan.",
-    url: "https://www.freenow-bakery.com/faq",
+    title: "Frequently Asked Questions | Coffeehouse Lab",
+    description: "Answers regarding our single origin roasts, brewing craft, sanctuary amenities, and whole beans in Central Jakarta.",
+    url: "https://coffeehouselab.com/faq",
     type: "website",
-    locale: "id_ID",
-    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "FreeNow Bakery & Ice Cream FAQ" }],
+    locale: "en_ID",
+    images: [{ url: "/FAQ/faq section.jpg", width: 1200, height: 630, alt: "Coffeehouse Lab FAQ" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FAQ — Pertanyaan Umum FreeNow Bakery & Ice Cream Makassar",
-    description: "Jawaban pertanyaan seputar jam buka, cabang, harga menu, dan topping berlimpah.",
+    title: "Frequently Asked Questions | Coffeehouse Lab",
+    description: "Answers regarding our single origin roasts, brewing craft, and sanctuary amenities.",
     creator: "@coffeehouselab",
     site: "@coffeehouselab",
-    images: ["/hero-section/Meta%20Data.png"],
+    images: ["/FAQ/faq section.jpg"],
   },
 };
 
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Apa jam buka Coffeehouse Lab?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sanctuary Coffeehouse Lab buka setiap hari mulai pukul 07.00 hingga 23.00 WIB, termasuk hari libur nasional dan akhir pekan.",
-      },
+  mainEntity: FAQ_DATA.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: typeof item.a === "string" ? item.a : item.q,
     },
-    {
-      "@type": "Question",
-      name: "Di mana lokasi roastery & sanctuary Coffeehouse Lab?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Coffeehouse Lab berlokasi di Jl. Cikini Raya No. 45, Menteng, Jakarta Pusat. Detail alamat dan rute maps dapat dilihat di halaman Kontak atau Cabang.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Berapa kisaran harga menu di FreeNow Bakery & Ice Cream?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Harga menu FreeNow sangat terjangkau, mulai dari Rp 10.000 hingga Rp 150.000 untuk aneka ice cream, roti manis, pizza, dessert box, dan cake custom.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Apa arti slogan #ToppingLebihBanyak?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "#ToppingLebihBanyak adalah filosofi utama FreeNow untuk selalu menyajikan porsi topping berlimpah (keju, meses, cokelat lumer, boba, dll.) tanpa kompromi agar setiap gigitan terasa lezat dan memuaskan.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Di mana saya bisa melihat daftar menu lengkap beserta fotonya?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Anda dapat melihat buku menu digital 3D lengkap kami secara interaktif di freenow-bakery.com/book.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Apakah FreeNow melayani pemesanan kue ulang tahun atau pesanan custom?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Ya, FreeNow melayani pesanan kue ulang tahun, snack box acara, dan pesanan catering custom. Anda dapat langsung berkonsultasi via WhatsApp Customer Service resmi kami.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Metode pembayaran apa saja yang diterima?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Kami menerima pembayaran Tunai (Cash), QRIS (GoPay, OVO, Dana, LinkAja, BCA Mobile, dll.), dan Transfer Bank.",
-      },
-    },
-  ],
+  })),
 };
 
 const faqBreadcrumbJsonLd = {
@@ -107,14 +58,14 @@ const faqBreadcrumbJsonLd = {
     {
       "@type": "ListItem",
       position: 1,
-      name: "Beranda",
-      item: "https://www.freenow-bakery.com",
+      name: "Home",
+      item: "https://coffeehouselab.com",
     },
     {
       "@type": "ListItem",
       position: 2,
-      name: "Pertanyaan Umum (FAQ)",
-      item: "https://www.freenow-bakery.com/faq",
+      name: "FAQ",
+      item: "https://coffeehouselab.com/faq",
     },
   ],
 };
@@ -123,7 +74,7 @@ export default function FAQPage() {
   const waNumber = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890";
 
   return (
-    <div className="pt-[72px] min-h-screen pb-20 md:pb-32" style={{ background: "#F5F7FB" }}>
+    <div className="min-h-screen" style={{ backgroundColor: "#F7F7F7" }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -132,61 +83,71 @@ export default function FAQPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqBreadcrumbJsonLd) }}
       />
-      {/* Header */}
-      <ScrollReveal
-        className="py-20 md:py-24 text-center px-4 relative overflow-hidden bg-[#362321]"
-      >
+
+      {/* ── Compact Editorial Hero Banner with Cafe Backdrop ── */}
+      <section className="relative pt-24 pb-14 md:pt-28 md:pb-16 overflow-hidden bg-[#1A3C34] text-white">
+        {/* Cafe Backdrop Image */}
         <Image
           src="/FAQ/faq section.jpg"
-          alt="FAQ FreeNow Bakery"
+          alt="Coffeehouse Lab Sanctuary Interior"
           fill
           priority
           sizes="100vw"
-          className="object-cover z-0 pointer-events-none"
+          className="object-cover z-0 pointer-events-none opacity-30 brightness-90"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1A1211]/80 via-[#362321]/75 to-[#1A1211]/85 z-[1] pointer-events-none" />
+        {/* Dark Spruce Gradient Overlay for high text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1A3C34]/85 via-[#1A3C34]/80 to-[#1A3C34]/95 z-[1] pointer-events-none" />
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#E6A513_1px,transparent_1px)] [background-size:24px_24px] z-[2] pointer-events-none" />
 
-        <div className="relative z-10 max-w-3xl mx-auto">
-          <span className="text-sm font-600 uppercase tracking-widest" style={{ color: "#C8A36E" }}>
-            Bantuan & Informasi
-          </span>
-          <h1 className="text-4xl md:text-5xl font-700 mt-3 !text-white" style={{ color: "white" }}>
-            Pertanyaan Umum (FAQ) 🤔
+        <div className="section-container relative z-10 text-center max-w-3xl mx-auto px-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-900 tracking-tight text-white leading-tight">
+            Frequently Asked <br className="hidden sm:inline" />
+            <span className="text-[#E6A513] font-serif italic font-normal">
+              Questions & Guide.
+            </span>
           </h1>
-          <p className="mt-4 text-base max-w-md mx-auto px-4" style={{ color: "rgba(255,255,255,0.75)" }}>
-            Temukan jawaban untuk pertanyaan yang sering ditanyakan seputar FreeNow Bakery & Ice Cream.
+          <p className="mt-4 text-base sm:text-lg text-white/85 max-w-xl mx-auto font-light leading-relaxed">
+            Everything you need to know about our single origin roasts, grind sizes, plant milk options, and sanctuary amenities.
           </p>
         </div>
-      </ScrollReveal>
+      </section>
 
-      <ScrollReveal className="section-container py-14" delay={0.1}>
-        <div className="max-w-3xl mx-auto">
-          <FAQAccordion />
-          
-          <div className="mt-12 text-center p-8 rounded-2xl" style={{ background: "#FFFFFA", border: "1px solid rgba(200,163,110,0.15)" }}>
-            <h3 className="text-xl font-700 mb-3" style={{ color: "#362321" }}>
-              Masih Punya Pertanyaan?
+      {/* ── Main FAQ Interactive Content ── */}
+      <section className="section-container py-14 md:py-20">
+        <ScrollReveal>
+          <FAQClient />
+
+          {/* Barista Concierge Assistance Card */}
+          <div className="max-w-3xl mx-auto mt-16 p-8 sm:p-10 rounded-3xl bg-white border border-[#EDEEEE] shadow-sm text-center">
+            <div className="w-12 h-12 rounded-2xl bg-[#007042]/10 text-[#007042] flex items-center justify-center mx-auto mb-4">
+              <MessageCircle size={22} />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-800 text-[#1A3C34]">
+              Still Have Questions?
             </h3>
-            <p className="text-sm mb-6" style={{ color: "#5a3b38" }}>
-              Jangan ragu untuk menghubungi tim customer service kami. Kami siap membantu kelancaran pesananmu!
+            <p className="text-sm text-[#666666] mt-2 max-w-md mx-auto leading-relaxed">
+              Our Barista Concierge is always happy to assist with roast recommendations, bean grinding advice, or sanctuary reservations.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
               <a
-                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Coffeehouse Lab! Saya ingin bertanya mengenai...")}`}
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Coffeehouse Lab Barista Concierge! Saya ingin bertanya mengenai...")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary w-full sm:w-auto px-6 py-3 justify-center"
+                className="btn-pill-primary inline-flex items-center gap-2 px-7 py-3 text-xs uppercase tracking-wider shadow-md"
               >
-                <MessageCircle size={18} />
-                Hubungi WhatsApp
+                <MessageCircle size={15} /> Chat via WhatsApp
               </a>
-              <Link href="/contact" className="btn-outline w-full sm:w-auto px-6 py-3 justify-center">
-                Lihat Halaman Kontak
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F7F7F7] hover:bg-[#EDEEEE] text-[#1A3C34] font-700 text-xs uppercase tracking-wider border border-[#EDEEEE] transition-colors"
+              >
+                <Mail size={15} /> Visit Contact Page
               </Link>
             </div>
           </div>
-        </div>
-      </ScrollReveal>
+        </ScrollReveal>
+      </section>
     </div>
   );
 }

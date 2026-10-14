@@ -29,7 +29,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         {/* Instant Priority Fallback Image (always present for fast loading & slow connection) */}
         <Image
-          src="/Home-page/Hero-section.jpg"
+          src="/Home-page/hero-section.jpg"
           alt="Coffeehouse Lab Hero"
           fill
           priority
@@ -47,7 +47,7 @@ export default function HeroSection() {
             loop
             muted
             playsInline
-            poster="/Home-page/Hero-section.jpg"
+            poster="/Home-page/hero-section.jpg"
             onPlaying={() => setIsVideoLoaded(true)}
             onError={() => {
               setIsVideoLoaded(false);
@@ -60,7 +60,7 @@ export default function HeroSection() {
               filter: "brightness(0.75) contrast(1.1) saturate(1.1)",
             }}
           >
-            <source src="/Home-page/Hero-section.mp4" type="video/mp4" />
+            <source src="/Home-page/hero-section.mp4" type="video/mp4" />
           </video>
         )}
       </div>

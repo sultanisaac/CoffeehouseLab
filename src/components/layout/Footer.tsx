@@ -27,7 +27,6 @@ const footerLinks = [
   { href: "/contact", label: "Kontak" },
   { href: "/faq", label: "FAQ Kopi" },
   { href: "/career", label: "Karir Barista" },
-  { href: "/partnership", label: "Kemitraan B2B" },
 ];
 
 export default function Footer() {

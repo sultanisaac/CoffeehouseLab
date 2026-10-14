@@ -14,7 +14,6 @@ const navLinks = [
   { href: "/about", label: "Our Story" },
   { href: "/faq", label: "FAQ" },
   { href: "/career", label: "Careers" },
-  { href: "/partnership", label: "Partnership" },
   { href: "/contact", label: "Contact" },
 ];
 

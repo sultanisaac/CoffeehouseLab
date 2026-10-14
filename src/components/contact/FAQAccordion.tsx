@@ -35,10 +35,10 @@ const FAQS = [
     a: (
       <>
         Tentu. Kami terbuka untuk kerja sama corporate, catering kantor, wholesale beans, dan supplier bahan baku. Kunjungi halaman{" "}
-        <Link href="/partnership" className="underline font-600 text-[#007042]">
-          Kemitraan
+        <Link href="/contact" className="underline font-600 text-[#007042]">
+          Kontak
         </Link>{" "}
-        untuk informasi lebih lanjut.
+        untuk informasi dan kolaborasi lebih lanjut.
       </>
     ),
   },

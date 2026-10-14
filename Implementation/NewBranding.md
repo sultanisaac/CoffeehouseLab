@@ -109,9 +109,8 @@ graph TD
     S2 --> S3[Step 3: About Page /about]
     S3 --> S4[Step 4: FAQ Page /faq]
     S4 --> S5[Step 5: Career Page /career]
-    S5 --> S6[Step 6: Partnership Page /partnership]
-    S6 --> S7[Step 7: Contact Page /contact]
-    S7 --> S8[Step 8: Menu Book Page /book]
+    S5 --> S6[Step 6: Contact Page /contact]
+    S6 --> S7[Step 7: Menu Book Page /book]
 ```
 
 ---
@@ -197,36 +196,22 @@ graph TD
 
 ---
 
-### Step 6: Partnership Page (`/partnership`)
-* **Target Files:**
-  * `src/app/(public)/partnership/page.tsx`
-* **Content & Features:**
-  * **Corporate & B2B Solutions:**
-    * Office Specialty Coffee Stations & Automated Bean Supply
-    * Wholesale Roasted Beans for Independent Cafes & Restaurants
-    * Customized Corporate Gifting & Coffee Discovery Boxes
-    * Event Espresso Bar Pop-ups & Catering
-  * **Farmer & Producer Collaboration:** Direct partnership program for Indonesian specialty coffee farm cooperatives.
-  * **Inquiry Form:** Structured form to capture company details, volume requirements, and specific coffee needs.
-
----
-
-### Step 7: Contact Page (`/contact`)
+### Step 6: Contact Page (`/contact`)
 * **Target Files:**
   * `src/app/(public)/contact/page.tsx`
   * `src/components/contact/ContactForm.tsx` (if present)
 * **Content & Features:**
-  * **Coffeehouse Concierge:** Warm invitation to reach out for general questions, private event bookings, or sensory feedback.
+  * **Coffeehouse Concierge:** Warm invitation to reach out for general questions, private event bookings, wholesale beans, or sensory feedback.
   * **Direct Contact Channels:**
     * Flagship Roastery Hotline & WhatsApp Concierge
     * Customer Care Email: `hello@coffeehouselab.com`
-    * Corporate Inquiries: `partner@coffeehouselab.com`
-  * **Interactive Contact Form:** Name, Email, Subject (General Inquiry, Cupping Session, Event Reservation, Feedback), and Message.
+    * Corporate & Wholesale: `partner@coffeehouselab.com`
+  * **Interactive Contact Form:** Name, Email, Subject (General Inquiry, Wholesale & Office Solutions, Cupping Session, Event Reservation, Feedback), and Message.
   * Embedded Map & Quick Navigation to all active sanctuaries.
 
 ---
 
-### Step 8: Menu Book Page (`/book`)
+### Step 7: Menu Book Page (`/book`)
 * **Target Files:**
   * `src/app/book/page.tsx`
   * `src/app/book/MenuBookClient.tsx`
@@ -251,11 +236,10 @@ graph TD
 | **Phase 1** | Home Page Rebrand | `src/app/(public)/page.tsx` & home components | Full coffeehouse hero, roast spectrum, artisanal menu |
 | **Phase 2** | Branches Sanctuary Page | `src/app/(public)/branches/page.tsx` & client | Coffeehouse amenities, location search, live status |
 | **Phase 3** | About Heritage Page | `src/app/(public)/about/page.tsx` | Bean sourcing story, roastery lab values |
-| **Phase 4** | FAQ Coffee Guide | `src/app/(public)/faq/page.tsx` | Coffee questions, roast levels, dairy options |
-| **Phase 5** | Career Barista Culture | `src/app/(public)/career/page.tsx` | Barista positions, coffee master pathway |
-| **Phase 6** | Partnership & B2B | `src/app/(public)/partnership/page.tsx` | Wholesale beans, office coffee solutions |
-| **Phase 7** | Contact Concierge | `src/app/(public)/contact/page.tsx` | Inquiries, private cuppings, direct links |
-| **Phase 8** | Digital Menu Book | `src/app/book/page.tsx` & client | Flipbook/catalog of espresso, pour-overs, pairings |
+| **Phase 4** | FAQ Coffee Guide | `src/app/(public)/faq/page.tsx` | Coffee questions, clean direct accordion | ✅ Completed |
+| **Phase 5** | Career Barista Culture | `src/app/(public)/career/page.tsx` & `[slug]` | Coffeehouse Lab roles, compact hero, WhatsApp flow | ✅ Completed |
+| **Phase 6** | Contact Concierge | `src/app/(public)/contact/page.tsx` | Inquiries, private cuppings, direct links |
+| **Phase 7** | Digital Menu Book | `src/app/book/page.tsx` & client | Flipbook/catalog of espresso, pour-overs, pairings |
 
 ---
 
