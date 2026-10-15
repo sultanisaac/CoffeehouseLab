@@ -27,27 +27,28 @@ const CategoryItem = ({
       value={cat}
       dragListener={false}
       dragControls={dragControls}
-      className="flex items-center justify-between p-4 bg-white border border-gray-100 rounded-xl shadow-sm"
+      className="flex items-center justify-between p-4 bg-white border border-[#EDEEEE] rounded-2xl shadow-xs hover:border-[#007042]/30 transition-all"
     >
       <div className="flex items-center gap-3">
         <div
           onPointerDown={(e) => dragControls.start(e)}
           style={{ touchAction: "none" }}
-          className="p-1 -ml-1 cursor-grab active:cursor-grabbing"
+          className="p-1 -ml-1 cursor-grab active:cursor-grabbing text-gray-400 hover:text-[#007042]"
         >
-          <GripVertical className="text-gray-300" size={20} />
+          <GripVertical size={20} />
         </div>
         <span className="text-2xl">{cat.emoji}</span>
         <div>
-          <div className="font-600 text-[#362321]">{cat.name}</div>
+          <div className="font-700 text-[#1E3932] text-sm">{cat.name}</div>
+          <div className="text-[10px] text-gray-400 font-600 uppercase tracking-wider">ID: {cat.id}</div>
         </div>
       </div>
-      <div className="flex items-center gap-2">
-        <button type="button" onClick={() => onEdit(cat)} className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
-          <Edit2 size={18} />
+      <div className="flex items-center gap-1.5">
+        <button type="button" onClick={() => onEdit(cat)} className="p-2 text-[#007042] hover:bg-[#007042]/10 rounded-xl transition-colors" title="Edit Category">
+          <Edit2 size={16} />
         </button>
-        <button type="button" onClick={() => onDelete(cat.id)} className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors">
-          <Trash2 size={18} />
+        <button type="button" onClick={() => onDelete(cat.id)} className="p-2 text-[#7A003C] hover:bg-red-50 rounded-xl transition-colors" title="Delete Category">
+          <Trash2 size={16} />
         </button>
       </div>
     </Reorder.Item>
@@ -93,16 +94,16 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Hapus kategori ini? (Pastikan tidak ada produk yang masih menggunakan kategori ini)")) return;
+    if (!confirm("Permanently delete this category? (Ensure no active offerings are assigned to it)")) return;
     
     try {
       const res = await fetch(`/api/categories/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Gagal menghapus kategori");
+      if (!res.ok) throw new Error("Failed to delete category");
       
       const newCats = localCategories.filter(c => c.id !== id);
       setLocalCategories(newCats);
       onCategoriesChange(newCats);
-      toast.success("Kategori dihapus");
+      toast.success("Category deleted");
     } catch (error: any) {
       toast.error(error.message);
     }
@@ -111,7 +112,7 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.id || !formData.name) {
-      toast.error("ID dan Nama wajib diisi");
+      toast.error("Category ID and Name are required");
       return;
     }
 
@@ -131,7 +132,7 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
         body: JSON.stringify(dataToSubmit),
       });
 
-      if (!res.ok) throw new Error("Gagal menyimpan kategori");
+      if (!res.ok) throw new Error("Failed to save category");
 
       const { category } = await res.json();
       
@@ -145,7 +146,7 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
       const sortedCats = newCats.sort((a, b) => a.order - b.order);
       setLocalCategories(sortedCats);
       onCategoriesChange(sortedCats);
-      toast.success("Kategori disimpan");
+      toast.success("Category saved");
       resetForm();
     } catch (error: any) {
       toast.error(error.message);
@@ -163,7 +164,7 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
         body: JSON.stringify({ categoryIds })
       });
       
-      if (!res.ok) throw new Error("Gagal menyusun ulang");
+      if (!res.ok) throw new Error("Failed to reorder categories");
       
       const data = await res.json();
       setLocalCategories(data.categories);
@@ -176,12 +177,15 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-[#FFFFFA] w-full max-w-2xl rounded-2xl shadow-xl flex flex-col max-h-[90vh]" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden" onClick={(e) => e.stopPropagation()}>
         
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-[#C8A36E]/20">
-          <h2 className="text-xl font-700 text-[#362321]">Kelola Kategori</h2>
-          <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-500">
+        <div className="flex items-center justify-between p-6 border-b border-[#EDEEEE]">
+          <div>
+            <h2 className="text-xl font-800 text-[#1E3932] tracking-tight">Manage Offering Categories</h2>
+            <p className="text-xs text-gray-500 font-500 mt-0.5">Organize beverage & bakery categories with drag-and-drop order</p>
+          </div>
+          <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-400 hover:text-gray-600">
             <X size={20} />
           </button>
         </div>
@@ -189,11 +193,11 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
         {/* Content */}
         <div className="p-6 flex flex-col flex-1 overflow-hidden">
           {/* Form */}
-          <form onSubmit={handleSubmit} className="mb-4 shrink-0 bg-gray-50 p-4 rounded-xl border border-gray-100">
-            <h3 className="text-sm font-600 mb-4">{editingId ? "Edit Kategori" : "Tambah Kategori Baru"}</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <form onSubmit={handleSubmit} className="mb-4 shrink-0 bg-[#F7F7F7] p-4 rounded-2xl border border-[#EDEEEE]">
+            <h3 className="text-xs font-700 uppercase tracking-wider text-[#1E3932] mb-3">{editingId ? "Edit Category" : "Add New Category"}</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
-                <label className="block text-xs font-500 mb-1">Nama Kategori (misal: Minuman Panas)</label>
+                <label className="block text-xs font-700 text-[#1E3932] mb-1">Category Name (e.g. Espresso Reserve)</label>
                 <input
                   type="text"
                   required
@@ -210,36 +214,36 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
                       setFormData({ ...formData, name: newName });
                     }
                   }}
-                  className="w-full px-3 py-2 rounded-lg border focus:ring-2 focus:ring-[#C8A36E]/20 focus:border-[#C8A36E] outline-none transition-all"
+                  className="w-full px-3 py-2 rounded-xl border border-[#EDEEEE] focus:ring-1 focus:ring-[#007042] focus:border-[#007042] outline-none text-sm font-500 bg-white"
                 />
               </div>
               <div>
-                <label className="block text-xs font-500 mb-1">Emoji (misal: ☕) - Opsional</label>
+                <label className="block text-xs font-700 text-[#1E3932] mb-1">Emoji Icon (e.g. ☕) - Optional</label>
                 <input
                   type="text"
                   value={formData.emoji}
                   onChange={(e) => setFormData({ ...formData, emoji: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border focus:ring-2 focus:ring-[#C8A36E]/20 focus:border-[#C8A36E] outline-none transition-all"
+                  className="w-full px-3 py-2 rounded-xl border border-[#EDEEEE] focus:ring-1 focus:ring-[#007042] focus:border-[#007042] outline-none text-sm font-500 bg-white"
                 />
               </div>
             </div>
             
             <div className="flex justify-end gap-2">
               {editingId && (
-                <button type="button" onClick={resetForm} className="px-4 py-2 text-sm text-gray-500 hover:bg-gray-100 rounded-lg">
-                  Batal
+                <button type="button" onClick={resetForm} className="px-4 py-2 text-xs font-700 text-gray-500 hover:bg-gray-200 rounded-xl transition-colors">
+                  Cancel
                 </button>
               )}
-              <button type="submit" className="bg-[#362321] text-white px-4 py-2 rounded-lg text-sm font-500 hover:bg-black flex items-center gap-2">
-                {editingId ? <Save size={16} /> : <Plus size={16} />}
-                {editingId ? "Simpan Perubahan" : "Tambah Kategori"}
+              <button type="submit" className="bg-[#007042] hover:bg-[#016241] text-white px-4 py-2 rounded-xl text-xs font-700 shadow-sm flex items-center gap-1.5 transition-all">
+                {editingId ? <Save size={14} /> : <Plus size={14} />}
+                {editingId ? "Save Changes" : "Add Category"}
               </button>
             </div>
           </form>
 
           {/* List */}
-          <div className="space-y-3 overflow-y-auto flex-1 pr-2 custom-scrollbar">
-            <Reorder.Group axis="y" values={localCategories} onReorder={handleReorder} className="space-y-3">
+          <div className="space-y-2.5 overflow-y-auto flex-1 pr-1 custom-scrollbar">
+            <Reorder.Group axis="y" values={localCategories} onReorder={handleReorder} className="space-y-2.5">
               {localCategories.map((cat) => (
                 <CategoryItem
                   key={cat.id}
@@ -250,8 +254,8 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
               ))}
             </Reorder.Group>
             {localCategories.length === 0 && (
-              <div className="text-center py-8 text-gray-500 text-sm">
-                Belum ada kategori.
+              <div className="text-center py-10 text-gray-400 text-xs font-500">
+                No categories created yet.
               </div>
             )}
           </div>
@@ -260,4 +264,3 @@ export default function CategoryManageModal({ isOpen, onClose, categories, onCat
     </div>
   );
 }
-

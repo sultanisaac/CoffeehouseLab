@@ -11,10 +11,10 @@ interface Props {
 export async function generateMetadata({ params }: Props) {
   const { branchId } = await params;
   const branch = await getBranch(branchId);
-  if (!branch) return { title: "Cabang Tidak Ditemukan" };
+  if (!branch) return { title: "Sanctuary Not Found" };
   return {
-    title: `Dashboard ${branch.name} · FreeNow`,
-    description: `Dashboard dan analitik untuk ${branch.name}`,
+    title: `${branch.name} Sanctuary Dashboard · Coffeehouse Lab`,
+    description: `Live orders queue and sanctuary operations for ${branch.name}`,
   };
 }
 

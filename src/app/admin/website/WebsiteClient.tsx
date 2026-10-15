@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import type { BranchConfig } from "@/lib/branches";
 import type { GlobalSettings, Career, Testimonial, EventPromoItem } from "@/lib/redis";
 import CareerSettings from "./CareerSettings";
 import EventPromoSettings from "./EventPromoSettings";
@@ -17,13 +16,13 @@ interface Props {
   adminId: string;
 }
 
-type Tab = "karir" | "eventPromo" | "promo" | "testimoni" | "instagram" | "akun";
+type Tab = "karir" | "eventPromo" | "promo" | "testimoni" | "instagram";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "karir", label: "Posisi Karir" },
-  { id: "eventPromo", label: "Event & Promo" },
+  { id: "karir", label: "Career Openings" },
+  { id: "eventPromo", label: "Events & Promos" },
   { id: "promo", label: "Pop-up Promo" },
-  { id: "testimoni", label: "Testimoni" },
+  { id: "testimoni", label: "Testimonials" },
   { id: "instagram", label: "Instagram Feed" },
 ];
 
@@ -40,8 +39,10 @@ export default function WebsiteClient({
   return (
     <div className="max-w-5xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-2xl font-800 text-[#362321]">Website</h1>
-        <p className="text-sm text-gray-500 mt-1">Kelola konten website publik dan akun login cabang.</p>
+        <h1 className="text-2xl font-extrabold text-[#1E3932]">Website Content</h1>
+        <p className="text-sm text-gray-500 mt-1">
+          Manage public website content, roastery career openings, events, announcements, and Instagram gallery.
+        </p>
       </div>
 
       {/* Tabs Navigation */}
@@ -51,9 +52,9 @@ export default function WebsiteClient({
             key={tab.id}
             id={`website-tab-${tab.id}`}
             onClick={() => setActiveTab(tab.id)}
-            className={`pb-3 text-sm font-700 transition-colors border-b-2 ${
+            className={`pb-3 text-sm font-bold transition-colors border-b-2 ${
               activeTab === tab.id
-                ? "border-[#C8A36E] text-[#362321]"
+                ? "border-[#007042] text-[#1E3932]"
                 : "border-transparent text-gray-400 hover:text-gray-600"
             }`}
           >

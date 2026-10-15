@@ -80,7 +80,6 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
     setCropperSource(null);
     if (!editingTestimonial) return;
 
-    // Show temporary local preview instantly
     const localPreview = URL.createObjectURL(croppedBlob);
     setEditingTestimonial((prev) => (prev ? { ...prev, avatarUrl: localPreview } : null));
 
@@ -93,7 +92,7 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
       const imageUrl = await uploadImageToImgBB(formData);
       setEditingTestimonial((prev) => (prev ? { ...prev, avatarUrl: imageUrl } : null));
     } catch (err: any) {
-      setMessage({ text: err.message || "Gagal upload gambar", type: "error" });
+      setMessage({ text: err.message || "Failed to upload avatar", type: "error" });
     } finally {
       setIsUploading(false);
     }
@@ -129,7 +128,7 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
       });
       
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Gagal menyimpan testimoni");
+      if (!res.ok) throw new Error(data.error || "Failed to save testimonial");
 
       if (isNew) {
         setTestimonials([data, ...testimonials]);
@@ -137,25 +136,25 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
         setTestimonials(testimonials.map(t => t.id === data.id ? data : t));
       }
       
-      setMessage({ text: "Berhasil menyimpan testimoni!", type: "success" });
+      setMessage({ text: "Testimonial successfully saved!", type: "success" });
       setTimeout(() => setEditingTestimonial(null), 1500);
     } catch (err: any) {
-      setMessage({ text: err.message || "Gagal menyimpan.", type: "error" });
+      setMessage({ text: err.message || "Failed to save.", type: "error" });
     } finally {
       setIsLoading(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Yakin ingin menghapus testimoni ini?")) return;
+    if (!confirm("Are you sure you want to delete this testimonial?")) return;
     
     try {
       const res = await fetch(`/api/settings/testimonials/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Gagal menghapus");
+      if (!res.ok) throw new Error("Failed to delete");
       
       setTestimonials(testimonials.filter(t => t.id !== id));
     } catch (err: any) {
-      alert("Gagal menghapus: " + err.message);
+      alert("Failed to delete: " + err.message);
     }
   };
 
@@ -171,7 +170,7 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
 
   const renderStars = (rating: number) => {
     return Array(5).fill(0).map((_, i) => (
-      <Star key={i} size={14} className={i < rating ? "fill-yellow-400 text-yellow-400" : "fill-gray-200 text-gray-200"} />
+      <Star key={i} size={14} className={i < rating ? "fill-amber-400 text-amber-400" : "fill-gray-200 text-gray-200"} />
     ));
   };
 
@@ -179,38 +178,38 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
     <div className="mb-12">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-800 text-[#362321]">Testimoni Pelanggan</h2>
-          <p className="text-sm text-gray-500">Kelola testimoni yang akan ditampilkan di halaman utama.</p>
+          <h2 className="text-2xl font-extrabold text-[#1E3932]">Patron Testimonials</h2>
+          <p className="text-sm text-gray-500">Manage customer reviews and feedback displayed on the public homepage.</p>
         </div>
         <button
           onClick={handleCreateClick}
-          className="btn-primary px-4 py-2 text-sm flex items-center gap-2"
+          className="bg-[#007042] hover:bg-[#1E3932] text-white font-bold px-4 py-2 text-sm flex items-center gap-2 rounded-xl transition-colors shadow-sm"
         >
-          <Plus size={16} /> Tambah Testimoni
+          <Plus size={16} /> Add Testimonial
         </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
         {testimonials.length === 0 ? (
-          <div className="col-span-2 bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-8 text-center text-gray-500 text-sm font-500">
-            Belum ada testimoni yang ditambahkan.
+          <div className="col-span-2 bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-8 text-center text-gray-500 text-sm font-medium">
+            No testimonials added yet.
           </div>
         ) : (
           testimonials.map(testimonial => (
             <div key={testimonial.id} className="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col gap-3 relative overflow-hidden">
-              <div className={`absolute top-0 right-0 w-24 h-24 rounded-bl-full opacity-10 ${testimonial.isActive ? "bg-green-500" : "bg-gray-400"}`}></div>
+              <div className={`absolute top-0 right-0 w-24 h-24 rounded-bl-full opacity-10 ${testimonial.isActive ? "bg-[#007042]" : "bg-gray-400"}`}></div>
               
               <div className="flex justify-between items-start mb-2 z-10">
                 <div className="flex items-center gap-3">
                   {testimonial.avatarUrl ? (
                     <img src={testimonial.avatarUrl} alt={testimonial.name} className="w-12 h-12 rounded-full object-cover border border-gray-200" />
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-[#F8F3E8] flex items-center justify-center text-[#C8A36E] font-800 text-lg border border-[#E6D5B8]">
+                    <div className="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center text-[#007042] font-extrabold text-lg border border-emerald-200">
                       {testimonial.name.charAt(0).toUpperCase()}
                     </div>
                   )}
                   <div>
-                    <h3 className="font-800 text-lg text-[#362321] leading-tight">{testimonial.name}</h3>
+                    <h3 className="font-extrabold text-lg text-[#1E3932] leading-tight">{testimonial.name}</h3>
                     <div className="flex items-center gap-1 mt-1">
                       {renderStars(testimonial.rating)}
                     </div>
@@ -223,15 +222,15 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleEditClick(testimonial)}
-                    className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 hover:bg-blue-100 transition-colors"
-                    title="Edit Testimoni"
+                    className="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-[#007042] hover:bg-emerald-100 transition-colors"
+                    title="Edit Testimonial"
                   >
                     <Edit3 size={14} />
                   </button>
                   <button
                     onClick={() => handleDelete(testimonial.id)}
                     className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-600 hover:bg-red-100 transition-colors"
-                    title="Hapus Testimoni"
+                    title="Delete Testimonial"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -239,8 +238,8 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
               </div>
 
               <div className="z-10 mt-2">
-                <span className={`text-xs px-2 py-0.5 rounded-full font-600 mb-2 inline-block ${testimonial.isActive ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"}`}>
-                  {testimonial.isActive ? "Aktif" : "Nonaktif"}
+                <span className={`text-xs px-2 py-0.5 rounded-full font-semibold mb-2 inline-block ${testimonial.isActive ? "bg-emerald-100 text-emerald-800" : "bg-gray-100 text-gray-600"}`}>
+                  {testimonial.isActive ? "Active" : "Inactive"}
                 </span>
                 <p className="text-sm text-gray-600 line-clamp-3 italic">"{testimonial.review}"</p>
               </div>
@@ -251,7 +250,7 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
 
       {editingTestimonial && (
         <div 
-          className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 overflow-y-auto pt-20 pb-10"
+          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto pt-20 pb-10 backdrop-blur-xs"
           onClick={() => setEditingTestimonial(null)}
         >
           <div 
@@ -259,9 +258,9 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gray-50">
-              <h3 className="font-800 text-[#362321] flex items-center gap-2">
-                <MessageSquare size={18} />
-                {isCreating ? "Tambah Testimoni Baru" : `Edit Testimoni ${editingTestimonial.name}`}
+              <h3 className="font-extrabold text-[#1E3932] flex items-center gap-2">
+                <MessageSquare size={18} className="text-[#007042]" />
+                {isCreating ? "Add New Testimonial" : `Edit Testimonial: ${editingTestimonial.name}`}
               </h3>
               <button onClick={() => setEditingTestimonial(null)} className="p-1 rounded-full hover:bg-gray-200 text-gray-500">
                 <X size={20} />
@@ -270,7 +269,7 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
             
             <form onSubmit={handleSave} className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
               {message.text && (
-                <div className={`p-3 rounded-lg text-sm font-600 ${message.type === "error" ? "bg-red-50 text-red-600" : "bg-green-50 text-green-600"}`}>
+                <div className={`p-3 rounded-lg text-sm font-semibold ${message.type === "error" ? "bg-red-50 text-red-600" : "bg-emerald-50 text-emerald-700"}`}>
                   {message.text}
                 </div>
               )}
@@ -283,58 +282,58 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
                     name="isActive"
                     checked={editingTestimonial.isActive ?? true}
                     onChange={handleChange}
-                    className="w-4 h-4 rounded text-[#C8A36E] focus:ring-[#C8A36E]"
+                    className="w-4 h-4 rounded text-[#007042] focus:ring-[#007042]"
                   />
-                  <label htmlFor="isActive" className="text-sm font-600 text-gray-700 cursor-pointer">
-                    Tampilkan di halaman utama
+                  <label htmlFor="isActive" className="text-sm font-semibold text-gray-700 cursor-pointer">
+                    Display on Homepage
                   </label>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-600 text-gray-500 mb-1">Nama Pelanggan *</label>
+                    <label className="block text-xs font-semibold text-gray-500 mb-1">Patron Name *</label>
                     <input
                       type="text"
                       name="name"
                       value={editingTestimonial.name || ""}
                       onChange={handleChange}
                       required
-                      placeholder="Cth: Budi S."
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 outline-none focus:border-[#C8A36E] text-sm"
+                      placeholder="e.g. Alex M."
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 outline-none focus:border-[#007042] text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-600 text-gray-500 mb-1">Sumber (Opsional)</label>
+                    <label className="block text-xs font-semibold text-gray-500 mb-1">Source (Optional)</label>
                     <input
                       type="text"
                       name="source"
                       value={editingTestimonial.source || ""}
                       onChange={handleChange}
-                      placeholder="Cth: Google Review, Verified Customer"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 outline-none focus:border-[#C8A36E] text-sm"
+                      placeholder="e.g. Google Maps Review, Verified Patron"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 outline-none focus:border-[#007042] text-sm"
                     />
                   </div>
                 </div>
                 
                 <div>
-                  <label className="block text-xs font-600 text-gray-500 mb-1">Rating *</label>
+                  <label className="block text-xs font-semibold text-gray-500 mb-1">Rating *</label>
                   <select
                     name="rating"
                     value={editingTestimonial.rating || 5}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 outline-none focus:border-[#C8A36E] text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 outline-none focus:border-[#007042] text-sm"
                   >
-                    <option value="5">⭐⭐⭐⭐⭐ (5 Bintang)</option>
-                    <option value="4">⭐⭐⭐⭐ (4 Bintang)</option>
-                    <option value="3">⭐⭐⭐ (3 Bintang)</option>
-                    <option value="2">⭐⭐ (2 Bintang)</option>
-                    <option value="1">⭐ (1 Bintang)</option>
+                    <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+                    <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+                    <option value="3">⭐⭐⭐ (3 Stars)</option>
+                    <option value="2">⭐⭐ (2 Stars)</option>
+                    <option value="1">⭐ (1 Star)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-600 text-gray-500 mb-2">Foto / Avatar (Opsional)</label>
+                  <label className="block text-xs font-semibold text-gray-500 mb-2">Avatar Photo (Optional)</label>
                   <input
                     type="file"
                     accept="image/*"
@@ -346,13 +345,12 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
                     {editingTestimonial.avatarUrl ? (
                       <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-gray-200 group shrink-0 shadow-sm bg-gray-100">
                         <img src={editingTestimonial.avatarUrl} alt="Preview Avatar" className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-200" />
-                        {/* Hover Overlay with Trash Icon */}
                         <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
                           <button
                             type="button"
                             onClick={handleRemoveAvatar}
                             className="p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full transition-transform transform hover:scale-110 shadow-md cursor-pointer"
-                            title="Hapus avatar"
+                            title="Remove avatar"
                           >
                             <Trash2 size={14} />
                           </button>
@@ -361,7 +359,7 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
                     ) : (
                       <div 
                         onClick={() => fileInputRef.current?.click()}
-                        className="w-16 h-16 rounded-full bg-gray-100 hover:bg-[#F8F3E8]/50 flex items-center justify-center text-gray-400 hover:text-[#C8A36E] border-2 border-gray-200 border-dashed shrink-0 cursor-pointer transition-colors group"
+                        className="w-16 h-16 rounded-full bg-gray-100 hover:bg-emerald-50/50 flex items-center justify-center text-gray-400 hover:text-[#007042] border-2 border-gray-200 border-dashed shrink-0 cursor-pointer transition-colors group"
                         title="Upload avatar"
                       >
                         <ImageIcon size={22} className="group-hover:scale-110 transition-transform" />
@@ -373,37 +371,37 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
                           disabled={isUploading}
-                          className="px-3 py-1.5 bg-white border border-gray-200 hover:border-[#C8A36E] text-gray-700 hover:text-[#362321] text-xs font-600 rounded-xl transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                          className="px-3 py-1.5 bg-white border border-gray-200 hover:border-[#007042] text-gray-700 hover:text-[#1E3932] text-xs font-semibold rounded-xl transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                         >
-                          <UploadCloud size={14} className="text-[#C8A36E]" />
-                          {isUploading ? "Mengunggah..." : editingTestimonial.avatarUrl ? "Ganti Avatar" : "Pilih Avatar"}
+                          <UploadCloud size={14} className="text-[#007042]" />
+                          {isUploading ? "Uploading..." : editingTestimonial.avatarUrl ? "Change Avatar" : "Select Avatar"}
                         </button>
                         {editingTestimonial.avatarUrl && (
                           <button
                             type="button"
                             onClick={handleRemoveAvatar}
-                            className="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-600 rounded-xl transition-colors flex items-center gap-1 cursor-pointer"
-                            title="Hapus avatar"
+                            className="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold rounded-xl transition-colors flex items-center gap-1 cursor-pointer"
+                            title="Remove avatar"
                           >
                             <Trash2 size={13} />
-                            Hapus
+                            Remove
                           </button>
                         )}
                       </div>
-                      <p className="text-[11px] text-gray-400">Gunakan rasio 1:1 • Otomatis dipotong bulat/persegi</p>
+                      <p className="text-[11px] text-gray-400">1:1 square ratio • Automatically centered</p>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-600 text-gray-500 mb-1">Isi Testimoni *</label>
+                  <label className="block text-xs font-semibold text-gray-500 mb-1">Review Body *</label>
                   <textarea
                     name="review"
                     value={editingTestimonial.review || ""}
                     onChange={handleChange}
                     required
-                    placeholder="Tulis ulasan pelanggan di sini..."
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 outline-none focus:border-[#C8A36E] text-sm resize-none"
+                    placeholder="Enter patron review text here..."
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 outline-none focus:border-[#007042] text-sm resize-none"
                     rows={4}
                   />
                 </div>
@@ -413,17 +411,17 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
                 <button
                   type="button"
                   onClick={() => setEditingTestimonial(null)}
-                  className="px-4 py-2 rounded-xl text-sm font-600 text-gray-600 hover:bg-gray-100"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-100"
                 >
-                  Batal
+                  Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isLoading || isUploading}
-                  className="px-6 py-2 rounded-xl text-sm font-700 text-white bg-[#C8A36E] hover:opacity-90 disabled:opacity-50 flex items-center gap-2"
+                  className="px-6 py-2 rounded-xl text-sm font-bold text-white bg-[#007042] hover:bg-[#1E3932] disabled:opacity-50 flex items-center gap-2 transition-colors"
                 >
                   <Save size={16} />
-                  {isLoading ? "Menyimpan..." : "Simpan Testimoni"}
+                  {isLoading ? "Saving..." : "Save Testimonial"}
                 </button>
               </div>
             </form>
@@ -438,7 +436,7 @@ export default function TestimonialSettings({ initialTestimonials }: Props) {
         fileName={cropperFileName}
         aspectRatio={1}
         aspectRatioLabel="1:1 (Avatar)"
-        title="Atur Foto Profil / Avatar (1:1)"
+        title="Adjust Profile Photo (1:1)"
         onCropComplete={handleCropComplete}
         onCancel={handleCropCancel}
       />

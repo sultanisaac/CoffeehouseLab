@@ -5,7 +5,6 @@ import { Save, UploadCloud, X, Link as LinkIcon, Trash2 } from "lucide-react";
 import type { GlobalSettings, PromoPopupSettings } from "@/lib/redis";
 import { useRouter } from "next/navigation";
 import { uploadImageToImgBB } from "@/app/admin/menu/actions";
-import Image from "next/image";
 import ImageCropperModal from "@/components/ui/ImageCropperModal";
 
 interface Props {
@@ -17,7 +16,7 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
     isActive: false,
     title: "",
     description: "",
-    buttonText: "Pesan Sekarang",
+    buttonText: "Order Now",
     buttonUrl: "/book",
     imageUrl: "",
     ...(initialSettings.promoPopup || {}),
@@ -103,7 +102,7 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
         body: JSON.stringify({
           promoPopup: { 
             ...settings, 
-            buttonText: settings.buttonText?.trim() || "Pesan Sekarang",
+            buttonText: settings.buttonText?.trim() || "Order Now",
             buttonUrl: settings.buttonUrl?.trim() || "/book",
             imageUrl: finalImageUrl 
           },
@@ -111,10 +110,10 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
       });
 
       if (!res.ok) {
-        throw new Error("Gagal menyimpan pengaturan popup");
+        throw new Error("Failed to save popup settings");
       }
 
-      setMessage({ text: "Pengaturan Pop-up Promo berhasil disimpan!", type: "success" });
+      setMessage({ text: "Promotional Pop-up settings successfully saved!", type: "success" });
       router.refresh();
       
       setTimeout(() => setMessage({ text: "", type: "" }), 3000);
@@ -131,25 +130,25 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
     <div className="bg-white p-6 sm:p-8 rounded-[2rem] shadow-sm border border-gray-100 mb-8 animate-in fade-in duration-300">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h2 className="text-xl font-700 text-[#362321]">Pengaturan Pop-up Promo</h2>
+          <h2 className="text-xl font-bold text-[#1E3932]">Promotional Pop-up Settings</h2>
           <p className="text-sm text-gray-500 mt-1">
-            Ubah teks dan gambar langsung pada preview di bawah. Pop-up ini muncul saat pengunjung membuka website.
+            Live interactive preview below. This modal displays when patrons visit the website.
           </p>
         </div>
         
         <div className="flex items-center gap-4">
           {message.text && (
-            <span className={`text-sm font-600 ${message.type === 'error' ? 'text-red-500' : 'text-green-500'}`}>
+            <span className={`text-sm font-semibold ${message.type === 'error' ? 'text-red-500' : 'text-emerald-700'}`}>
               {message.text}
             </span>
           )}
           <button
             onClick={handleSave}
             disabled={isLoading}
-            className="flex items-center gap-2 bg-[#C8A36E] hover:bg-[#b08f60] text-white px-6 py-2.5 rounded-xl font-600 transition-colors disabled:opacity-50 shadow-lg shadow-[#C8A36E]/20"
+            className="flex items-center gap-2 bg-[#007042] hover:bg-[#1E3932] text-white px-6 py-2.5 rounded-xl font-bold transition-colors disabled:opacity-50 shadow-md"
           >
             <Save size={18} />
-            {isLoading ? "Menyimpan..." : "Simpan Perubahan"}
+            {isLoading ? "Saving..." : "Save Changes"}
           </button>
         </div>
       </div>
@@ -158,8 +157,8 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
         {/* Settings Header */}
         <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex items-center justify-between">
           <div>
-            <h3 className="font-600 text-[#362321] text-sm">Status Pop-up</h3>
-            <p className="text-xs text-gray-500 mt-0.5">Tampilkan pop-up ini di halaman publik.</p>
+            <h3 className="font-bold text-[#1E3932] text-sm">Pop-up Status</h3>
+            <p className="text-xs text-gray-500 mt-0.5">Show this modal to visitors on the public storefront.</p>
           </div>
           <label className="relative inline-flex items-center cursor-pointer">
             <input
@@ -169,41 +168,41 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
               onChange={handleChange}
               className="sr-only peer"
             />
-            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#C8A36E]"></div>
+            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#007042]"></div>
           </label>
         </div>
 
-        {/* Tombol & Aksi Navigasi */}
+        {/* Action Button & Destination Settings */}
         <div className="p-5 rounded-2xl border border-gray-200 bg-gray-50 flex flex-col gap-4">
           <div>
-            <h3 className="font-600 text-[#362321] text-sm flex items-center gap-2">
-              <LinkIcon size={16} className="text-[#C8A36E]" />
-              Pengaturan Tombol & Tautan Tujuan
+            <h3 className="font-bold text-[#1E3932] text-sm flex items-center gap-2">
+              <LinkIcon size={16} className="text-[#007042]" />
+              Action Button & Target Route
             </h3>
             <p className="text-xs text-gray-500 mt-0.5">
-              Sesuaikan teks tombol dan tentukan URL tujuan pengunjung saat mengklik tombol promo.
+              Customize call-to-action button copy and where patrons are navigated upon clicking.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             <div>
-              <label className="block text-xs font-600 text-[#362321] mb-1.5">
-                Teks Tombol Aksi
+              <label className="block text-xs font-semibold text-[#1E3932] mb-1.5">
+                Button Text
               </label>
               <input
                 type="text"
                 name="buttonText"
                 value={settings.buttonText}
                 onChange={handleChange}
-                placeholder="Pesan Sekarang"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#C8A36E] text-sm text-[#362321]"
+                placeholder="Order Now"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#007042] text-sm text-[#1E3932]"
               />
-              <p className="text-[11px] text-gray-400 mt-1">Cth: Pesan Sekarang, Lihat Menu, Klaim Promo</p>
+              <p className="text-[11px] text-gray-400 mt-1">e.g. Order Now, Explore Menu, View Tasting Box</p>
             </div>
 
             <div>
-              <label className="block text-xs font-600 text-[#362321] mb-1.5">
-                URL / Halaman Tujuan
+              <label className="block text-xs font-semibold text-[#1E3932] mb-1.5">
+                Target Route / URL
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
@@ -215,11 +214,11 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
                   value={settings.buttonUrl || ""}
                   onChange={handleChange}
                   placeholder="/book"
-                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#C8A36E] text-sm text-[#362321]"
+                  className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#007042] text-sm text-[#1E3932]"
                 />
               </div>
               <p className="text-[11px] text-gray-400 mt-1">
-                Cth: <code className="bg-gray-200 px-1 py-0.5 rounded text-[10px]">/book</code>, <code className="bg-gray-200 px-1 py-0.5 rounded text-[10px]">/career</code>, atau <code className="bg-gray-200 px-1 py-0.5 rounded text-[10px]">https://wa.me/...</code>
+                e.g. <code className="bg-gray-200 px-1 py-0.5 rounded text-[10px]">/book</code>, <code className="bg-gray-200 px-1 py-0.5 rounded text-[10px]">/career</code>, or <code className="bg-gray-200 px-1 py-0.5 rounded text-[10px]">https://wa.me/...</code>
               </p>
             </div>
           </div>
@@ -251,11 +250,11 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
                   onClick={() => fileInputRef.current?.click()}
                   className="py-16 px-4 text-gray-400 flex flex-col items-center gap-2 cursor-pointer w-full hover:bg-gray-200/50 transition-colors"
                 >
-                  <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-400 group-hover:text-[#C8A36E]">
+                  <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-400 group-hover:text-[#007042]">
                     <UploadCloud size={24} />
                   </div>
-                  <span className="text-sm font-600 text-gray-600">Pilih Flyer Promo</span>
-                  <span className="text-[11px] text-gray-400">Format JPG/PNG • Otomatis dipotong rasio 4:5</span>
+                  <span className="text-sm font-semibold text-gray-600">Select Promo Flyer</span>
+                  <span className="text-[11px] text-gray-400">JPG/PNG format • Auto-cropped to 4:5 ratio</span>
                 </div>
               )}
               
@@ -268,19 +267,19 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isLoading}
-                    className="bg-white text-gray-800 px-4 py-2.5 rounded-xl font-600 text-xs sm:text-sm flex items-center gap-2 hover:bg-gray-100 transition-all shadow-lg cursor-pointer"
+                    className="bg-white text-gray-800 px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 hover:bg-gray-100 transition-all shadow-lg cursor-pointer"
                   >
-                    <UploadCloud size={16} className="text-[#C8A36E]" />
-                    Ganti Flyer
+                    <UploadCloud size={16} className="text-[#007042]" />
+                    Change Flyer
                   </button>
                   <button 
                     type="button"
                     onClick={handleRemoveImage}
                     className="bg-red-600 hover:bg-red-700 text-white p-2.5 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all shadow-lg cursor-pointer"
-                    title="Hapus gambar promo"
+                    title="Remove flyer image"
                   >
                     <Trash2 size={16} />
-                    <span className="hidden sm:inline">Hapus Flyer</span>
+                    <span className="hidden sm:inline">Delete Flyer</span>
                   </button>
                 </div>
               )}
@@ -293,17 +292,17 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
                 name="title"
                 value={settings.title}
                 onChange={handleChange}
-                placeholder="Judul Pop-up (Mis: Diskon 20%)"
-                className="text-2xl font-800 text-[#362321] leading-tight mt-1 text-center bg-transparent border-b-2 border-transparent hover:border-gray-200 focus:border-[#C8A36E] outline-none transition-colors w-full px-2 py-1 placeholder:text-gray-300"
+                placeholder="Pop-up Title (e.g. 20% Off Tasting Box)"
+                className="text-2xl font-extrabold text-[#1E3932] leading-tight mt-1 text-center bg-transparent border-b-2 border-transparent hover:border-gray-200 focus:border-[#007042] outline-none transition-colors w-full px-2 py-1 placeholder:text-gray-300"
               />
               
               <textarea
                 name="description"
                 value={settings.description}
                 onChange={handleChange}
-                placeholder="Deskripsi singkat promo..."
+                placeholder="Short promo summary or offer terms..."
                 rows={3}
-                className="text-[#5a3b38] text-sm leading-relaxed mb-1 text-center bg-transparent border-2 border-transparent hover:border-gray-100 focus:border-[#C8A36E] rounded-xl outline-none transition-colors w-full p-2 resize-none placeholder:text-gray-300"
+                className="text-gray-600 text-sm leading-relaxed mb-1 text-center bg-transparent border-2 border-transparent hover:border-gray-100 focus:border-[#007042] rounded-xl outline-none transition-colors w-full p-2 resize-none placeholder:text-gray-300"
               />
               
               <div className="mt-2 relative group">
@@ -312,16 +311,15 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
                   name="buttonText"
                   value={settings.buttonText}
                   onChange={handleChange}
-                  placeholder="Teks Tombol (Mis: Pesan Sekarang)"
-                  className="btn-primary w-full text-center py-3 text-base shadow-lg shadow-red-900/20 cursor-text z-10 relative bg-transparent border-none outline-none placeholder:text-white/50"
-                  style={{ backgroundColor: "#8b201d" }}
+                  placeholder="Button Text (e.g. Order Now)"
+                  className="w-full text-center py-3 text-base text-white font-bold rounded-xl shadow-lg cursor-text z-10 relative bg-[#007042] border-none outline-none placeholder:text-white/60"
                 />
                 <div className="absolute inset-0 border-2 border-transparent group-hover:border-white/30 rounded-xl pointer-events-none transition-colors z-20"></div>
               </div>
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-gray-400 mt-1">
-                <LinkIcon size={12} className="text-[#C8A36E]" />
-                <span>Mengarahkan ke: <span className="font-semibold text-gray-600">{settings.buttonUrl?.trim() || "/book"}</span></span>
+                <LinkIcon size={12} className="text-[#007042]" />
+                <span>Navigates to: <span className="font-semibold text-gray-600">{settings.buttonUrl?.trim() || "/book"}</span></span>
               </div>
             </div>
           </div>
@@ -334,8 +332,8 @@ export default function PromoPopupSettingsForm({ initialSettings }: Props) {
         imageSrc={cropperSource}
         fileName={cropperFileName}
         aspectRatio={4 / 5}
-        aspectRatioLabel="4:5 (Flyer Promo)"
-        title="Atur Flyer Pop-up Promo (4:5)"
+        aspectRatioLabel="4:5 (Promo Flyer)"
+        title="Adjust Promo Flyer (4:5)"
         onCropComplete={handleCropComplete}
         onCancel={handleCropCancel}
       />

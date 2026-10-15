@@ -43,42 +43,42 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
   const handlePrintFullGuide = () => {
     const printWindow = window.open("", "_blank");
     if (!printWindow) {
-      alert("Izinkan popup untuk mencetak dokumen panduan.");
+      alert("Please allow popups to print the guide document.");
       return;
     }
 
     printWindow.document.write(`
       <!DOCTYPE html>
-      <html lang="id">
+      <html lang="en">
       <head>
         <meta charset="UTF-8">
-        <title>Panduan Penggunaan Kelola Cabang - FreeNow Bakery & Ice Cream</title>
+        <title>Branch & Sanctuary Operations Guide - Coffeehouse Lab</title>
         <style>
-          @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
           @page { size: A4; margin: 15mm; }
           body {
-            font-family: 'Outfit', sans-serif;
-            color: #362321;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1E3932;
             line-height: 1.5;
             background: #fff;
             margin: 0;
             padding: 16px;
           }
-          h1, h2, h3 { color: #362321; margin-top: 20px; margin-bottom: 6px; }
-          h1 { font-size: 22px; border-bottom: 2px solid #C8A36E; padding-bottom: 6px; }
-          h2 { font-size: 16px; color: #8A6434; border-left: 4px solid #C8A36E; padding-left: 8px; margin-top: 16px; }
+          h1, h2, h3 { color: #1E3932; margin-top: 20px; margin-bottom: 6px; }
+          h1 { font-size: 22px; border-bottom: 2px solid #007042; padding-bottom: 6px; }
+          h2 { font-size: 16px; color: #007042; border-left: 4px solid #007042; padding-left: 8px; margin-top: 16px; }
           h3 { font-size: 14px; }
-          p, li { font-size: 12px; color: #4a3230; }
+          p, li { font-size: 12px; color: #2D3748; }
           .header-box {
-            background: #F8F3E8;
+            background: #F4FBF7;
             padding: 14px 18px;
             border-radius: 8px;
-            border: 1px solid #ebd9bf;
+            border: 1px solid #C7EAD8;
             margin-bottom: 16px;
           }
           .badge {
             display: inline-block;
-            background: #C8A36E;
+            background: #007042;
             color: #fff;
             padding: 3px 8px;
             border-radius: 4px;
@@ -86,14 +86,14 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
             font-weight: 700;
           }
           .alert-critical {
-            background: #fef2f2;
-            border-left: 4px solid #dc2626;
+            background: #FEF2F2;
+            border-left: 4px solid #DC2626;
             padding: 10px 14px;
             margin: 12px 0;
             border-radius: 4px;
             font-size: 12px;
           }
-          .alert-critical strong { color: #991b1b; }
+          .alert-critical strong { color: #991B1B; }
           table {
             width: 100%;
             border-collapse: collapse;
@@ -101,14 +101,14 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
             font-size: 11px;
           }
           th, td {
-            border: 1px solid #e0d5c8;
+            border: 1px solid #E2E8F0;
             padding: 7px 9px;
             text-align: left;
           }
-          th { background: #F8F3E8; font-weight: 700; color: #362321; }
+          th { background: #F4FBF7; font-weight: 700; color: #1E3932; }
           .step-box {
-            background: #faf8f5;
-            border: 1px solid #efe8dd;
+            background: #FAFAFA;
+            border: 1px solid #E2E8F0;
             border-radius: 6px;
             padding: 10px 14px;
             margin: 8px 0;
@@ -122,63 +122,54 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
       </head>
       <body>
         <div class="header-box">
-          <span class="badge">SOP OPERASIONAL MULTI-CABANG</span>
-          <h1 style="margin-top: 8px; margin-bottom: 4px;">Panduan Kelola Cabang & Outlet (/admin/cabang)</h1>
-          <p style="margin: 0; font-weight: 600;">FreeNow Bakery & Ice Cream — Petunjuk Lengkap Admin & Kasir</p>
+          <span class="badge">MULTI-SANCTUARY OPERATIONAL SOP</span>
+          <h1 style="margin-top: 8px; margin-bottom: 4px;">Sanctuary & Branch Management Guide (/admin/cabang)</h1>
+          <p style="margin: 0; font-weight: 600;">Coffeehouse Lab — Roasteries & Slow Bar Sanctuaries</p>
         </div>
 
         <div class="alert-critical">
-          <strong>PENTING: Aturan Akses Staf Non-Admin (Kasir / Supervisor Cabang):</strong><br/>
-          Website publik sengaja tidak menyediakan tombol login kasir demi estetika toko. Staf cabang yang ingin mengakses sistem POS cabang masing-masing <strong>wajib mengetikkan langsung rute <code>/login</code> di URL browser</strong> (contoh: <code>https://www.freenow-bakery.com/login</code>), lalu masukkan Login ID dan Password kasir yang terdaftar. Sistem akan langsung mengarahkan kasir ke dashboard gerai terkait.
+          <strong>IMPORTANT: Staff & Cashier Access Protocol:</strong><br/>
+          To maintain roastery minimalism, public customer headers contain no staff login link. Branch staff accessing their respective POS register must <strong>navigate directly to <code>/login</code> in the browser</strong> (e.g. <code>https://coffeehouselab.com/login</code>) and enter their branch credentials. The system automatically launches their branch POS.
         </div>
 
-        <h2>1. Alur Tambah Cabang Baru (Create)</h2>
+        <h2>1. Adding a New Sanctuary (Creation Workflow)</h2>
         <div class="step-box">
           <ol>
-            <li>Klik tombol <strong>"+ Tambah Cabang Baru"</strong> di sudut kanan atas halaman <code>/admin/cabang</code>.</li>
-            <li>Sistem akan membuat ID Cabang unik secara otomatis (contoh: <code>branch_1712...</code>).</li>
-            <li>Unggah 1 Foto Utama Gerai (Landscape 16:9) dari perangkat lokal.</li>
-            <li>Unggah hingga 4 foto suasana gerai pada slot galeri tambahan.</li>
-            <li>Lengkapi Nama Cabang, URL Slug publik (<code>/branches/[slug]</code>), Jam Operasional, Alamat, dan tautan Google Maps.</li>
-            <li>Atur fasilitas toko (pilih dari rekomendasi atau tambahkan fasilitas kustom).</li>
-            <li>Atur akun kasir: <strong>Login ID Kasir</strong> dan <strong>Password Kasir</strong>.</li>
-            <li>Klik <strong>"Simpan Perubahan"</strong>.</li>
+            <li>Click <strong>"+ Add New Branch"</strong> in the top-right of <code>/admin/cabang</code>.</li>
+            <li>A unique Branch ID is automatically generated (e.g. <code>branch_1712...</code>).</li>
+            <li>Upload 1 Primary Storefront Photo (Landscape 16:9).</li>
+            <li>Upload up to 4 interior ambiance photos to the gallery slots.</li>
+            <li>Provide Sanctuary Name, public URL Slug (<code>/branches/[slug]</code>), Operating Hours, Full Address, and Google Maps Link.</li>
+            <li>Configure Amenities (pick from roastery presets or add custom tags).</li>
+            <li>Set Cashier Credentials: <strong>Cashier Login ID</strong> and <strong>Cashier Password</strong>.</li>
+            <li>Click <strong>"Save Changes"</strong> to initialize the sanctuary live.</li>
           </ol>
         </div>
 
-        <h2>2. Aturan Media & Foto Gerai</h2>
+        <h2>2. Media & Photography Standards</h2>
         <div class="step-box">
           <ul>
-            <li><strong>1 Foto Utama (Wajib):</strong> Tampil sebagai cover kartu gerai dan header halaman detail pelanggan (Rasio 16:9, rekomendasi resolusi 1200x675 px).</li>
-            <li><strong>4 Slot Galeri Tambahan (Maks 4 Foto):</strong> Menampilkan suasana counter, display kue, dan area duduk pelanggan. Setiap slot memiliki tombol hapus mandiri <code>✕</code>.</li>
-            <li><strong>Foto Keistimewaan Khusus:</strong> Foto pendukung untuk promo atau fitur signature gerai (misal Gelato Corner).</li>
-            <li>Semua foto diunggah langsung ke penyimpanan cloud aman tanpa perlu memasukkan URL manual.</li>
+            <li><strong>1 Primary Storefront (Required):</strong> Shown on sanctuary cards and public page headers (16:9 ratio, recommended 1200x675 px).</li>
+            <li><strong>4 Gallery Slots (Max 4 Photos):</strong> Espresso machine bar, slow bar cupping tables, bean roaster, and seating areas. Each slot features an independent delete button <code>✕</code>.</li>
+            <li><strong>Signature Feature Photo:</strong> Optional spotlight image highlighting unique sanctuary elements (e.g. Slow Bar V60 Flight Station).</li>
           </ul>
         </div>
 
-        <h2>3. Pengaturan Fasilitas (Amenities)</h2>
+        <h2>3. Roastery Amenities</h2>
         <div class="step-box">
           <ul>
-            <li><strong>Fasilitas Rekomendasi:</strong> Klik tombol <code>+</code> pada preset seperti <em>AC Dingin, Free Wi-Fi, Parkir Luas, Musholla, Colokan, Outdoor</em> untuk mengaktifkan instan.</li>
-            <li><strong>Fasilitas Kustom:</strong> Ketik nama fasilitas baru di kolom teks lalu tekan Enter atau klik "+ Tambah".</li>
-            <li><strong>Hapus Fasilitas:</strong> Klik tanda silang <code>✕</code> pada badge fasilitas yang aktif.</li>
+            <li><strong>Quick Presets:</strong> Click <code>+</code> on presets such as <em>Slow Bar, Espresso Bar, Cold Brew on Tap, Free Wi-Fi, AC Co-Working, Outdoor Garden, Prayer Room, Power Outlets</em>.</li>
+            <li><strong>Custom Amenities:</strong> Type custom roastery features and press Enter.</li>
+            <li><strong>Remove:</strong> Click <code>✕</code> on any active badge.</li>
           </ul>
         </div>
 
-        <h2>4. Pengaturan Akun Kasir POS & Akses Toko</h2>
+        <h2>4. Cashier POS Accounts & Security</h2>
         <div class="step-box">
           <ul>
-            <li><strong>Login ID Kasir:</strong> Username unik untuk login staf cabang di <code>/login</code> (misal: <code>cabang1</code> atau <code>cabang_pettarani</code>).</li>
-            <li><strong>Password Kasir:</strong> Kata sandi operasional kasir (default: <code>cabang123</code>).</li>
-            <li><strong>Data Kontak Internal:</strong> Nama Manager, Nomor Telepon Supervisor, dan Jumlah Karyawan toko.</li>
-          </ul>
-        </div>
-
-        <h2>5. Quick Edit & Hapus Cabang</h2>
-        <div class="step-box">
-          <ul>
-            <li><strong>Quick Edit:</strong> Klik tombol "Quick Edit" atau "Edit Outlet" untuk mengubah nama, jam buka, foto, atau status cabang (<em>Buka Sekarang</em> vs <em>Segera Hadir</em>).</li>
-            <li><strong>Hapus Cabang:</strong> Klik ikon tong sampah merah. Konfirmasi dialog browser. Perhatian: Menghapus cabang akan menghapus akun login dan halaman publik gerai secara permanen.</li>
+            <li><strong>Cashier Login ID:</strong> Unique identifier used by shift baristas at <code>/login</code> (e.g. <code>sunu_bar</code> or <code>perintis_pos</code>).</li>
+            <li><strong>Cashier Password:</strong> Operational register access key (default: <code>cabang123</code>).</li>
+            <li><strong>Internal Contacts:</strong> Store Lead Name, Phone, and Active Barista Count.</li>
           </ul>
         </div>
 
@@ -199,24 +190,24 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-amber-100 overflow-hidden"
+        className="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-gray-100 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-4 sm:p-6 border-b border-gray-100 bg-gradient-to-r from-[#F8F3E8] to-white flex items-center justify-between gap-4 shrink-0">
+        <div className="p-4 sm:p-6 border-b border-gray-100 bg-gradient-to-r from-[#F4FBF7] to-white flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#362321] text-amber-300 flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-[#1E3932] text-[#D2A049] flex items-center justify-center shadow-md">
               <Building2 size={20} />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-800 text-[#362321] flex items-center gap-2">
-                Panduan Operasional Cabang & Outlet
-                <span className="text-[10px] font-700 uppercase bg-[#C8A36E]/20 text-[#845d28] px-2 py-0.5 rounded-full">
+              <h2 className="text-lg sm:text-xl font-bold text-[#1E3932] flex items-center gap-2">
+                Sanctuary & Branch Guide
+                <span className="text-[10px] font-bold uppercase bg-[#007042]/10 text-[#007042] px-2 py-0.5 rounded-full">
                   Admin & POS Guide
                 </span>
               </h2>
               <p className="text-xs text-gray-500 mt-0.5">
-                Petunjuk lengkap pengelolaan gerai, media foto, fasilitas, dan akun kasir
+                Standard operating guide for multi-sanctuary profiles, photography, amenities, and POS accounts
               </p>
             </div>
           </div>
@@ -224,11 +215,11 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrintFullGuide}
-              className="bg-white hover:bg-amber-50 text-[#362321] border border-amber-200/80 px-3 py-2 rounded-xl text-xs sm:text-sm font-700 shadow-sm transition-all flex items-center gap-1.5"
-              title="Cetak panduan atau simpan ke format PDF"
+              className="bg-white hover:bg-emerald-50 text-[#1E3932] border border-emerald-200/80 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5"
+              title="Print standard guide or export as PDF"
             >
-              <Printer size={16} className="text-[#C8A36E]" />
-              <span className="hidden sm:inline">Cetak / Simpan PDF</span>
+              <Printer size={16} className="text-[#007042]" />
+              <span className="hidden sm:inline">Print / Save PDF</span>
             </button>
             <button
               onClick={onClose}
@@ -240,175 +231,175 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
         </div>
 
         {/* Tab Navigation */}
-        <div className="bg-[#FAF7F2] border-b border-amber-100/60 px-4 sm:px-6 flex gap-2 overflow-x-auto no-scrollbar shrink-0 py-2.5">
+        <div className="bg-[#FAF7F2] border-b border-gray-100 px-4 sm:px-6 flex gap-2 overflow-x-auto no-scrollbar shrink-0 py-2.5">
           <button
             onClick={() => setActiveTab("overview")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "overview"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <Sparkles size={14} className={activeTab === "overview" ? "text-amber-300" : "text-amber-600"} />
-            Ringkasan & Antarmuka
+            <Sparkles size={14} className={activeTab === "overview" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Overview & Layout
           </button>
           <button
             onClick={() => setActiveTab("login_access")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "login_access"
-                ? "bg-[#A60A0C] text-white shadow-sm"
-                : "bg-white text-[#A60A0C] hover:bg-red-50/60 border border-red-200/70 font-800"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <KeyRound size={14} className={activeTab === "login_access" ? "text-white" : "text-red-600"} />
-            Akses Login Non-Admin (URL /login)
+            <KeyRound size={14} className={activeTab === "login_access" ? "text-white" : "text-[#007042]"} />
+            Staff POS Login (/login)
           </button>
           <button
             onClick={() => setActiveTab("media")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "media"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <ImageIcon size={14} className={activeTab === "media" ? "text-amber-300" : "text-amber-600"} />
-            Foto & Galeri Gerai
+            <ImageIcon size={14} className={activeTab === "media" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Photography & Media
           </button>
           <button
             onClick={() => setActiveTab("store_info")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "store_info"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <MapPin size={14} className={activeTab === "store_info" ? "text-amber-300" : "text-amber-600"} />
-            Info Toko & Fasilitas
+            <MapPin size={14} className={activeTab === "store_info" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Location & Amenities
           </button>
           <button
             onClick={() => setActiveTab("pos_security")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "pos_security"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <ShieldAlert size={14} className={activeTab === "pos_security" ? "text-amber-300" : "text-amber-600"} />
-            Akun POS & Hapus Gerai
+            <ShieldAlert size={14} className={activeTab === "pos_security" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Security & Accounts
           </button>
         </div>
 
         {/* Tab Content Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6 text-[#362321]">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6 text-[#1E3932]">
           {/* TAB 1: OVERVIEW */}
           {activeTab === "overview" && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="bg-amber-50/50 p-4 rounded-2xl border border-amber-200/60 flex items-start gap-3">
-                <Sparkles className="text-amber-700 shrink-0 mt-0.5" size={20} />
-                <div className="text-xs text-amber-900 leading-relaxed">
-                  <strong>Pusat Pengendalian Multi-Outlet:</strong> Halaman <code>/admin/cabang</code> memungkinkan manajemen terpusat untuk profil gerai fisik, galeri foto suasana, nomor kontak WhatsApp, peta lokasi Google Maps, fasilitas, hingga akun kasir POS per cabang.
+              <div className="bg-[#F4FBF7] p-4 rounded-2xl border border-[#C7EAD8] flex items-start gap-3">
+                <Sparkles className="text-[#007042] shrink-0 mt-0.5" size={20} />
+                <div className="text-xs text-[#1E3932] leading-relaxed">
+                  <strong>Multi-Sanctuary Command Center:</strong> Manage roastery locations, gallery photography, WhatsApp contact numbers, Google Maps integrations, amenities, and cashier POS access per sanctuary.
                 </div>
               </div>
 
               <div>
-                <h3 className="font-800 text-sm mb-3 text-[#362321] uppercase tracking-wider flex items-center gap-2">
-                  <Building2 size={16} className="text-[#C8A36E]" />
-                  Anatomi Kartu Gerai di Halaman /admin/cabang
+                <h3 className="font-bold text-sm mb-3 text-[#1E3932] uppercase tracking-wider flex items-center gap-2">
+                  <Building2 size={16} className="text-[#007042]" />
+                  Sanctuary Card Structure
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/80 space-y-2">
-                    <span className="text-xs font-700 text-[#362321] block">Foto Utama & Status Toko</span>
+                  <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
+                    <span className="text-xs font-bold text-[#1E3932] block">Primary Photography & Status</span>
                     <p className="text-xs text-gray-600 leading-relaxed">
-                      Bagian atas kartu menampilkan foto lanskap 16:9, label status (<strong>🟢 Buka Sekarang</strong> atau <strong>⏳ Segera Hadir</strong>), serta titik warna aksen identitas cabang.
+                      Displays a 16:9 landscape storefront, live status badge (<strong>🟢 Active Now</strong> or <strong>⏳ Coming Soon</strong>), and sanctuary color accents.
                     </p>
                   </div>
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/80 space-y-2">
-                    <span className="text-xs font-700 text-[#362321] block">Keistimewaan Khusus (Something Special)</span>
+                  <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
+                    <span className="text-xs font-bold text-[#1E3932] block">Specialty Feature (Something Special)</span>
                     <p className="text-xs text-gray-600 leading-relaxed">
-                      Menampilkan badge dan judul keunikan cabang (seperti <em>Gelato Bar 12 Topping</em> atau <em>Area Co-Working</em>) yang membedakan cabang ini dari gerai lain.
+                      Spotlights unique offerings (e.g. <em>Single-Origin Pour Over Bar</em> or <em>Open Roastery Cupping Room</em>).
                     </p>
                   </div>
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/80 space-y-2">
-                    <span className="text-xs font-700 text-[#362321] block">Aksi Cepat & Navigasi</span>
+                  <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
+                    <span className="text-xs font-bold text-[#1E3932] block">Quick Actions & Navigation</span>
                     <p className="text-xs text-gray-600 leading-relaxed">
-                      Terdapat tombol <strong>Dashboard & Pengaturan</strong> (membuka <code>/admin/cabang/[slug]</code>), tombol <strong>Quick Edit</strong> untuk modal form, dan tombol <strong>Web</strong> untuk pratinjau halaman pelanggan.
+                      Direct buttons for <strong>Dashboard & Settings</strong> (opens <code>/admin/cabang/[slug]</code>), <strong>Quick Edit</strong>, and <strong>Web Preview</strong>.
                     </p>
                   </div>
-                  <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/80 space-y-2">
-                    <span className="text-xs font-700 text-[#362321] block">Status Jumlah Galeri</span>
+                  <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2">
+                    <span className="text-xs font-bold text-[#1E3932] block">Gallery Counter</span>
                     <p className="text-xs text-gray-600 leading-relaxed">
-                      Indikator kecil menunjukkan berapa banyak foto tambahan gerai yang telah diunggah dari kuota maksimal 4 slot foto galeri.
+                      Monitors how many interior ambiance photos are actively uploaded out of the 4 available slots.
                     </p>
                   </div>
                 </div>
               </div>
 
               <div className="p-4 bg-white rounded-2xl border border-gray-200 space-y-3">
-                <h4 className="font-700 text-xs text-[#362321] flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-emerald-600" />
-                  Alur Standar Menambahkan Cabang Baru:
+                <h4 className="font-bold text-xs text-[#1E3932] flex items-center gap-2">
+                  <CheckCircle2 size={16} className="text-[#007042]" />
+                  Standard Workflow to Add a New Branch:
                 </h4>
                 <ol className="text-xs text-gray-600 space-y-2 list-decimal list-inside leading-relaxed">
-                  <li>Klik tombol merah <strong>"+ Tambah Cabang Baru"</strong> di sudut kanan atas.</li>
-                  <li>Upload 1 Foto Utama Toko (Landscape 16:9).</li>
-                  <li>Upload 1 sampai 4 foto suasana toko pada slot galeri tambahan.</li>
-                  <li>Isi Nama Cabang, URL Slug (misal <code>hertasning</code>), Alamat Lengkap, Jam Buka, dan Link Google Maps.</li>
-                  <li>Tentukan fasilitas yang tersedia (pilih dari rekomendasi atau tambah fasilitas kustom).</li>
-                  <li>Setel <strong>Login ID Kasir</strong> dan <strong>Password Kasir</strong> untuk akses staf di POS.</li>
-                  <li>Klik <strong>"Simpan Perubahan"</strong> dan tunggu notifikasi sukses.</li>
+                  <li>Click <strong>"+ Add New Branch"</strong> at the top right of <code>/admin/cabang</code>.</li>
+                  <li>Upload 1 Storefront Photo (Landscape 16:9).</li>
+                  <li>Upload up to 4 ambiance photos in the gallery slots.</li>
+                  <li>Enter Branch Name, URL Slug (e.g. <code>sunu</code>), Address, Hours, and Maps URL.</li>
+                  <li>Select Roastery Amenities (Wi-Fi, Pour-Over Bar, Outdoor, etc.).</li>
+                  <li>Assign Cashier <strong>Login ID</strong> and <strong>Password</strong> for POS access.</li>
+                  <li>Click <strong>"Save Changes"</strong> to publish live.</li>
                 </ol>
               </div>
             </div>
           )}
 
-          {/* TAB 2: NON-ADMIN LOGIN ACCESS */}
+          {/* TAB 2: STAFF POS LOGIN */}
           {activeTab === "login_access" && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="bg-red-50 p-4 rounded-2xl border-2 border-red-200 flex items-start gap-3">
-                <KeyRound className="text-[#A60A0C] shrink-0 mt-0.5" size={24} />
-                <div className="text-xs text-red-950 leading-relaxed space-y-1.5">
-                  <strong className="text-sm font-800 text-[#A60A0C] block">
-                    PENTING: Aturan Akses Staf Non-Admin (Kasir & Supervisor Toko)
+              <div className="bg-emerald-50/50 p-4 rounded-2xl border-2 border-emerald-200 flex items-start gap-3">
+                <KeyRound className="text-[#007042] shrink-0 mt-0.5" size={24} />
+                <div className="text-xs text-[#1E3932] leading-relaxed space-y-1.5">
+                  <strong className="text-sm font-bold text-[#007042] block">
+                    Staff & Barista POS Access Protocol
                   </strong>
                   <p>
-                    Website toko FreeNow Bakery & Ice Cream <strong>tidak menyediakan tombol login publik</strong> di header atau footer pelanggan. Hal ini dirancang untuk menjaga estetika etalase pembeli dan keamanan akses internal gerai.
+                    The Coffeehouse Lab customer interface intentionally excludes staff login buttons to preserve brand aesthetics. Shift leads and baristas access the register by entering <strong><code>/login</code></strong> directly into the URL bar.
                   </p>
                 </div>
               </div>
 
-              <div className="bg-stone-50 p-5 rounded-2xl border border-stone-200/80 space-y-4">
-                <h4 className="font-800 text-sm text-[#362321] flex items-center gap-2">
-                  <ExternalLink size={16} className="text-[#C8A36E]" />
-                  Cara Staf Cabang Membuka Halaman Login:
+              <div className="bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-4">
+                <h4 className="font-bold text-sm text-[#1E3932] flex items-center gap-2">
+                  <ExternalLink size={16} className="text-[#007042]" />
+                  How Branch Staff Log In:
                 </h4>
 
-                <div className="p-3 bg-white rounded-xl border border-gray-200 font-mono text-xs text-[#A60A0C] flex items-center gap-2">
+                <div className="p-3 bg-white rounded-xl border border-gray-200 font-mono text-xs text-[#007042] flex items-center gap-2">
                   <Globe size={16} className="text-gray-400 shrink-0" />
-                  <span>Ketik pada bilah URL browser: <strong>https://www.freenow-bakery.com/login</strong></span>
+                  <span>Enter in browser URL: <strong>https://coffeehouselab.com/login</strong></span>
                 </div>
 
                 <ol className="text-xs text-gray-700 space-y-3 list-decimal list-inside leading-relaxed">
                   <li>
-                    <strong>Buka Browser:</strong> Buka Google Chrome, Safari, atau Microsoft Edge pada komputer kasir / tablet cabang.
+                    <strong>Open Browser:</strong> Launch Chrome, Safari, or Edge on the cashier iPad / POS terminal.
                   </li>
                   <li>
-                    <strong>Ketik Rute URL:</strong> Pada bilah alamat URL paling atas, ketik langsung <code>/login</code> setelah domain toko (contoh: <code>https://www.freenow-bakery.com/login</code> atau <code>localhost:3000/login</code>) lalu tekan <strong>Enter</strong>.
+                    <strong>Navigate to URL:</strong> Type <code>/login</code> after the store domain and press <strong>Enter</strong>.
                   </li>
                   <li>
-                    <strong>Masukkan Akun Login Kasir:</strong>
+                    <strong>Enter Cashier Credentials:</strong>
                     <ul className="list-disc list-inside pl-4 mt-1 text-gray-600 space-y-1">
-                      <li><strong>Username / ID:</strong> Masukkan <em>Login ID Kasir</em> yang telah dibuat oleh admin (contoh: <code>cabang1</code> atau <code>cabang_pettarani</code>).</li>
-                      <li><strong>Password:</strong> Masukkan <em>Password Kasir</em> yang bersangkutan (default awal: <code>cabang123</code>).</li>
+                      <li><strong>Username / ID:</strong> Branch Login ID configured in settings (e.g. <code>sunu_bar</code> or <code>perintis_pos</code>).</li>
+                      <li><strong>Password:</strong> Cashier register password (default: <code>cabang123</code>).</li>
                     </ul>
                   </li>
                   <li>
-                    <strong>Otomatis Diarahkan ke Dashboard Cabang:</strong> Sistem secara otomatis mendeteksi bahwa akun tersebut adalah akun cabang, lalu langsung mengarahkan kasir ke halaman <strong>Dashboard POS Cabang</strong> (<code>/[branchId]</code>).
+                    <strong>Auto-Routing to Branch POS:</strong> The system identifies branch credentials and immediately routes the barista to their designated <strong>Branch POS Register</strong> (<code>/[branchId]</code>).
                   </li>
                 </ol>
               </div>
 
-              <div className="p-4 bg-amber-50/60 rounded-2xl border border-amber-200 text-xs text-amber-900 leading-relaxed">
-                <strong>Catatan Keamanan:</strong> Staf kasir tidak dapat mengakses menu pusat <code>/admin</code> (seperti kelola produk global, harga kemasan, atau akun admin lain). Akses mereka dibatasi secara aman hanya pada POS pesanan, shift, dan laporan pendapatan cabang mereka sendiri.
+              <div className="p-4 bg-emerald-50/60 rounded-2xl border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
+                <strong>Role Separation:</strong> Cashier accounts cannot view admin-only settings (such as global catalog creation, pricing changes, or other branch revenues). Their interface is dedicated to local orders, bar queues, and branch shift reconciliations.
               </div>
             </div>
           )}
@@ -416,61 +407,58 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
           {/* TAB 3: MEDIA & GALLERY */}
           {activeTab === "media" && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="bg-stone-50 p-4 rounded-2xl border border-stone-200 text-xs text-stone-700 leading-relaxed">
-                Sistem FreeNow Bakery & Ice Cream dilengkapi upload gambar langsung ke penyimpanan cloud berkecepatan tinggi. Anda tidak perlu memasukkan link URL gambar eksternal secara manual.
+              <div className="bg-gray-50 p-4 rounded-2xl border border-gray-200 text-xs text-gray-700 leading-relaxed">
+                Coffeehouse Lab features direct cloud image uploads with automatic cropping.
               </div>
 
-              {/* Foto Utama 16:9 */}
               <div className="p-4 bg-white rounded-2xl border border-gray-200 space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#A60A0C] text-white flex items-center justify-center text-xs font-800">
+                  <span className="w-6 h-6 rounded-full bg-[#007042] text-white flex items-center justify-center text-xs font-bold">
                     1
                   </span>
-                  <h4 className="font-800 text-xs text-[#362321] uppercase tracking-wider">
-                    Foto Utama Toko (Landscape 16:9) — Wajib 1 Foto
+                  <h4 className="font-bold text-xs text-[#1E3932] uppercase tracking-wider">
+                    Storefront Photo (Landscape 16:9) — Required
                   </h4>
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed">
-                  Foto ini menjadi foto muka tampak depan toko (*storefront*) yang muncul di kartu katalog cabang serta di header halaman publik <code>/branches/[slug]</code>.
+                  Appears as the hero cover across sanctuary listings and the header of public branch pages.
                 </p>
                 <ul className="text-xs text-gray-600 space-y-1.5 list-disc list-inside pl-2">
-                  <li>Format file yang didukung: <strong>JPG, PNG, WebP</strong>.</li>
-                  <li>Rekomendasi ukuran: <strong>1200 x 675 piksel</strong> (rasio lanskap 16:9).</li>
-                  <li>Klik tombol silang merah <code>✕</code> pada sudut kanan atas pratinjau jika ingin menghapus dan mengganti dengan foto baru.</li>
+                  <li>Supported formats: <strong>JPG, PNG, WebP</strong>.</li>
+                  <li>Recommended resolution: <strong>1200 x 675 px</strong> (16:9).</li>
+                  <li>Click <code>✕</code> on the preview to replace with a new photograph.</li>
                 </ul>
               </div>
 
-              {/* 4 Foto Galeri Tambahan */}
               <div className="p-4 bg-white rounded-2xl border border-gray-200 space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[#C8A36E] text-white flex items-center justify-center text-xs font-800">
+                  <span className="w-6 h-6 rounded-full bg-[#D2A049] text-white flex items-center justify-center text-xs font-bold">
                     4
                   </span>
-                  <h4 className="font-800 text-xs text-[#362321] uppercase tracking-wider">
-                    Galeri Suasana Toko Tambahan — Maksimal 4 Foto
+                  <h4 className="font-bold text-xs text-[#1E3932] uppercase tracking-wider">
+                    Ambiance Gallery Slots — Maximum 4 Photos
                   </h4>
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed">
-                  Menampilkan suasana interior gerai, etalase kue, tempat duduk pelanggan, atau bar gelato di seksi galeri halaman publik cabang.
+                  Highlights espresso bar setups, seating lounges, cold drip towers, or cupping areas.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600">
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong>Slot Independen:</strong> Disediakan 4 slot kartu upload mandiri (Slot 1 sampai Slot 4).
+                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                    <strong>Independent Upload Slots:</strong> 4 discrete photo upload slots (Slot 1 through 4).
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong>Tombol Hapus Mandiri:</strong> Tiap slot memiliki tombol <code>✕</code> sendiri, sehingga Anda dapat menghapus salah satu foto saja tanpa mengganggu foto lainnya.
+                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                    <strong>Individual Removal:</strong> Delete or update single photos without affecting other gallery items.
                   </div>
                 </div>
               </div>
 
-              {/* Foto Keistimewaan Khusus */}
-              <div className="p-4 bg-amber-50/60 rounded-2xl border border-amber-200 space-y-2">
-                <h4 className="font-800 text-xs text-amber-900 flex items-center gap-2">
-                  <Sparkles size={16} className="text-amber-600" />
-                  Foto Keistimewaan Khusus (Something Special)
+              <div className="p-4 bg-emerald-50/60 rounded-2xl border border-emerald-200 space-y-2">
+                <h4 className="font-bold text-xs text-[#007042] flex items-center gap-2">
+                  <Sparkles size={16} className="text-[#007042]" />
+                  Signature Roastery Spotlight Photo
                 </h4>
-                <p className="text-xs text-amber-950 leading-relaxed">
-                  Foto pendukung yang menyoroti produk khas atau sudut paling estetik di cabang tersebut (misal: mesin gelato Italia autentik atau open kitchen bakery).
+                <p className="text-xs text-gray-700 leading-relaxed">
+                  Showcase signature roasters, cupping tables, or specialty cold brew taps.
                 </p>
               </div>
             </div>
@@ -480,55 +468,55 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
           {activeTab === "store_info" && (
             <div className="space-y-5 animate-in fade-in duration-150">
               <div>
-                <h3 className="font-800 text-xs mb-3 text-[#362321] uppercase tracking-wider flex items-center gap-2">
-                  <MapPin size={16} className="text-[#C8A36E]" />
-                  Parameter Informasi Toko
+                <h3 className="font-bold text-xs mb-3 text-[#1E3932] uppercase tracking-wider flex items-center gap-2">
+                  <MapPin size={16} className="text-[#007042]" />
+                  Sanctuary Profile Information
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong className="text-[#362321] block">Nama Cabang & Slug Publik</strong>
+                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                    <strong className="text-[#1E3932] block">Name & Public URL Slug</strong>
                     <span className="text-gray-600">
-                      Nama resmi gerai (contoh: <em>FreeNow Pettarani</em>) dan slug URL ramah SEO (contoh: <code>pettarani</code> menghasilkan <code>/branches/pettarani</code>).
+                      Official branch name and SEO slug (e.g. <code>sunu</code> produces <code>/branches/sunu</code>).
                     </span>
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong className="text-[#362321] block">Status Outlet</strong>
+                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                    <strong className="text-[#1E3932] block">Outlet Status</strong>
                     <span className="text-gray-600">
-                      Pilihan antara <strong>🟢 Buka Sekarang (ACTIVE)</strong> untuk toko siap melayani atau <strong>⏳ Segera Hadir (COMING_SOON)</strong> untuk persiapan launching.
+                      Toggle between <strong>🟢 Active Now</strong> and <strong>⏳ Coming Soon</strong>.
                     </span>
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong className="text-[#362321] block">Jam Operasional & WhatsApp</strong>
+                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                    <strong className="text-[#1E3932] block">Hours & WhatsApp Direct</strong>
                     <span className="text-gray-600">
-                      Format jam (contoh: <em>07:00 - 23:00 WITA</em>) dan nomor WA kasir tanpa simbol (contoh: <code>628553215888</code>) untuk tombol chat langsung pelanggan.
+                      Schedule format (e.g. <em>07:00 – 22:00 WITA</em>) and international WhatsApp contact.
                     </span>
                   </div>
-                  <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                    <strong className="text-[#362321] block">Google Maps & Warna Aksen</strong>
+                  <div className="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                    <strong className="text-[#1E3932] block">Google Maps & Brand Color</strong>
                     <span className="text-gray-600">
-                      Tautan Google Maps untuk tombol petunjuk arah serta pemilih warna brand (<em>color picker</em>) untuk aksen visual toko.
+                      Direct navigational link and custom hex color accent.
                     </span>
                   </div>
                 </div>
               </div>
 
               <div>
-                <h3 className="font-800 text-xs mb-3 text-[#362321] uppercase tracking-wider flex items-center gap-2">
-                  <Clock size={16} className="text-[#C8A36E]" />
-                  Kelola Fasilitas (Amenities)
+                <h3 className="font-bold text-xs mb-3 text-[#1E3932] uppercase tracking-wider flex items-center gap-2">
+                  <Clock size={16} className="text-[#007042]" />
+                  Amenities Management
                 </h3>
                 <div className="space-y-3 text-xs text-gray-600">
                   <div className="p-3 bg-white rounded-xl border border-gray-200">
-                    <strong className="text-[#362321] block mb-1">1. Rekomendasi Cepat (Preset):</strong>
-                    Klik tombol bertanda <code>+</code> pada daftar rekomendasi fasilitas (seperti <em>Dine-In, AC Dingin, Free Wi-Fi, Parkir Luas, Musholla, Colokan, Gelato Bar</em>) untuk mengaktifkannya secara instan.
+                    <strong className="text-[#1E3932] block mb-1">1. Quick Presets:</strong>
+                    Click <code>+</code> on preconfigured tags (such as <em>Slow Bar, Espresso Bar, Pour Over, Free Wi-Fi, AC Co-Working, Outdoor Garden</em>) to add instantly.
                   </div>
                   <div className="p-3 bg-white rounded-xl border border-gray-200">
-                    <strong className="text-[#362321] block mb-1">2. Fasilitas Kustom Baru:</strong>
-                    Ketik nama fasilitas baru di kolom teks (contoh: <em>Rooftop Area</em> atau <em>Playground Anak</em>) lalu tekan <strong>Enter</strong> atau klik tombol <strong>+ Tambah</strong>.
+                    <strong className="text-[#1E3932] block mb-1">2. Custom Roastery Amenities:</strong>
+                    Type new tags in the text box and press Enter or click <strong>+ Add</strong>.
                   </div>
                   <div className="p-3 bg-white rounded-xl border border-gray-200">
-                    <strong className="text-[#362321] block mb-1">3. Menghapus Fasilitas:</strong>
-                    Pada badge fasilitas aktif (warna cokelat emas), klik tombol silang <code>✕</code> untuk menghapusnya.
+                    <strong className="text-[#1E3932] block mb-1">3. Removing Amenities:</strong>
+                    Click <code>✕</code> on any active badge.
                   </div>
                 </div>
               </div>
@@ -538,44 +526,44 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
           {/* TAB 5: POS SECURITY & CRUD DELETION */}
           {activeTab === "pos_security" && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200 space-y-3">
-                <h4 className="font-800 text-xs text-[#362321] uppercase tracking-wider flex items-center gap-2">
-                  <KeyRound size={16} className="text-[#A60A0C]" />
-                  Pengaturan Akun Kasir POS Cabang
+              <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3">
+                <h4 className="font-bold text-xs text-[#1E3932] uppercase tracking-wider flex items-center gap-2">
+                  <KeyRound size={16} className="text-[#007042]" />
+                  Branch Cashier POS Credentials
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3 bg-white rounded-xl border border-gray-200">
-                    <strong className="text-[#362321] block">Login ID Kasir</strong>
-                    <span className="text-gray-600">Digunakan kasir untuk masuk di halaman <code>/login</code> (misal: <code>cabang1</code> atau <code>cabang_pettarani</code>).</span>
+                    <strong className="text-[#1E3932] block">Cashier Login ID</strong>
+                    <span className="text-gray-600">Login ID used by baristas at <code>/login</code> (e.g. <code>sunu_bar</code>).</span>
                   </div>
                   <div className="p-3 bg-white rounded-xl border border-gray-200">
-                    <strong className="text-[#362321] block">Password Kasir</strong>
-                    <span className="text-gray-600">Kata sandi rahasia akun kasir. Wajib dijaga kerahasiaannya oleh tim cabang.</span>
+                    <strong className="text-[#1E3932] block">Cashier Password</strong>
+                    <span className="text-gray-600">Register access password maintained securely by shift leads.</span>
                   </div>
                   <div className="p-3 bg-white rounded-xl border border-gray-200">
-                    <strong className="text-[#362321] block">Nama Supervisor / Manager</strong>
-                    <span className="text-gray-600">Nama penanggung jawab operasional harian gerai.</span>
+                    <strong className="text-[#1E3932] block">Store Manager Name</strong>
+                    <span className="text-gray-600">Point of contact for operational queries.</span>
                   </div>
                   <div className="p-3 bg-white rounded-xl border border-gray-200">
-                    <strong className="text-[#362321] block">No. Telepon & Kuota Karyawan</strong>
-                    <span className="text-gray-600">Kontak darurat supervisor toko dan jumlah staf yang bertugas.</span>
+                    <strong className="text-[#1E3932] block">Phone & Active Staff</strong>
+                    <span className="text-gray-600">Emergency contact and registered barista staff count.</span>
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 bg-red-50 rounded-2xl border-2 border-red-200 space-y-3">
-                <h4 className="font-800 text-xs text-red-900 uppercase tracking-wider flex items-center gap-2">
+              <div className="p-4 bg-red-50 rounded-2xl border border-red-200 space-y-3">
+                <h4 className="font-bold text-xs text-red-900 uppercase tracking-wider flex items-center gap-2">
                   <AlertTriangle size={16} className="text-red-600" />
-                  SOP & Keamanan Penghapusan Cabang (Delete Branch)
+                  Branch Deletion Protocol
                 </h4>
                 <p className="text-xs text-red-950 leading-relaxed">
-                  Menghapus cabang bersifat permanen dan akan menghapus seluruh data toko, akun login kasir, serta tampilan cabang di website secara menyeluruh.
+                  Deleting a branch permanently removes its profile, POS login credentials, and public storefront page.
                 </p>
                 <ol className="text-xs text-red-900 space-y-1.5 list-decimal list-inside pl-2">
-                  <li>Pastikan tidak ada pesanan aktif atau shift kasir yang sedang berlangsung di cabang tersebut.</li>
-                  <li>Klik tombol ikon <strong>Tong Sampah Merah</strong> pada kartu cabang yang bersangkutan.</li>
-                  <li>Konfirmasi dialog persetujuan browser: <em>"Apakah Anda yakin ingin menghapus cabang [Nama]?"</em>.</li>
-                  <li>Setelah dikonfirmasi, data cabang akan dihapus dan kartu akan langsung hilang dari layar.</li>
+                  <li>Ensure no active orders or open cashier shifts exist for this branch.</li>
+                  <li>Click the red <strong>Trash</strong> icon on the branch card.</li>
+                  <li>Confirm browser dialog: <em>"Are you sure you want to delete this branch?"</em>.</li>
+                  <li>Data is permanently unlinked from the database.</li>
                 </ol>
               </div>
             </div>
@@ -584,12 +572,12 @@ export default function BranchGuideModal({ isOpen, onClose }: BranchGuideModalPr
 
         {/* Modal Footer */}
         <div className="p-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 shrink-0">
-          <span className="font-500">FreeNow Bakery & Ice Cream — SOP Operasional Multi-Outlet</span>
+          <span className="font-medium">Coffeehouse Lab — Multi-Sanctuary Operations</span>
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-[#362321] hover:bg-black text-white font-600 rounded-xl transition-colors shadow-xs"
+            className="px-4 py-2 bg-[#007042] hover:bg-[#1E3932] text-white font-bold rounded-xl transition-colors shadow-xs"
           >
-            Tutup Panduan
+            Close Guide
           </button>
         </div>
       </div>

@@ -125,12 +125,12 @@ export default function BranchDashboardClient() {
   }, [pendingOrders.length, waitingOrders.length, completedOrders.length, playNotificationSound]);
 
   const OrderListSection = ({ title, orders, emptyMessage, showAction = false, isAlerting = false }: { title: string, orders: Order[], emptyMessage: string, showAction?: boolean, isAlerting?: boolean }) => (
-    <div className={`bg-white rounded-2xl shadow-sm border ${isAlerting ? 'border-yellow-400' : 'border-gray-100'} p-6 mb-6 transition-colors duration-500`}>
+    <div className={`bg-white rounded-2xl shadow-sm border ${isAlerting ? 'border-amber-400' : 'border-gray-100'} p-6 mb-6 transition-colors duration-500`}>
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-700 text-[#362321] flex items-center gap-2">
+        <h3 className="text-lg font-700 text-[#1E3932] flex items-center gap-2">
           {title} 
           <span className="text-sm font-normal text-gray-500 ml-1">({orders.length})</span>
-          {isAlerting && <Bell className="animate-bounce text-yellow-500 ml-2" size={20} />}
+          {isAlerting && <Bell className="animate-bounce text-amber-500 ml-2" size={20} />}
         </h3>
       </div>
       
@@ -142,7 +142,7 @@ export default function BranchDashboardClient() {
       ) : (
         <div className="space-y-3">
           {orders.map((order, index) => (
-            <div key={order.id} className="w-full flex flex-col p-4 rounded-xl border border-gray-100 hover:border-[#C8A36E] transition-all gap-4 bg-white">
+            <div key={order.id} className="w-full flex flex-col p-4 rounded-xl border border-gray-100 hover:border-[#007042] transition-all gap-4 bg-white shadow-xs">
               <button
                 onClick={() => setSelectedOrder(order)}
                 className="w-full text-left flex flex-row items-start justify-between gap-4"
@@ -150,14 +150,14 @@ export default function BranchDashboardClient() {
                 <div className="flex items-start gap-3 flex-1 min-w-0">
                   <span className="font-700 text-gray-400 w-6 text-center shrink-0">#{index + 1}</span>
                   <div className="min-w-0">
-                    <p className="font-600 text-[#362321] flex items-center gap-2 flex-wrap">
+                    <p className="font-600 text-[#1E3932] flex items-center gap-2 flex-wrap">
                       <span className="truncate">{order.customerName}</span>
                       {(order as any).isPosOrder && (
                         <span className="px-1.5 py-0.5 rounded text-[10px] font-700 bg-gray-100 text-gray-600 shrink-0">POS</span>
                       )}
                     </p>
                     <p className="text-xs text-gray-500 uppercase tracking-wider mt-1 truncate">
-                      {order.orderNumber || order.id} • {new Date(order.createdAt).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}
+                      {order.orderNumber || order.id} • {new Date(order.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
                     </p>
                     <div className="mt-2 space-y-1">
                       {order.items?.map((item, i) => (
@@ -166,7 +166,7 @@ export default function BranchDashboardClient() {
                           {item.selectedToppings && item.selectedToppings.length > 0 && (
                             <span className="text-gray-400">
                               {item.productId === 'bulk-box' 
-                                ? ` [Isi: ${item.selectedToppings.join(', ')}]` 
+                                ? ` [Selection: ${item.selectedToppings.join(', ')}]` 
                                 : ` (+ ${item.selectedToppings.join(', ')})`}
                             </span>
                           )}
@@ -176,17 +176,18 @@ export default function BranchDashboardClient() {
                   </div>
                 </div>
                 <div className="text-right shrink-0 pl-2">
-                  <p className="font-700 text-[#362321]">{formatIDR(order.totalAmount)}</p>
+                  <p className="font-700 text-[#1E3932]">{formatIDR(order.totalAmount)}</p>
                   <span className={`inline-block mt-1 text-[10px] font-700 px-2 py-0.5 rounded-full ${
-                    order.status === "PAID" ? "bg-yellow-100 text-yellow-700" :
+                    order.status === "PAID" ? "bg-amber-100 text-amber-800" :
                     order.status === "PROCESSING" ? "bg-blue-100 text-blue-700" :
-                    order.status === "DELIVERED" ? "bg-green-100 text-green-700" :
+                    order.status === "DELIVERED" ? "bg-emerald-100 text-emerald-800" :
                     order.status === "PENDING" ? "bg-red-100 text-red-700" :
                     "bg-gray-100 text-gray-600"
                   }`}>
-                    {order.status === "PENDING" ? "BELUM DIBAYAR" : 
-                     order.status === "PAID" ? "MENUNGGU DIAMBIL" : 
-                     order.status === "DELIVERED" ? "SELESAI" : order.status}
+                    {order.status === "PENDING" ? "UNPAID" : 
+                     order.status === "PAID" ? "READY FOR PICKUP" : 
+                     order.status === "DELIVERED" ? "COMPLETED" : 
+                     order.status === "PROCESSING" ? "PREPARING" : order.status}
                   </span>
                 </div>
               </button>
@@ -198,20 +199,20 @@ export default function BranchDashboardClient() {
                       e.stopPropagation();
                       await confirmOrderPayment(order.id, branch.id);
                     }}
-                    className="flex-1 px-3 py-2 bg-blue-500 hover:bg-blue-600 text-white font-700 rounded-lg text-sm transition-colors text-center truncate"
+                    className="flex-1 px-3 py-2 bg-[#007042] hover:bg-[#1E3932] text-white font-700 rounded-lg text-sm transition-colors text-center truncate shadow-xs"
                   >
-                    Terima Pembayaran
+                    Accept Payment
                   </button>
                   <button
                     onClick={async (e) => {
                       e.stopPropagation();
-                      if (confirm("Yakin ingin membatalkan pesanan ini?")) {
+                      if (confirm("Are you sure you want to cancel this order?")) {
                         await cancelOrder(order.id, branch.id);
                       }
                     }}
                     className="flex-1 px-3 py-2 bg-red-100 hover:bg-red-200 text-red-600 font-700 rounded-lg text-sm transition-colors text-center truncate"
                   >
-                    Batalkan
+                    Cancel Order
                   </button>
                 </div>
               )}
@@ -222,9 +223,9 @@ export default function BranchDashboardClient() {
                       e.stopPropagation();
                       await confirmOrderPickup(order.id, branch.id);
                     }}
-                    className="w-full px-4 py-2 bg-green-500 hover:bg-green-600 text-white font-700 rounded-lg text-sm transition-colors text-center truncate"
+                    className="w-full px-4 py-2 bg-[#007042] hover:bg-[#1E3932] text-white font-700 rounded-lg text-sm transition-colors text-center truncate shadow-xs"
                   >
-                    Konfirmasi Diambil
+                    Mark as Fulfilled / Picked Up
                   </button>
                 </div>
               )}
@@ -240,15 +241,15 @@ export default function BranchDashboardClient() {
       <div className="w-full max-w-none">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-2xl font-800 text-[#362321]">Dashboard Cabang</h1>
-            <p className="text-sm text-gray-500">Statistik dan performa penjualan outlet</p>
+            <h1 className="text-2xl font-800 text-[#1E3932]">Sanctuary Orders Queue</h1>
+            <p className="text-sm text-gray-500">Live order status, kitchen prep, and fulfillment tracking</p>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <button 
               onClick={() => setShowCancelledOrders(!showCancelledOrders)}
-              className={`px-3 py-2 border rounded-xl text-sm font-600 outline-none transition-colors ${showCancelledOrders ? 'bg-red-50 border-red-200 text-red-600' : 'bg-white border-gray-200 text-gray-500 hover:bg-gray-50'}`}
+              className={`px-3.5 py-2 border rounded-xl text-sm font-600 outline-none transition-colors ${showCancelledOrders ? 'bg-red-50 border-red-200 text-red-600' : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'}`}
             >
-              {showCancelledOrders ? "Kembali ke Dashboard" : "Tampilkan Pesanan Batal"}
+              {showCancelledOrders ? "Back to Active Queue" : "Show Cancelled Orders"}
             </button>
             <select
               value={timeRange}
@@ -256,119 +257,117 @@ export default function BranchDashboardClient() {
                 setTimeRange(e.target.value as TimeRange);
                 setCurrentPage(1);
               }}
-              className="px-3 py-2 bg-white border border-gray-200 rounded-xl text-sm font-600 outline-none text-[#362321]"
+              className="px-3.5 py-2 bg-white border border-gray-200 rounded-xl text-sm font-600 outline-none text-[#1E3932] focus:border-[#007042]"
             >
-              <option value="today">Hari Ini</option>
-              <option value="7">7 Hari</option>
-              <option value="14">14 Hari</option>
-              <option value="30">30 Hari</option>
-              <option value="90">90 Hari</option>
-              <option value="ALL">Semua Waktu</option>
+              <option value="today">Today</option>
+              <option value="7">Last 7 Days</option>
+              <option value="14">Last 14 Days</option>
+              <option value="30">Last 30 Days</option>
+              <option value="90">Last 90 Days</option>
+              <option value="ALL">All Time</option>
             </select>
           </div>
         </div>
 
-
-
-        {/* Recent Orders List */}
+        {/* Orders Queue Board */}
         {showCancelledOrders ? (
           <div className="grid grid-cols-1 gap-6">
-            <OrderListSection title="Pesanan Dibatalkan" orders={cancelledOrders} emptyMessage="Tidak ada pesanan yang dibatalkan." />
+            <OrderListSection title="Cancelled Orders" orders={cancelledOrders} emptyMessage="No cancelled orders found." />
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Column 1: Belum Dibayar */}
+            {/* Column 1: Unpaid Orders */}
             <div>
-            <OrderListSection 
-              title="Belum Dibayar" 
-              orders={pendingOrders} 
-              emptyMessage="Tidak ada pesanan yang belum dibayar." 
-              showAction={true} 
-              isAlerting={activeAlert === "PENDING"} 
-            />
-          </div>
-          
-          {/* Column 2: Menunggu Diambil */}
-          <div>
-            <OrderListSection 
-              title="Menunggu Diambil" 
-              orders={waitingOrders} 
-              emptyMessage="Tidak ada pesanan yang menunggu diambil." 
-              showAction={true} 
-              isAlerting={activeAlert === "WAITING"} 
-            />
-          </div>
-
-          {/* Column 3: Riwayat Kasir */}
-          <div className={`bg-white rounded-2xl shadow-sm border ${activeAlert === "COMPLETED" ? 'border-yellow-400' : 'border-gray-100'} p-6 h-fit transition-colors duration-500`}>
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-700 text-[#362321] flex items-center gap-2">
-                Riwayat Kasir (Selesai) 
-                <span className="text-sm font-normal text-gray-500 ml-1">({completedOrders.length})</span>
-                {activeAlert === "COMPLETED" && <Bell className="animate-bounce text-yellow-500 ml-2" size={20} />}
-              </h3>
+              <OrderListSection 
+                title="Unpaid Orders" 
+                orders={pendingOrders} 
+                emptyMessage="No unpaid orders at this time." 
+                showAction={true} 
+                isAlerting={activeAlert === "PENDING"} 
+              />
             </div>
             
-            {paginatedCompletedOrders.length === 0 ? (
-              <div className="text-center py-12">
-                <span className="text-4xl mb-3 block">🏪</span>
-                <p className="text-sm text-gray-500">Belum ada transaksi selesai di rentang waktu ini.</p>
+            {/* Column 2: Preparation & Pickup Queue */}
+            <div>
+              <OrderListSection 
+                title="Queue to Prepare & Pickup" 
+                orders={waitingOrders} 
+                emptyMessage="No orders awaiting preparation or pickup." 
+                showAction={true} 
+                isAlerting={activeAlert === "WAITING"} 
+              />
+            </div>
+
+            {/* Column 3: Fulfillment History */}
+            <div className={`bg-white rounded-2xl shadow-sm border ${activeAlert === "COMPLETED" ? 'border-amber-400' : 'border-gray-100'} p-6 h-fit transition-colors duration-500`}>
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-lg font-700 text-[#1E3932] flex items-center gap-2">
+                  Fulfillment History (Completed)
+                  <span className="text-sm font-normal text-gray-500 ml-1">({completedOrders.length})</span>
+                  {activeAlert === "COMPLETED" && <Bell className="animate-bounce text-amber-500 ml-2" size={20} />}
+                </h3>
               </div>
-            ) : (
-              <div className="space-y-3">
-                {paginatedCompletedOrders.map((order, index) => (
-                  <button
-                    key={order.id}
-                    onClick={() => setSelectedOrder(order)}
-                    className="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-gray-100 hover:border-[#C8A36E] hover:shadow-md transition-all gap-4 bg-white"
-                  >
-                    <div className="flex items-start sm:items-center gap-3">
-                      <span className="font-700 text-gray-400 w-6 text-center shrink-0">#{((currentPage - 1) * ITEMS_PER_PAGE) + index + 1}</span>
-                      <div>
-                        <p className={`font-600 text-[#362321] flex items-center gap-2 ${order.status === 'CANCELLED' ? 'text-gray-400 line-through' : ''}`}>
-                          {order.customerName}
-                          {(order as any).isPosOrder && (
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-700 bg-gray-100 text-gray-600">POS</span>
-                          )}
-                        </p>
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mt-1">
-                          {order.orderNumber || order.id} • {new Date(order.createdAt).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}
-                        </p>
-                        <div className="mt-2 space-y-1">
-                          {order.items?.map((item, i) => (
-                            <div key={i} className="text-xs text-gray-600">
-                              <span className="font-600">{item.quantity}x {item.productName}</span>
-                              {item.selectedToppings && item.selectedToppings.length > 0 && (
-                                <span className="text-gray-400">
-                                  {item.productId === 'bulk-box' 
-                                    ? ` [Isi: ${item.selectedToppings.join(', ')}]` 
-                                    : ` (+ ${item.selectedToppings.join(', ')})`}
-                                </span>
-                              )}
-                            </div>
-                          ))}
+              
+              {paginatedCompletedOrders.length === 0 ? (
+                <div className="text-center py-12">
+                  <span className="text-4xl mb-3 block">☕</span>
+                  <p className="text-sm text-gray-500">No completed transactions found for this period.</p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {paginatedCompletedOrders.map((order, index) => (
+                    <button
+                      key={order.id}
+                      onClick={() => setSelectedOrder(order)}
+                      className="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border border-gray-100 hover:border-[#007042] hover:shadow-sm transition-all gap-4 bg-white"
+                    >
+                      <div className="flex items-start sm:items-center gap-3">
+                        <span className="font-700 text-gray-400 w-6 text-center shrink-0">#{((currentPage - 1) * ITEMS_PER_PAGE) + index + 1}</span>
+                        <div>
+                          <p className={`font-600 text-[#1E3932] flex items-center gap-2 ${order.status === 'CANCELLED' ? 'text-gray-400 line-through' : ''}`}>
+                            {order.customerName}
+                            {(order as any).isPosOrder && (
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-700 bg-gray-100 text-gray-600">POS</span>
+                            )}
+                          </p>
+                          <p className="text-xs text-gray-500 uppercase tracking-wider mt-1">
+                            {order.orderNumber || order.id} • {new Date(order.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+                          </p>
+                          <div className="mt-2 space-y-1">
+                            {order.items?.map((item, i) => (
+                              <div key={i} className="text-xs text-gray-600">
+                                <span className="font-600">{item.quantity}x {item.productName}</span>
+                                {item.selectedToppings && item.selectedToppings.length > 0 && (
+                                  <span className="text-gray-400">
+                                    {item.productId === 'bulk-box' 
+                                      ? ` [Selection: ${item.selectedToppings.join(', ')}]` 
+                                      : ` (+ ${item.selectedToppings.join(', ')})`}
+                                  </span>
+                                )}
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div className="text-left sm:text-right">
-                      <p className={`font-700 text-[#362321] ${order.status === 'CANCELLED' ? 'text-gray-400 line-through' : ''}`}>{formatIDR(order.totalAmount)}</p>
-                      <span className={`inline-block mt-1 text-[10px] font-700 px-2 py-0.5 rounded-full ${
-                        order.status === "PAID" ? "bg-yellow-100 text-yellow-700" :
-                        order.status === "PROCESSING" ? "bg-blue-100 text-blue-700" :
-                        order.status === "DELIVERED" ? "bg-green-100 text-green-700" :
-                        order.status === "CANCELLED" ? "bg-red-100 text-red-700" :
-                        order.status === "PENDING" ? "bg-red-100 text-red-700" :
-                        "bg-gray-100 text-gray-600"
-                      }`}>
-                        {order.status === "CANCELLED" ? "DIBATALKAN" : "SELESAI"}
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            )}
+                      <div className="text-left sm:text-right">
+                        <p className={`font-700 text-[#1E3932] ${order.status === 'CANCELLED' ? 'text-gray-400 line-through' : ''}`}>{formatIDR(order.totalAmount)}</p>
+                        <span className={`inline-block mt-1 text-[10px] font-700 px-2 py-0.5 rounded-full ${
+                          order.status === "PAID" ? "bg-amber-100 text-amber-800" :
+                          order.status === "PROCESSING" ? "bg-blue-100 text-blue-700" :
+                          order.status === "DELIVERED" ? "bg-emerald-100 text-emerald-800" :
+                          order.status === "CANCELLED" ? "bg-red-100 text-red-700" :
+                          order.status === "PENDING" ? "bg-red-100 text-red-700" :
+                          "bg-gray-100 text-gray-600"
+                        }`}>
+                          {order.status === "CANCELLED" ? "CANCELLED" : "COMPLETED"}
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
         )}
       </div>
       <OrderDetailsModal order={selectedOrder} branchName={branch.name} onClose={() => setSelectedOrder(null)} />

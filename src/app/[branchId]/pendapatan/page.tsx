@@ -20,8 +20,8 @@ export default async function BranchPendapatanPage({ params }: { params: Promise
   return (
     <div className="p-4 md:p-8">
       <BranchPendapatanLock 
-        branchName={currentBranch?.name || "Cabang"} 
-        branchColor={currentBranch?.color || "#C8A36E"} 
+        branchName={currentBranch?.name || "Sanctuary"} 
+        branchColor={currentBranch?.color || "#007042"} 
         branchPassword={currentBranch?.password}
       >
         <PendapatanClient 
