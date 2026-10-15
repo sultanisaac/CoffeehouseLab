@@ -21,20 +21,19 @@ export const metadata: Metadata = {
     template: "%s | Coffeehouse Lab",
   },
   description:
-    "Specialty coffee roastery, artisanal pour-over slow bar, espresso lab creations, and tranquil cafe sanctuaries by Coffeehouse Lab. Buka setiap hari 07.00 sampai 23.00 WIB.",
+    "Specialty coffee roastery, artisanal pour-over slow bar, espresso lab creations, and tranquil cafe sanctuaries by Coffeehouse Lab. Open daily 07:00 to 23:00 WIB.",
   keywords: [
     "Coffeehouse Lab",
-    "Specialty Coffee Makassar",
-    "Coffee Roaster Makassar",
-    "Cafe Makassar",
+    "Specialty Coffee Jakarta",
+    "Coffee Roaster Jakarta",
+    "Cafe Jakarta",
     "Pour Over Coffee",
     "Espresso Bar",
     "Cold Brew",
     "Single Origin Coffee",
     "Coffee Sanctuary",
-    "Biji Kopi Specialty",
-    "Cafe Terdekat Makassar",
-    "Tempat Ngopi Makassar",
+    "Specialty Coffee Beans",
+    "Menteng Cafe",
     "Artisanal Coffee",
   ],
   authors: [{ name: "Coffeehouse Lab" }],
@@ -45,12 +44,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "id_ID",
+    locale: "en_US",
     siteName: "Coffeehouse Lab",
     url: SITE_URL,
     title: "Coffeehouse Lab | Specialty Coffee Roasters & Cafe Sanctuary",
     description:
-      "Specialty coffee roastery, artisanal pour-over bars, and serene cafe sanctuaries. Buka setiap hari 07.00 sampai 23.00 WIB.",
+      "Specialty coffee roastery, artisanal pour-over bars, and serene cafe sanctuaries. Open daily 07:00 to 23:00 WIB.",
     images: [
       {
         url: "/hero-section/Meta%20Data.png",
@@ -63,7 +62,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Coffeehouse Lab | Specialty Coffee Roasters & Cafe Sanctuary",
-    description: "Specialty coffee roastery & cafe sanctuary. Buka setiap hari 07.00–23.00 WIB.",
+    description: "Specialty coffee roastery & cafe sanctuary. Open daily 07:00–23:00 WIB.",
     creator: "@coffeehouselab",
     site: "@coffeehouselab",
     images: ["/hero-section/Meta%20Data.png"],
@@ -83,7 +82,7 @@ export const metadata: Metadata = {
   },
   other: {
     "geo.region": "ID-JK",
-    "geo.placename": "Jakarta Pusat",
+    "geo.placename": "Central Jakarta",
     "geo.position": "-6.1915;106.8335",
     "ICBM": "-6.1915, 106.8335",
   },
@@ -97,7 +96,7 @@ const localBusinessJsonLd = {
   alternateName: ["Coffeehouse Lab Roastery", "The Coffeehouse Lab"],
   slogan: "Crafted with Precision. Roasted with Passion.",
   description:
-    "Coffeehouse Lab adalah specialty coffee roastery dan kafe sanctuary di Jakarta Pusat yang menyajikan Single Origin Pour Over, Espresso Lab creations, Cold Brew Alchemy, dan artisanal pastries. Buka setiap hari pukul 07:00–23:00 WIB.",
+    "Coffeehouse Lab is an artisanal coffee roastery and sanctuary in Central Jakarta serving Single Origin Pour Overs, Espresso Lab creations, Cold Brew Alchemy, and fresh bakery pairings. Open daily from 07:00 to 23:00 WIB.",
   url: SITE_URL,
   telephone: "+62" + (process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890"),
   email: "hello@coffeehouselab.com",
@@ -186,7 +185,7 @@ const websiteJsonLd = {
   name: "Coffeehouse Lab",
   url: SITE_URL,
   description: "Specialty Coffee Roasters & Cafe Sanctuary — Coffeehouse Lab",
-  inLanguage: "id-ID",
+  inLanguage: "en-US",
   publisher: { "@id": `${SITE_URL}/#localbusiness` },
   potentialAction: {
     "@type": "SearchAction",
@@ -211,7 +210,7 @@ const organizationJsonLd = {
     "@type": "ContactPoint",
     telephone: "+62" + (process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890"),
     contactType: "customer concierge",
-    availableLanguage: ["Indonesian", "English"],
+    availableLanguage: ["English", "Indonesian"],
     contactOption: "TollFree",
     areaServed: "ID",
   },
@@ -227,7 +226,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${outfit.variable} h-full scroll-smooth`}>
+    <html lang="en" className={`${outfit.variable} h-full scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"

@@ -117,7 +117,7 @@ export default function FloatingWhatsApp() {
 
   const isBookPage = pathname?.startsWith("/book");
   const phone = process.env.NEXT_PUBLIC_STORE_WHATSAPP || "6281234567890";
-  const message = encodeURIComponent("Halo Coffeehouse Lab! Saya ingin bertanya tentang produk & reservasi meja 😊");
+  const message = encodeURIComponent("Hello Coffeehouse Lab! I would like to inquire about coffee beans & table reservations 😊");
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
@@ -125,14 +125,12 @@ export default function FloatingWhatsApp() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // On /book page: top-right at same height as FreeNow logo (top: 16px)
-  // On public pages: bottom-right
+  // Fixed at bottom-right on all pages
   const wrapperStyle: React.CSSProperties = {
     position: "fixed",
     zIndex: 9999,
-    ...(isBookPage
-      ? { top: "16px", right: "20px" }
-      : { bottom: "20px", right: "20px" }),
+    bottom: "20px",
+    right: "20px",
   };
 
   return (
@@ -181,27 +179,15 @@ export default function FloatingWhatsApp() {
 
         {/* ── Social Icons ── */}
         <div
-          style={
-            isBookPage
-              ? {
-                  position: "absolute",
-                  top: "2px",
-                  right: "52px",
-                  display: "flex",
-                  flexDirection: "row",
-                  gap: "10px",
-                  alignItems: "center",
-                }
-              : {
-                  position: "absolute",
-                  bottom: "54px",
-                  right: "2px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "10px",
-                  alignItems: "center",
-                }
-          }
+          style={{
+            position: "absolute",
+            bottom: "54px",
+            right: "2px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "10px",
+            alignItems: "center",
+          }}
         >
           {SOCIAL_ITEMS.map((item, i) => {
             const delay = isOpen
@@ -253,15 +239,15 @@ export default function FloatingWhatsApp() {
           >
             <button
               onClick={scrollToTop}
-              aria-label="Kembali ke atas"
-              title="Kembali ke atas"
+              aria-label="Scroll to top"
+              title="Scroll to top"
               className="fn-btn-hover"
               style={{
                 ...sharedBtnStyle,
-                background: "rgba(54, 35, 33, 0.85)",
+                background: "rgba(30, 57, 50, 0.9)",
                 backdropFilter: "blur(6px)",
                 WebkitBackdropFilter: "blur(6px)",
-                border: "1.5px solid rgba(200,163,110,0.35)",
+                border: "1.5px solid rgba(0, 112, 66, 0.4)",
               }}
             >
               <ChevronUp size={20} />
@@ -272,7 +258,7 @@ export default function FloatingWhatsApp() {
         {/* ── Main Toggle Button ── */}
         <button
           onClick={toggleMenu}
-          aria-label={isOpen ? "Tutup menu kontak" : "Buka menu kontak"}
+          aria-label={isOpen ? "Close contact menu" : "Open contact menu"}
           className="fn-btn-hover"
           style={{
             ...sharedBtnStyle,

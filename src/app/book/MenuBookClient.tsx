@@ -362,15 +362,17 @@ export default function MenuBookClient({
           </div>
         </Link>
 
-        {/* Fixed Cart Button */}
+        {/* Floating Cart Button */}
         {totalItems > 0 && (
           <button
             onClick={(e) => {
               e.stopPropagation();
               openCart();
             }}
+            id="book-cart-btn"
             className="fixed top-4 right-4 z-[60] flex items-center gap-2 px-4 py-2.5 rounded-full bg-white shadow-xl transition-transform active:scale-95"
-            style={{ border: `1px solid ${C.gold}80`, color: C.ink }}
+            style={{ border: `1.5px solid ${C.siren}`, color: C.ink }}
+            title="Open Cart"
           >
             <div className="relative">
               <ShoppingBag size={20} style={{ color: C.siren }} />
