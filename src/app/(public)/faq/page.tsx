@@ -19,14 +19,15 @@ export const metadata: Metadata = {
     "Coffee Sanctuary Amenities",
     "Barista Oat Milk Jakarta",
   ],
-  alternates: { canonical: "https://coffeehouselab.com/faq" },
+  alternates: { canonical: "https://coffeehouselab.vercel.app/faq" },
   openGraph: {
     title: "Frequently Asked Questions | Coffeehouse Lab",
     description: "Answers regarding our single origin roasts, brewing craft, sanctuary amenities, and whole beans in Central Jakarta.",
-    url: "https://coffeehouselab.com/faq",
+    url: "https://coffeehouselab.vercel.app/faq",
     type: "website",
-    locale: "en_ID",
-    images: [{ url: "/FAQ/faq section.jpg", width: 1200, height: 630, alt: "Coffeehouse Lab FAQ" }],
+    locale: "en_US",
+    alternateLocale: ["id_ID"],
+    images: [{ url: "https://coffeehouselab.vercel.app/og-image.png", width: 1200, height: 630, alt: "Coffeehouse Lab FAQ", type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     description: "Answers regarding our single origin roasts, brewing craft, and sanctuary amenities.",
     creator: "@coffeehouselab",
     site: "@coffeehouselab",
-    images: ["/FAQ/faq section.jpg"],
+    images: ["https://coffeehouselab.vercel.app/og-image.png"],
   },
 };
 

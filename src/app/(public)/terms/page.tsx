@@ -13,6 +13,13 @@ export const metadata: Metadata = {
       "Terms and conditions governing your use of Coffeehouse Lab Specialty Coffee Roasters & Artisanal Cafe Sanctuary.",
     url: "https://coffeehouselab.vercel.app/terms",
     type: "website",
+    images: [{ url: "https://coffeehouselab.vercel.app/og-image.png", width: 1200, height: 630, alt: "Terms of Service | Coffeehouse Lab", type: "image/png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service | Coffeehouse Lab",
+    description: "Terms and conditions governing your experience with Coffeehouse Lab.",
+    images: ["https://coffeehouselab.vercel.app/og-image.png"],
   },
 };
 

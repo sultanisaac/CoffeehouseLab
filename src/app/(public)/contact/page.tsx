@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     "Coffeehouse Lab Concierge",
     "Menteng Specialty Coffee",
   ],
-  alternates: { canonical: "https://www.coffeehouselab.com/contact" },
+  alternates: { canonical: "https://coffeehouselab.vercel.app/contact" },
   openGraph: {
     title: "Contact Coffeehouse Lab — Flagship Roastery & Sanctuary Jakarta",
     description: "Reach our coffee concierge via WhatsApp or visit our sanctuary at Jl. Cikini Raya No. 45, Menteng, Central Jakarta.",
-    url: "https://www.coffeehouselab.com/contact",
+    url: "https://coffeehouselab.vercel.app/contact",
     type: "website",
     locale: "en_US",
-    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "Contact Coffeehouse Lab" }],
+    images: [{ url: "https://coffeehouselab.vercel.app/og-image.png", width: 1200, height: 630, alt: "Contact Coffeehouse Lab", type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     description: "Reach our coffee concierge via WhatsApp or visit our sanctuary in Central Jakarta.",
     creator: "@coffeehouselab",
     site: "@coffeehouselab",
-    images: ["/hero-section/Meta%20Data.png"],
+    images: ["https://coffeehouselab.vercel.app/og-image.png"],
   },
   other: {
     "geo.region": "ID-JK",

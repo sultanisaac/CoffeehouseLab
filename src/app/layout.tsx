@@ -45,40 +45,52 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    alternateLocale: ["id_ID"],
     siteName: "Coffeehouse Lab",
     url: SITE_URL,
     title: "Coffeehouse Lab | Specialty Coffee Roasters & Cafe Sanctuary",
     description:
-      "Specialty coffee roastery, artisanal pour-over bars, and serene cafe sanctuaries. Open daily 07:00 to 23:00 WIB.",
+      "An Indonesian specialty coffee laboratory featuring curated single-origin beans, precision brewing craft, and serene cafe sanctuaries. Open daily 07:00 AM – 11:00 PM WIB.",
     images: [
       {
-        url: "/hero-section/Meta%20Data.png",
+        url: `${SITE_URL}/og-image.png`,
+        secureUrl: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Coffeehouse Lab — Specialty Coffee Roasters & Cafe Sanctuary",
+        alt: "Coffeehouse Lab — Crafted to Perfection, Roasted with Passion",
+        type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Coffeehouse Lab | Specialty Coffee Roasters & Cafe Sanctuary",
-    description: "Specialty coffee roastery & cafe sanctuary. Open daily 07:00–23:00 WIB.",
+    description:
+      "An Indonesian specialty coffee laboratory featuring curated single-origin beans, precision brewing craft, and serene sanctuaries. Open daily 07:00 AM – 11:00 PM WIB.",
     creator: "@coffeehouselab",
     site: "@coffeehouselab",
-    images: ["/hero-section/Meta%20Data.png"],
+    images: [`${SITE_URL}/og-image.png`],
   },
   icons: {
     icon: [
-      { url: "/Logo/CoffehouseLab.jpg", sizes: "any" },
-      { url: "/Logo/CoffehouseLab.jpg", type: "image/jpeg" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "48x48" },
     ],
-    shortcut: "/Logo/CoffehouseLab.jpg",
-    apple: "/Logo/CoffehouseLab.jpg",
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   other: {
     "geo.region": "ID-JK",
@@ -102,7 +114,7 @@ const localBusinessJsonLd = {
   email: "hello@coffeehouselab.com",
   foundingDate: "2020",
   image: [
-    `${SITE_URL}/hero-section/Meta%20Data.png`,
+    `${SITE_URL}/og-image.png`,
     `${SITE_URL}/Logo/CoffehouseLab.jpg`,
   ],
   logo: {
