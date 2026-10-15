@@ -27,7 +27,7 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
     setMessage({ text: "", type: "" });
 
     if (newPassword !== confirmPassword) {
-      setMessage({ text: "Konfirmasi password tidak cocok.", type: "error" });
+      setMessage({ text: "Password confirmation does not match.", type: "error" });
       return;
     }
 
@@ -35,8 +35,8 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
     try {
       const result = await updateAdminCredentialsAction({ currentPassword, newId, newPassword });
       if (!result.success) {
-        setMessage({ text: result.error || "Gagal menyimpan.", type: "error" });
-        toast.error(result.error || "Gagal menyimpan.");
+        setMessage({ text: result.error || "Failed to save credentials.", type: "error" });
+        toast.error(result.error || "Failed to save credentials.");
         return;
       }
       setCurrentId(newId.trim());
@@ -45,37 +45,37 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-      setMessage({ text: "Akses admin berhasil diperbarui. Gunakan ID & password baru saat login berikutnya.", type: "success" });
-      toast.success("Akses admin berhasil diperbarui!");
+      setMessage({ text: "Admin credentials successfully updated. Use the new ID & password on next login.", type: "success" });
+      toast.success("Admin credentials successfully updated!");
     } catch (err) {
       console.error(err);
-      setMessage({ text: "Terjadi kesalahan saat menyimpan.", type: "error" });
+      setMessage({ text: "An error occurred while saving.", type: "error" });
     } finally {
       setIsSaving(false);
     }
   };
 
   const inputClass =
-    "w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#C8A36E] focus:outline-none";
+    "w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#007042] focus:outline-none";
 
   return (
     <div className="space-y-6">
       {/* Current status */}
       <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex items-start gap-4">
-        <div className="w-12 h-12 rounded-2xl bg-[#F8F3E8] flex items-center justify-center shrink-0">
-          <ShieldCheck className="text-[#C8A36E]" size={24} />
+        <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center shrink-0">
+          <ShieldCheck className="text-[#007042]" size={24} />
         </div>
         <div className="flex-1">
-          <div className="text-xs font-700 text-gray-400 uppercase tracking-wider">Admin ID Aktif</div>
-          <div className="text-lg font-800 text-[#362321] font-mono">{currentId}</div>
+          <div className="text-xs font-bold text-gray-400 uppercase tracking-wider">Active Admin ID</div>
+          <div className="text-lg font-mono font-bold text-[#1E3932]">{currentId}</div>
           {isDefault ? (
-            <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-600 text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
-              <AlertTriangle size={13} /> Masih memakai kredensial bawaan. Segera ganti password.
+            <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+              <AlertTriangle size={13} /> Using default credentials. Please set a secure password.
             </div>
           ) : (
             updatedAt && (
-              <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-600 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
-                <CheckCircle size={13} /> Terakhir diubah {new Date(updatedAt).toLocaleString("id-ID")}
+              <div className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                <CheckCircle size={13} /> Last updated on {new Date(updatedAt).toLocaleString("en-GB")}
               </div>
             )
           )}
@@ -84,14 +84,14 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-8 rounded-3xl border border-gray-100 shadow-sm space-y-5">
-        <h2 className="text-lg font-800 text-[#362321] flex items-center gap-2">
-          <KeyRound className="text-[#C8A36E]" size={20} />
-          Ubah ID & Password Admin
+        <h2 className="text-lg font-bold text-[#1E3932] flex items-center gap-2">
+          <KeyRound className="text-[#007042]" size={20} />
+          Change Admin ID & Password
         </h2>
 
         {message.text && (
           <div
-            className={`p-4 rounded-xl text-sm font-600 ${
+            className={`p-4 rounded-xl text-sm font-semibold ${
               message.type === "success"
                 ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                 : "bg-red-50 text-red-800 border border-red-200"
@@ -102,8 +102,8 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
         )}
 
         <div>
-          <label htmlFor="admin-new-id" className="text-xs font-700 text-gray-700 block mb-1.5">
-            Admin ID Baru
+          <label htmlFor="admin-new-id" className="text-xs font-bold text-gray-700 block mb-1.5">
+            New Admin ID
           </label>
           <div className="relative">
             <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -121,8 +121,8 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="admin-new-password" className="text-xs font-700 text-gray-700 block mb-1.5">
-              Password Baru
+            <label htmlFor="admin-new-password" className="text-xs font-bold text-gray-700 block mb-1.5">
+              New Password
             </label>
             <input
               id="admin-new-password"
@@ -132,13 +132,13 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
               required
               minLength={6}
               autoComplete="new-password"
-              placeholder="Minimal 6 karakter"
+              placeholder="Minimum 6 characters"
               className={inputClass}
             />
           </div>
           <div>
-            <label htmlFor="admin-confirm-password" className="text-xs font-700 text-gray-700 block mb-1.5">
-              Konfirmasi Password Baru
+            <label htmlFor="admin-confirm-password" className="text-xs font-bold text-gray-700 block mb-1.5">
+              Confirm New Password
             </label>
             <input
               id="admin-confirm-password"
@@ -153,8 +153,8 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
         </div>
 
         <div className="pt-4 border-t border-gray-100">
-          <label htmlFor="admin-current-password" className="text-xs font-700 text-gray-700 block mb-1.5">
-            Password Saat Ini <span className="text-gray-400 font-500">(wajib untuk verifikasi)</span>
+          <label htmlFor="admin-current-password" className="text-xs font-bold text-gray-700 block mb-1.5">
+            Current Password <span className="text-gray-400 font-normal">(required for verification)</span>
           </label>
           <input
             id="admin-current-password"
@@ -172,20 +172,19 @@ export default function AdminAccessSettings({ adminInfo }: Props) {
             type="button"
             id="admin-toggle-password-visibility"
             onClick={() => setShowPasswords((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-xs font-600 text-gray-500 hover:text-[#362321]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#1E3932]"
           >
             {showPasswords ? <EyeOff size={14} /> : <Eye size={14} />}
-            {showPasswords ? "Sembunyikan password" : "Tampilkan password"}
+            {showPasswords ? "Hide password" : "Show password"}
           </button>
           <button
             type="submit"
             id="admin-save-credentials"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-700 text-sm shadow-md hover:shadow-lg transition-all active:scale-95 disabled:opacity-50"
-            style={{ background: "#A60A0C" }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-bold text-sm bg-[#007042] hover:bg-[#1E3932] shadow-sm hover:shadow transition-all active:scale-95 disabled:opacity-50"
           >
             <Save size={16} />
-            {isSaving ? "Menyimpan..." : "Simpan Akses Admin"}
+            {isSaving ? "Saving..." : "Save Admin Access"}
           </button>
         </div>
       </form>

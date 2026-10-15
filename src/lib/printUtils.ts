@@ -1,7 +1,7 @@
 import { formatIDR } from "./utils";
 import type { Order } from "./redis";
 
-export function printReceipt(order: Order, branchName: string = "FreeNow Bakery & Ice Cream") {
+export function printReceipt(order: Order, branchName: string = "Coffeehouse Lab") {
   // Create a new window for printing
   const printWindow = window.open('', '_blank', 'width=400,height=600');
   
@@ -13,7 +13,6 @@ export function printReceipt(order: Order, branchName: string = "FreeNow Bakery 
   const isCash = (order as any).isPosOrder && !order.xenditInvoiceId;
   const xenditFee = isCash ? 0 : order.totalAmount * 0.00784;
 
-  
   const totalItems = order.items.reduce((sum, item) => sum + item.quantity, 0);
 
   const htmlContent = `
@@ -38,7 +37,7 @@ export function printReceipt(order: Order, branchName: string = "FreeNow Bakery 
         .header { margin-bottom: 10px; }
         .header h2 { margin: 0 0 5px 0; font-size: 16px; }
         .header p { margin: 2px 0; }
-        .logo { width: 150px; margin: 0 auto 10px; display: block; }
+        .logo { width: 110px; margin: 0 auto 10px; display: block; border-radius: 6px; }
         .qr-code { width: 100px; margin: 10px auto; display: block; }
         table { width: 100%; border-collapse: collapse; }
         td { vertical-align: top; padding: 2px 0; }
@@ -51,32 +50,32 @@ export function printReceipt(order: Order, branchName: string = "FreeNow Bakery 
     </head>
     <body>
       <div class="header text-center">
-        <img src="/Logo/freenow.jpeg" alt="FreeNow Logo" class="logo" />
+        <img src="/Logo/CoffehouseLab.jpg" alt="Coffeehouse Lab Logo" class="logo" />
         <h2>${branchName}</h2>
-        <p>No. Struk: ${order.orderNumber || order.id}</p>
-        <p>${new Date(order.createdAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}</p>
+        <p>Receipt #: ${order.orderNumber || order.id}</p>
+        <p>${new Date(order.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</p>
       </div>
 
       <div class="divider"></div>
       
       <table>
         <tr>
-          <td><strong>Pelanggan:</strong></td>
+          <td><strong>Guest:</strong></td>
           <td class="text-right">${order.customerName}</td>
         </tr>
         ${order.customerWhatsapp ? `
         <tr>
-          <td><strong>No. HP:</strong></td>
+          <td><strong>Phone:</strong></td>
           <td class="text-right">${order.customerWhatsapp}</td>
         </tr>
         ` : ''}
         <tr>
-          <td><strong>Pembayaran:</strong></td>
+          <td><strong>Status:</strong></td>
           <td class="text-right">${order.status}</td>
         </tr>
         <tr>
-          <td><strong>Tipe:</strong></td>
-          <td class="text-right">Ambil di Toko</td>
+          <td><strong>Type:</strong></td>
+          <td class="text-right">Sanctuary In-Store Pickup</td>
         </tr>
       </table>
 
@@ -94,7 +93,7 @@ export function printReceipt(order: Order, branchName: string = "FreeNow Bakery 
           ${item.selectedToppings && item.selectedToppings.length > 0 ? (
             item.productId === "bulk-box" ? `
               <tr>
-                <td colspan="2" class="toppings font-bold mt-1">Isi Box:</td>
+                <td colspan="2" class="toppings font-bold mt-1">Tasting Box Selection:</td>
               </tr>
               ${item.selectedToppings.map(top => `
                 <tr>
@@ -114,7 +113,7 @@ export function printReceipt(order: Order, branchName: string = "FreeNow Bakery 
 
       <table class="totals-table">
         <tr>
-          <td>Subtotal (${totalItems} item)</td>
+          <td>Subtotal (${totalItems} ${totalItems === 1 ? 'item' : 'items'})</td>
           <td class="text-right">${formatIDR(order.subtotal)}</td>
         </tr>
 
@@ -127,9 +126,9 @@ export function printReceipt(order: Order, branchName: string = "FreeNow Bakery 
       <div class="divider"></div>
       
       <div class="footer text-center">
-        <p>Terima kasih atas kunjungan Anda!</p>
-        <p>FreeNow Bakery & Ice Cream</p>
-        <p style="margin-top: 10px;">Scan kode QR di bawah untuk pesan online</p>
+        <p><strong>Thank you for choosing Coffeehouse Lab!</strong></p>
+        <p>Specialty Coffee Roasters & Sanctuaries</p>
+        <p style="margin-top: 10px;">Scan below to explore our digital menu</p>
         <img src="/book-qr.png" alt="Book QR" class="qr-code" />
       </div>
       

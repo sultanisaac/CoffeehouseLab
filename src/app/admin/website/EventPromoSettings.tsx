@@ -14,11 +14,9 @@ import {
   UploadCloud,
   CheckCircle2,
   Sparkles,
-  ExternalLink,
   Eye,
   EyeOff,
 } from "lucide-react";
-import Image from "next/image";
 import type { EventPromoItem } from "@/lib/redis";
 import { uploadImageToImgBB } from "@/app/admin/menu/actions";
 import ImageCropperModal from "@/components/ui/ImageCropperModal";
@@ -28,20 +26,20 @@ interface Props {
 }
 
 const defaultNewPromo: Partial<EventPromoItem> = {
-  title: "FREEN, KABAR BAIK! ❤️🍞",
-  subtitle: "Event & Promo Spesial",
+  title: "SPECIAL ANNOUNCEMENT! ☕✨",
+  subtitle: "Events & Roastery Promos",
   badgeIcon: "🔥",
-  badgeText: "PROMO SPESIAL",
+  badgeText: "SPECIAL PROMO",
   heading: "",
   imageUrl: "",
   description: "",
-  locationName: "Lokasi",
+  locationName: "Location",
   locationText: "",
   locationUrl: "",
-  timeName: "Jam Operasional",
-  timeText: "04.30 – 07.00 WITA\nSetiap Pagi",
-  reminderText: "Pasang alarm dari sekarang ⏰ karena rotinya fresh setiap pagi dan jangan sampai kehabisan! ❤️",
-  hashtags: "#SarapanMakassar #ToppingLebihBanyak",
+  timeName: "Operating Hours",
+  timeText: "07:00 – 22:00 WITA\nDaily",
+  reminderText: "Mark your calendar ⏰ Freshly roasted single-origin batches are limited daily! ☕",
+  hashtags: "#CoffeehouseLab #SpecialtyCoffee #MakassarRoastery",
   isActive: true,
 };
 
@@ -143,11 +141,11 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
         body: JSON.stringify({ ...promo, isActive: nextStatus }),
       });
       const updated = await res.json();
-      if (!res.ok) throw new Error(updated.error || "Gagal mengubah status");
+      if (!res.ok) throw new Error(updated.error || "Failed to update status");
 
       setPromos((prev) => prev.map((p) => (p.id === promo.id ? updated : p)));
     } catch (err: any) {
-      alert("Gagal mengubah status: " + err.message);
+      alert("Failed to update status: " + err.message);
     }
   };
 
@@ -156,7 +154,7 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
     if (!editingPromo) return;
 
     if (!editingPromo.heading?.trim()) {
-      setMessage({ text: "Headline / Nama Promo wajib diisi.", type: "error" });
+      setMessage({ text: "Headline / Promo Title is required.", type: "error" });
       return;
     }
 
@@ -191,7 +189,7 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Gagal menyimpan promo");
+      if (!res.ok) throw new Error(data.error || "Failed to save promo");
 
       if (isCreating) {
         setPromos([data, ...promos]);
@@ -199,10 +197,10 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
         setPromos(promos.map((p) => (p.id === data.id ? data : p)));
       }
 
-      setMessage({ text: "Berhasil menyimpan Event & Promo!", type: "success" });
+      setMessage({ text: "Event & Promo successfully saved!", type: "success" });
       setTimeout(() => setEditingPromo(null), 1200);
     } catch (err: any) {
-      setMessage({ text: err.message || "Gagal menyimpan.", type: "error" });
+      setMessage({ text: err.message || "Failed to save.", type: "error" });
     } finally {
       setIsLoading(false);
       setIsUploading(false);
@@ -210,17 +208,17 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!confirm(`Yakin ingin menghapus promo "${name}"?`)) return;
+    if (!confirm(`Are you sure you want to delete promo "${name}"?`)) return;
 
     try {
       const res = await fetch(`/api/settings/events/${id}`, {
         method: "DELETE",
       });
-      if (!res.ok) throw new Error("Gagal menghapus promo");
+      if (!res.ok) throw new Error("Failed to delete promo");
 
       setPromos(promos.filter((p) => p.id !== id));
     } catch (err: any) {
-      alert("Gagal menghapus: " + err.message);
+      alert("Failed to delete: " + err.message);
     }
   };
 
@@ -239,25 +237,25 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-2xl font-800 text-[#362321]">Event & Promo Spesial</h2>
+          <h2 className="text-2xl font-extrabold text-[#1E3932]">Events & Promos</h2>
           <p className="text-sm text-gray-500">
-            Kelola banner promo & event pembukaan cabang yang tampil di halaman beranda.
+            Manage promotional banners, roastery openings, and tasting events shown on the homepage.
           </p>
         </div>
         <button
           onClick={handleCreateClick}
-          className="btn-primary px-4 py-2.5 text-sm flex items-center justify-center gap-2 rounded-xl"
+          className="bg-[#007042] hover:bg-[#1E3932] text-white font-bold px-4 py-2.5 text-sm flex items-center justify-center gap-2 rounded-xl transition-colors shadow-sm"
         >
-          <Plus size={16} /> Tambah Promo Baru
+          <Plus size={16} /> Add New Promo
         </button>
       </div>
 
       {message.text && !editingPromo && (
         <div
-          className={`p-4 rounded-xl text-sm font-600 mb-6 flex items-center gap-2 ${
+          className={`p-4 rounded-xl text-sm font-semibold mb-6 flex items-center gap-2 ${
             message.type === "error"
               ? "bg-red-50 text-red-600 border border-red-100"
-              : "bg-green-50 text-green-600 border border-green-100"
+              : "bg-emerald-50 text-emerald-700 border border-emerald-100"
           }`}
         >
           <CheckCircle2 size={18} />
@@ -269,20 +267,20 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
       <div className="space-y-4">
         {promos.length === 0 ? (
           <div className="bg-gray-50 border-2 border-dashed border-gray-200 rounded-3xl p-12 text-center">
-            <div className="w-16 h-16 bg-[#C8A36E]/10 text-[#C8A36E] rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-emerald-50 text-[#007042] rounded-full flex items-center justify-center mx-auto mb-4">
               <Sparkles size={28} />
             </div>
-            <h3 className="font-800 text-lg text-[#362321] mb-1">
-              Belum ada Event & Promo
+            <h3 className="font-extrabold text-lg text-[#1E3932] mb-1">
+              No Events or Promos Yet
             </h3>
             <p className="text-sm text-gray-500 max-w-md mx-auto mb-6">
-              Buat event atau promo spesial pertama Anda sekarang untuk menarik perhatian pengunjung beranda.
+              Create your first roastery event, tasting flight promotion, or seasonal announcement.
             </p>
             <button
               onClick={handleCreateClick}
-              className="btn-primary px-5 py-2.5 text-sm inline-flex items-center gap-2 rounded-xl"
+              className="bg-[#007042] hover:bg-[#1E3932] text-white font-bold px-5 py-2.5 text-sm inline-flex items-center gap-2 rounded-xl transition-colors shadow-sm"
             >
-              <Plus size={16} /> Buat Promo Pertama
+              <Plus size={16} /> Create First Promo
             </button>
           </div>
         ) : (
@@ -301,12 +299,12 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-xs text-gray-400 font-600">
+                    <div className="w-full h-full flex items-center justify-center text-xs text-gray-400 font-semibold">
                       9:16
                     </div>
                   )}
                   {promo.badgeText && (
-                    <div className="absolute top-1 left-1 bg-black/70 backdrop-blur-xs text-white text-[9px] font-700 px-1.5 py-0.5 rounded">
+                    <div className="absolute top-1 left-1 bg-black/70 backdrop-blur-xs text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                       {promo.badgeIcon} {promo.badgeText}
                     </div>
                   )}
@@ -315,25 +313,25 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`text-xs px-2.5 py-0.5 rounded-full font-700 flex items-center gap-1.5 ${
+                      className={`text-xs px-2.5 py-0.5 rounded-full font-semibold flex items-center gap-1.5 ${
                         promo.isActive
-                          ? "bg-green-100 text-green-700"
+                          ? "bg-emerald-100 text-emerald-800"
                           : "bg-gray-100 text-gray-500"
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
-                          promo.isActive ? "bg-green-600" : "bg-gray-400"
+                          promo.isActive ? "bg-emerald-600" : "bg-gray-400"
                         }`}
                       />
-                      {promo.isActive ? "Aktif di Beranda" : "Nonaktif"}
+                      {promo.isActive ? "Active on Homepage" : "Inactive"}
                     </span>
-                    <span className="text-xs font-700 uppercase tracking-wider text-[#C8A36E]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#007042]">
                       {promo.subtitle}
                     </span>
                   </div>
 
-                  <h3 className="font-800 text-lg text-[#362321] line-clamp-1">
+                  <h3 className="font-extrabold text-lg text-[#1E3932] line-clamp-1">
                     {promo.heading || promo.title}
                   </h3>
 
@@ -344,13 +342,13 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                   <div className="flex flex-wrap items-center gap-4 text-xs text-gray-400 pt-1">
                     {promo.locationText && (
                       <span className="flex items-center gap-1">
-                        <MapPin size={13} className="text-[#A60A0C]" />
-                        <span className="line-clamp-1">{promo.locationName || "Lokasi"}: {promo.locationText}</span>
+                        <MapPin size={13} className="text-[#007042]" />
+                        <span className="line-clamp-1">{promo.locationName || "Location"}: {promo.locationText}</span>
                       </span>
                     )}
                     {promo.timeText && (
                       <span className="flex items-center gap-1">
-                        <Clock size={13} className="text-[#C8A36E]" />
+                        <Clock size={13} className="text-[#D2A049]" />
                         <span className="line-clamp-1">{promo.timeText.replace("\n", " ")}</span>
                       </span>
                     )}
@@ -362,20 +360,20 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
               <div className="flex items-center gap-2 shrink-0 self-end md:self-center border-t md:border-t-0 pt-3 md:pt-0 w-full md:w-auto justify-end">
                 <button
                   onClick={() => handleToggleActive(promo)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-700 transition-colors flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                     promo.isActive
-                      ? "bg-amber-50 text-amber-700 hover:bg-amber-100"
-                      : "bg-green-50 text-green-700 hover:bg-green-100"
+                      ? "bg-amber-50 text-amber-800 hover:bg-amber-100"
+                      : "bg-emerald-50 text-[#007042] hover:bg-emerald-100"
                   }`}
-                  title={promo.isActive ? "Sembunyikan dari Beranda" : "Tampilkan di Beranda"}
+                  title={promo.isActive ? "Hide from Homepage" : "Show on Homepage"}
                 >
                   {promo.isActive ? <EyeOff size={14} /> : <Eye size={14} />}
-                  {promo.isActive ? "Nonaktifkan" : "Aktifkan"}
+                  {promo.isActive ? "Deactivate" : "Activate"}
                 </button>
 
                 <button
                   onClick={() => handleEditClick(promo)}
-                  className="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 hover:bg-blue-100 transition-colors"
+                  className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center text-[#007042] hover:bg-emerald-100 transition-colors"
                   title="Edit Promo"
                 >
                   <Edit3 size={15} />
@@ -384,7 +382,7 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                 <button
                   onClick={() => handleDelete(promo.id, promo.heading || promo.title)}
                   className="w-9 h-9 rounded-xl bg-red-50 flex items-center justify-center text-red-600 hover:bg-red-100 transition-colors"
-                  title="Hapus Promo"
+                  title="Delete Promo"
                 >
                   <Trash2 size={15} />
                 </button>
@@ -401,11 +399,11 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
             {/* Modal Header */}
             <div className="px-6 py-4 bg-gray-50/80 border-b border-gray-100 flex items-center justify-between">
               <div>
-                <h3 className="font-800 text-lg text-[#362321]">
-                  {isCreating ? "Tambah Event & Promo Baru" : "Edit Event & Promo"}
+                <h3 className="font-extrabold text-lg text-[#1E3932]">
+                  {isCreating ? "Add Event & Promo" : "Edit Event & Promo"}
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Lengkapi poster 9:16, info lokasi, jam operasional, dan deskripsi promo.
+                  Configure 9:16 poster, location details, operating schedule, and promotional copy.
                 </p>
               </div>
               <button
@@ -421,10 +419,10 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
             <form onSubmit={handleSave} className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
               {message.text && (
                 <div
-                  className={`p-3.5 rounded-xl text-sm font-600 ${
+                  className={`p-3.5 rounded-xl text-sm font-semibold ${
                     message.type === "error"
                       ? "bg-red-50 text-red-600 border border-red-100"
-                      : "bg-green-50 text-green-600 border border-green-100"
+                      : "bg-emerald-50 text-emerald-700 border border-emerald-100"
                   }`}
                 >
                   {message.text}
@@ -432,12 +430,12 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
               )}
 
               {/* 1. Poster 9:16 + Status Active */}
-              <div className="flex flex-col sm:flex-row gap-6 p-5 rounded-2xl bg-amber-50/40 border border-amber-100">
+              <div className="flex flex-col sm:flex-row gap-6 p-5 rounded-2xl bg-emerald-50/30 border border-emerald-100">
                 {/* 9:16 Poster Section */}
                 <div className="w-full sm:w-48 shrink-0 flex flex-col items-center sm:items-start">
                   <div className="flex items-center justify-between w-full mb-2">
-                    <span className="text-xs font-700 text-[#362321]">Poster Promo (9:16)</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#C8A36E]/20 text-[#C8A36E] font-800">
+                    <span className="text-xs font-bold text-[#1E3932]">Promo Poster (9:16)</span>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-[#007042] font-bold">
                       9:16
                     </span>
                   </div>
@@ -452,20 +450,18 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
 
                   {previewUrl || editingPromo.imageUrl ? (
                     <div className="w-full flex flex-col gap-2.5">
-                      {/* Poster 9:16 Box with hover overlay */}
                       <div className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-gray-100 border-2 border-gray-200 shadow-md group">
                         <img
                           src={previewUrl || editingPromo.imageUrl || ""}
                           alt="Poster Preview 9:16"
                           className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-300"
                         />
-                        {/* Quick hover overlay */}
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                           <button
                             type="button"
                             onClick={() => fileInputRef.current?.click()}
-                            className="p-2.5 bg-white text-[#362321] rounded-full shadow hover:bg-gray-100 transition-transform transform hover:scale-110 cursor-pointer"
-                            title="Ganti Foto"
+                            className="p-2.5 bg-white text-[#1E3932] rounded-full shadow hover:bg-gray-100 transition-transform transform hover:scale-110 cursor-pointer"
+                            title="Change Photo"
                           >
                             <UploadCloud size={16} />
                           </button>
@@ -473,60 +469,58 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                             type="button"
                             onClick={handleRemoveImage}
                             className="p-2.5 bg-red-600 text-white rounded-full shadow hover:bg-red-700 transition-transform transform hover:scale-110 cursor-pointer"
-                            title="Hapus Foto"
+                            title="Remove Photo"
                           >
                             <Trash2 size={16} />
                           </button>
                         </div>
                       </div>
 
-                      {/* Always-visible Action Buttons */}
                       <div className="flex items-center gap-2 w-full">
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#C8A36E]/15 text-[#8c6734] hover:bg-[#C8A36E]/25 text-xs font-700 transition-colors cursor-pointer shadow-2xs"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 text-[#007042] hover:bg-emerald-100 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
                         >
                           <UploadCloud size={14} />
-                          Ganti
+                          Change
                         </button>
                         <button
                           type="button"
                           onClick={handleRemoveImage}
-                          className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 text-xs font-700 transition-colors cursor-pointer shadow-2xs"
-                          title="Hapus Foto"
+                          className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 text-xs font-semibold transition-colors cursor-pointer shadow-2xs"
+                          title="Remove Photo"
                         >
                           <Trash2 size={14} />
-                          Hapus
+                          Remove
                         </button>
                       </div>
 
-                      {/* Status indicator */}
                       <p className="text-[11px] text-gray-500 flex items-center gap-1.5 px-0.5">
-                        <span className="w-2 h-2 rounded-full bg-green-500 shrink-0 inline-block"></span>
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 inline-block"></span>
                         <span className="line-clamp-1">
-                          {selectedFile ? "Poster 9:16 baru siap disimpan" : "Poster tersimpan"}
+                          {selectedFile ? "New 9:16 poster ready to save" : "Saved promo poster"}
                         </span>
                       </p>
                     </div>
                   ) : (
                     <div
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full aspect-[9/16] border-2 border-dashed border-gray-300 hover:border-[#C8A36E] bg-white hover:bg-[#C8A36E]/5 rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2 cursor-pointer transition-all group shadow-xs"
+                      className="w-full aspect-[9/16] border-2 border-dashed border-gray-300 hover:border-[#007042] bg-white hover:bg-emerald-50/30 rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-2 cursor-pointer transition-all group shadow-xs"
                     >
-                      <div className="w-12 h-12 rounded-full bg-[#C8A36E]/10 flex items-center justify-center text-[#C8A36E] group-hover:scale-110 transition-transform">
+                      <div className="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center text-[#007042] group-hover:scale-110 transition-transform">
                         <UploadCloud size={24} />
                       </div>
                       <div>
-                        <span className="text-xs font-800 text-gray-800 group-hover:text-[#C8A36E] block mb-0.5">
+                        <span className="text-xs font-bold text-gray-800 group-hover:text-[#007042] block mb-0.5">
                           Upload Poster (9:16)
                         </span>
-                        <span className="text-[10px] text-gray-400 font-500 block leading-tight">
-                          Otomatis dipotong ke rasio 9:16
+                        <span className="text-[10px] text-gray-400 font-medium block leading-tight">
+                          Auto-cropped to 9:16 ratio
                         </span>
                       </div>
-                      <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-700 text-[#C8A36E] bg-[#C8A36E]/10 px-2.5 py-1 rounded-lg">
-                        + Pilih Foto
+                      <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#007042] bg-emerald-50 px-2.5 py-1 rounded-lg">
+                        + Select Photo
                       </span>
                     </div>
                   )}
@@ -536,11 +530,11 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                 <div className="flex-1 space-y-4">
                   <div className="flex items-center justify-between p-3 bg-white rounded-xl border border-gray-100">
                     <div>
-                      <span className="font-700 text-sm text-[#362321] block">
-                        Tampilkan di Halaman Beranda
+                      <span className="font-bold text-sm text-[#1E3932] block">
+                        Display on Homepage
                       </span>
                       <span className="text-xs text-gray-400">
-                        Jika aktif, promo ini akan muncul di slider beranda.
+                        When active, this promo appears in the homepage carousel.
                       </span>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -551,13 +545,13 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                         onChange={handleChange}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A60A0C]"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#007042]"></div>
                     </label>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-700 text-gray-600 mb-1 block">
+                      <label className="text-xs font-semibold text-gray-600 mb-1 block">
                         Badge Icon (Emoji)
                       </label>
                       <input
@@ -566,49 +560,49 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                         value={editingPromo.badgeIcon || ""}
                         onChange={handleChange}
                         placeholder="🔥"
-                        className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#C8A36E]"
+                        className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#007042]"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-700 text-gray-600 mb-1 block">
-                        Teks Badge
+                      <label className="text-xs font-semibold text-gray-600 mb-1 block">
+                        Badge Text
                       </label>
                       <input
                         type="text"
                         name="badgeText"
                         value={editingPromo.badgeText || ""}
                         onChange={handleChange}
-                        placeholder="PROMO SPESIAL"
-                        className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#C8A36E]"
+                        placeholder="SPECIAL PROMO"
+                        className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#007042]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-700 text-gray-600 mb-1 block">
-                      Subjudul / Tagline Kecil
+                    <label className="text-xs font-semibold text-gray-600 mb-1 block">
+                      Subtitle / Tagline
                     </label>
                     <input
                       type="text"
                       name="subtitle"
                       value={editingPromo.subtitle || ""}
                       onChange={handleChange}
-                      placeholder="Event & Promo Spesial"
-                      className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#C8A36E]"
+                      placeholder="Events & Roastery Promos"
+                      className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#007042]"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs font-700 text-gray-600 mb-1 block">
-                      Judul Section Utama
+                    <label className="text-xs font-semibold text-gray-600 mb-1 block">
+                      Section Title
                     </label>
                     <input
                       type="text"
                       name="title"
                       value={editingPromo.title || ""}
                       onChange={handleChange}
-                      placeholder="FREEN, KABAR BAIK! ❤️🍞"
-                      className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#C8A36E]"
+                      placeholder="SPECIAL ANNOUNCEMENT! ☕✨"
+                      className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#007042]"
                     />
                   </div>
                 </div>
@@ -617,27 +611,27 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
               {/* 2. Headline & Freeform Description */}
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-700 text-gray-700 mb-1 block">
-                    Headline / Nama Promo <span className="text-red-500">*</span>
+                  <label className="text-xs font-bold text-gray-700 mb-1 block">
+                    Headline / Promo Title <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
                     name="heading"
                     value={editingPromo.heading || ""}
                     onChange={handleChange}
-                    placeholder="Contoh: Cabang Pongtiku resmi dibuka! 🎉"
+                    placeholder="e.g. Sunu Roastery Grand Opening & Free Cupping Session! 🎉"
                     required
-                    className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#C8A36E]"
+                    className="w-full text-sm bg-white border border-gray-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#007042]"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <label className="text-xs font-700 text-gray-700">
-                      Deskripsi Bebas Promo
+                    <label className="text-xs font-bold text-gray-700">
+                      Promo Description
                     </label>
                     <span className="text-[11px] text-gray-400">
-                      (1 kolom teks bebas, mendukung enter / baris baru)
+                      (Supports multiple paragraphs and bullet points)
                     </span>
                   </div>
                   <textarea
@@ -645,48 +639,48 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                     value={editingPromo.description || ""}
                     onChange={handleChange}
                     rows={5}
-                    placeholder="Tuliskan info lengkap promo, syarat ketentuan, atau benefit promo di sini..."
-                    className="w-full text-sm bg-white border border-gray-200 rounded-xl p-3 outline-none focus:border-[#C8A36E] resize-y"
+                    placeholder="Enter promotion details, terms & conditions, or special tasting benefits..."
+                    className="w-full text-sm bg-white border border-gray-200 rounded-xl p-3 outline-none focus:border-[#007042] resize-y"
                   />
                 </div>
               </div>
 
-              {/* 3. Lokasi & Jam Operasional */}
+              {/* 3. Location & Operating Hours */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-100">
-                {/* Lokasi */}
+                {/* Location */}
                 <div className="space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-700 text-[#A60A0C]">
-                    <MapPin size={14} /> Detail Lokasi
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#007042]">
+                    <MapPin size={14} /> Location Details
                   </div>
                   <div>
-                    <label className="text-[11px] font-600 text-gray-500 block mb-1">
-                      Label Lokasi (Contoh: "Lokasi" atau "Cabang Pongtiku")
+                    <label className="text-[11px] font-semibold text-gray-500 block mb-1">
+                      Location Label (e.g. "Location" or "Sunu Flagship Roastery")
                     </label>
                     <input
                       type="text"
                       name="locationName"
                       value={editingPromo.locationName || ""}
                       onChange={handleChange}
-                      placeholder="Lokasi"
-                      className="w-full text-xs bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-[#C8A36E]"
+                      placeholder="Location"
+                      className="w-full text-xs bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-[#007042]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-600 text-gray-500 block mb-1">
-                      Alamat Lengkap
+                    <label className="text-[11px] font-semibold text-gray-500 block mb-1">
+                      Full Address
                     </label>
                     <textarea
                       name="locationText"
                       value={editingPromo.locationText || ""}
                       onChange={handleChange}
                       rows={2}
-                      placeholder="Jl. Pongtiku No.2, Malimongan Baru..."
-                      className="w-full text-xs bg-white border border-gray-200 rounded-lg p-2 outline-none focus:border-[#C8A36E] resize-none"
+                      placeholder="Jl. Sunu No. 12, Makassar..."
+                      className="w-full text-xs bg-white border border-gray-200 rounded-lg p-2 outline-none focus:border-[#007042] resize-none"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-600 text-gray-500 block mb-1">
-                      Link Google Maps (URL)
+                    <label className="text-[11px] font-semibold text-gray-500 block mb-1">
+                      Google Maps Link (URL)
                     </label>
                     <input
                       type="url"
@@ -694,40 +688,40 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                       value={editingPromo.locationUrl || ""}
                       onChange={handleChange}
                       placeholder="https://maps.google.com/..."
-                      className="w-full text-xs bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-[#C8A36E]"
+                      className="w-full text-xs bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-[#007042]"
                     />
                   </div>
                 </div>
 
-                {/* Jam Operasional */}
+                {/* Operating Hours */}
                 <div className="space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-700 text-[#C8A36E]">
-                    <Clock size={14} /> Jam Operasional
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#D2A049]">
+                    <Clock size={14} /> Operating Schedule
                   </div>
                   <div>
-                    <label className="text-[11px] font-600 text-gray-500 block mb-1">
-                      Label Waktu
+                    <label className="text-[11px] font-semibold text-gray-500 block mb-1">
+                      Schedule Label
                     </label>
                     <input
                       type="text"
                       name="timeName"
                       value={editingPromo.timeName || ""}
                       onChange={handleChange}
-                      placeholder="Jam Operasional"
-                      className="w-full text-xs bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-[#C8A36E]"
+                      placeholder="Operating Hours"
+                      className="w-full text-xs bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-[#007042]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-600 text-gray-500 block mb-1">
-                      Jam & Keterangan
+                    <label className="text-[11px] font-semibold text-gray-500 block mb-1">
+                      Hours & Notes
                     </label>
                     <textarea
                       name="timeText"
                       value={editingPromo.timeText || ""}
                       onChange={handleChange}
                       rows={2}
-                      placeholder="04.30 – 07.00 WITA&#10;Setiap Pagi"
-                      className="w-full text-xs bg-white border border-gray-200 rounded-lg p-2 outline-none focus:border-[#C8A36E] resize-none"
+                      placeholder="07:00 – 22:00 WITA&#10;Daily"
+                      className="w-full text-xs bg-white border border-gray-200 rounded-lg p-2 outline-none focus:border-[#007042] resize-none"
                     />
                   </div>
                 </div>
@@ -736,21 +730,21 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
               {/* 4. Extra Texts (Reminder & Hashtags) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-700 text-gray-600 mb-1 flex items-center gap-1">
-                    <Calendar size={13} className="text-[#A60A0C]" /> Teks Reminder / Alarm
+                  <label className="text-xs font-semibold text-gray-600 mb-1 flex items-center gap-1">
+                    <Calendar size={13} className="text-[#007042]" /> Reminder Notice
                   </label>
                   <input
                     type="text"
                     name="reminderText"
                     value={editingPromo.reminderText || ""}
                     onChange={handleChange}
-                    placeholder="Pasang alarm dari sekarang ⏰ ..."
-                    className="w-full text-xs bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#C8A36E]"
+                    placeholder="Mark your calendar ⏰ ..."
+                    className="w-full text-xs bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#007042]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-700 text-gray-600 mb-1 flex items-center gap-1">
+                  <label className="text-xs font-semibold text-gray-600 mb-1 flex items-center gap-1">
                     <Hash size={13} className="text-gray-400" /> Hashtags
                   </label>
                   <input
@@ -758,8 +752,8 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                     name="hashtags"
                     value={editingPromo.hashtags || ""}
                     onChange={handleChange}
-                    placeholder="#SarapanMakassar #ToppingLebihBanyak"
-                    className="w-full text-xs bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#C8A36E]"
+                    placeholder="#CoffeehouseLab #SpecialtyCoffee #MakassarRoastery"
+                    className="w-full text-xs bg-white border border-gray-200 rounded-xl px-3 py-2 outline-none focus:border-[#007042]"
                   />
                 </div>
               </div>
@@ -770,21 +764,21 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
                   type="button"
                   onClick={() => setEditingPromo(null)}
                   disabled={isLoading}
-                  className="px-4 py-2.5 rounded-xl text-sm font-700 text-gray-500 hover:bg-gray-100 transition-colors"
+                  className="px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-500 hover:bg-gray-100 transition-colors"
                 >
-                  Batal
+                  Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="btn-primary px-6 py-2.5 rounded-xl text-sm font-700 flex items-center gap-2"
+                  className="bg-[#007042] hover:bg-[#1E3932] text-white font-bold px-6 py-2.5 rounded-xl text-sm flex items-center gap-2 transition-colors shadow-sm"
                 >
                   <Save size={16} />
                   {isLoading
                     ? isUploading
-                      ? "Mengupload Poster..."
-                      : "Menyimpan..."
-                    : "Simpan Promo"}
+                      ? "Uploading Poster..."
+                      : "Saving..."
+                    : "Save Promo"}
                 </button>
               </div>
             </form>
@@ -799,7 +793,7 @@ export default function EventPromoSettings({ initialEventPromos }: Props) {
         fileName={cropperFileName}
         aspectRatio={9 / 16}
         aspectRatioLabel="9:16 (Poster/Story)"
-        title="Sesuaikan Poster Promo (9:16)"
+        title="Adjust Promo Poster (9:16)"
         onCropComplete={handleCropComplete}
         onCancel={handleCropCancel}
       />

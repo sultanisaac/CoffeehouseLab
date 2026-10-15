@@ -33,7 +33,7 @@ export default function BranchPendapatanLock({ branchName, branchColor, branchPa
       if (password === "") {
         unlock();
       } else {
-        setError("Password salah.");
+        setError("Incorrect password.");
       }
       return;
     }
@@ -41,7 +41,7 @@ export default function BranchPendapatanLock({ branchName, branchColor, branchPa
     if (password === branchPassword) {
       unlock();
     } else {
-      setError("Password salah. Silakan coba lagi.");
+      setError("Incorrect password. Please try again.");
     }
   };
 
@@ -66,10 +66,10 @@ export default function BranchPendapatanLock({ branchName, branchColor, branchPa
           <div className="flex justify-end mb-4">
             <button
               onClick={lock}
-              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-xl hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-all shadow-sm text-sm font-700"
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-xl hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-all shadow-xs text-sm font-700"
             >
               <Lock size={16} />
-              Kunci Layar
+              Lock Revenue Screen
             </button>
           </div>
         )}
@@ -84,19 +84,19 @@ export default function BranchPendapatanLock({ branchName, branchColor, branchPa
         <div className="flex flex-col items-center mb-8">
           <div 
             className="w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-4 shadow-lg shadow-black/5"
-            style={{ background: branchColor || "#C8A36E" }}
+            style={{ background: branchColor || "#007042" }}
           >
             <Lock size={28} />
           </div>
-          <h1 className="text-2xl font-800 text-[#362321] text-center">Akses Terkunci</h1>
+          <h1 className="text-2xl font-800 text-[#1E3932] text-center">Revenue Protected</h1>
           <p className="text-gray-500 text-center mt-2 text-sm">
-            Halaman pendapatan <strong style={{ color: branchColor }}>{branchName}</strong> membutuhkan password.
+            Financial records for <strong style={{ color: branchColor }}>{branchName}</strong> require staff authentication.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-700 text-[#362321] mb-1.5">Password Cabang</label>
+            <label className="block text-sm font-700 text-[#1E3932] mb-1.5">Sanctuary Password</label>
             <input
               type="password"
               value={password}
@@ -104,9 +104,9 @@ export default function BranchPendapatanLock({ branchName, branchColor, branchPa
                 setPassword(e.target.value);
                 setError("");
               }}
-              placeholder="Masukkan password"
+              placeholder="Enter password..."
               className={`w-full px-4 py-3 rounded-xl border outline-none transition-colors text-sm font-500 ${
-                error ? "border-red-300 focus:border-red-500" : "border-gray-200 focus:border-[#C8A36E]"
+                error ? "border-red-300 focus:border-red-500" : "border-gray-200 focus:border-[#007042]"
               }`}
               autoFocus
             />
@@ -115,10 +115,10 @@ export default function BranchPendapatanLock({ branchName, branchColor, branchPa
 
           <button
             type="submit"
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white font-700 shadow-md hover:opacity-90 transition-opacity mt-4"
-            style={{ background: branchColor || "#C8A36E" }}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-white font-700 shadow-md hover:opacity-95 transition-opacity mt-4"
+            style={{ background: branchColor || "#007042" }}
           >
-            Buka Kunci <ArrowRight size={18} />
+            Unlock Revenue Portal <ArrowRight size={18} />
           </button>
         </form>
       </div>

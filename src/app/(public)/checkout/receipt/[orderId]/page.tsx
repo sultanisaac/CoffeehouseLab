@@ -16,11 +16,11 @@ export default async function ReceiptPage({
   }
 
   // Fetch branch if exists
-  let branchName = "FreeNow Bakery & Ice Cream";
+  let branchName = "Coffeehouse Lab";
   if (order.branch) {
     const branch = await getBranch(order.branch);
     if (branch) {
-      branchName = `FreeNow ${branch.name}`;
+      branchName = `${branch.name} · Coffeehouse Lab`;
     }
   }
 
@@ -35,7 +35,7 @@ export default async function ReceiptPage({
 
   const statusText = order.status === "PAID" ? "PAID" : order.status;
   // If it's a POS order or doesn't have delivery Method
-  const orderType = order.isPosOrder ? "Takeaway (POS)" : "Pickup/Delivery";
+  const orderType = order.isPosOrder ? "In-Store (POS)" : "Sanctuary Pickup";
 
   return (
     <div style={{ backgroundColor: "#fff", display: "flex", justifyContent: "center", minHeight: "100vh" }}>
@@ -80,12 +80,12 @@ export default async function ReceiptPage({
         <table>
           <tbody>
             <tr>
-              <td>Nama:</td>
+              <td>Guest:</td>
               <td className="text-right">{order.customerName}</td>
             </tr>
             {(order.customerWhatsapp || order.customerPhone) && (
               <tr>
-                <td>No. HP:</td>
+                <td>Phone:</td>
                 <td className="text-right">{order.customerWhatsapp || order.customerPhone}</td>
               </tr>
             )}
@@ -94,7 +94,7 @@ export default async function ReceiptPage({
               <td className="text-right">{statusText}</td>
             </tr>
             <tr>
-              <td>Tipe:</td>
+              <td>Type:</td>
               <td className="text-right">{orderType}</td>
             </tr>
           </tbody>
@@ -113,13 +113,13 @@ export default async function ReceiptPage({
               <div style={{ paddingLeft: "10px", fontSize: "10px", marginTop: "2px" }}>
                 {item.productId === "bulk-box" ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                    <span style={{ fontWeight: 'bold' }}>Isi Box:</span>
+                    <span style={{ fontWeight: 'bold' }}>Tasting Box Selection:</span>
                     {item.selectedToppings.map((top: string, tIdx: number) => (
                       <span key={tIdx}>- {top}</span>
                     ))}
                   </div>
                 ) : (
-                  <span>+ Topping: {item.selectedToppings.join(", ")}</span>
+                  <span>+ Modifier: {item.selectedToppings.join(", ")}</span>
                 )}
               </div>
             )}
@@ -137,14 +137,13 @@ export default async function ReceiptPage({
               </tr>
               {order.discountAmount > 0 && (
                 <tr>
-                  <td>Diskon:</td>
+                  <td>Discount:</td>
                   <td className="text-right">-{formatIDR(order.discountAmount)}</td>
                 </tr>
               )}
-              {/* FreeNow might have delivery fee, but it's not in the Order type in Redis. We'll leave it out if it doesn't exist */}
               {order.deliveryFee && order.deliveryFee > 0 ? (
                 <tr>
-                  <td>Ongkir:</td>
+                  <td>Delivery Fee:</td>
                   <td className="text-right">{formatIDR(order.deliveryFee)}</td>
                 </tr>
               ) : null}
@@ -162,8 +161,8 @@ export default async function ReceiptPage({
 
         {/* Footer */}
         <div className="text-center" style={{ marginTop: "12px", fontSize: "10px" }}>
-          Terima kasih atas kunjungan Anda!<br />
-          Tunjukkan struk ini saat pickup.
+          Thank you for choosing Coffeehouse Lab!<br />
+          Please present this receipt upon pickup.
         </div>
       </div>
 

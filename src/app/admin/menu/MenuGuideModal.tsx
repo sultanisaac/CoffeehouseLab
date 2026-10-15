@@ -11,10 +11,9 @@ import {
   ShoppingBag,
   CheckCircle2,
   AlertTriangle,
-  Search,
   ArrowUpDown,
   Tag,
-  Flame,
+  Coffee,
 } from "lucide-react";
 
 interface MenuGuideModalProps {
@@ -42,42 +41,42 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
   const handlePrintFullGuide = () => {
     const printWindow = window.open("", "_blank");
     if (!printWindow) {
-      alert("Izinkan popup untuk mencetak dokumen panduan.");
+      alert("Please allow popups to print the guide document.");
       return;
     }
 
     printWindow.document.write(`
       <!DOCTYPE html>
-      <html lang="id">
+      <html lang="en">
       <head>
         <meta charset="UTF-8">
-        <title>Panduan Penggunaan Menu - FreeNow Bakery & Ice Cream</title>
+        <title>Menu Operations Guide - Coffeehouse Lab</title>
         <style>
-          @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
           @page { size: A4; margin: 16mm; }
           body {
-            font-family: 'Outfit', sans-serif;
-            color: #362321;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1E3932;
             line-height: 1.5;
             background: #fff;
             margin: 0;
             padding: 20px;
           }
-          h1, h2, h3 { color: #362321; margin-top: 24px; margin-bottom: 8px; }
-          h1 { font-size: 24px; border-bottom: 2px solid #C8A36E; padding-bottom: 8px; }
-          h2 { font-size: 18px; color: #8A6434; border-left: 4px solid #C8A36E; padding-left: 8px; }
+          h1, h2, h3 { color: #1E3932; margin-top: 24px; margin-bottom: 8px; }
+          h1 { font-size: 24px; border-bottom: 2px solid #007042; padding-bottom: 8px; }
+          h2 { font-size: 18px; color: #007042; border-left: 4px solid #007042; padding-left: 8px; }
           h3 { font-size: 15px; }
-          p, li { font-size: 13px; color: #4a3230; }
+          p, li { font-size: 13px; color: #2D3748; }
           .header-box {
-            background: #F8F3E8;
+            background: #F4FBF7;
             padding: 16px;
             border-radius: 8px;
-            border: 1px solid #ebd9bf;
+            border: 1px solid #C7EAD8;
             margin-bottom: 20px;
           }
           .badge {
             display: inline-block;
-            background: #C8A36E;
+            background: #007042;
             color: #fff;
             padding: 3px 8px;
             border-radius: 4px;
@@ -91,26 +90,26 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
             font-size: 12px;
           }
           th, td {
-            border: 1px solid #e0d5c8;
+            border: 1px solid #E2E8F0;
             padding: 8px 10px;
             text-align: left;
           }
-          th { background: #F8F3E8; font-weight: 700; color: #362321; }
+          th { background: #F4FBF7; font-weight: 700; color: #1E3932; }
           .step-box {
-            background: #faf8f5;
-            border: 1px solid #efe8dd;
+            background: #FAFAFA;
+            border: 1px solid #E2E8F0;
             border-radius: 6px;
             padding: 10px 14px;
             margin: 8px 0;
             page-break-inside: avoid;
           }
           .warning-box {
-            background: #fff5f5;
-            border-left: 4px solid #e53e3e;
+            background: #FEF2F2;
+            border-left: 4px solid #DC2626;
             padding: 10px 14px;
             margin: 10px 0;
             font-size: 12px;
-            color: #9b2c2c;
+            color: #991B1B;
           }
           @media print {
             body { padding: 0; }
@@ -120,53 +119,53 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
       </head>
       <body>
         <div class="header-box">
-          <span class="badge">SOP OPERASIONAL ADMIN</span>
-          <h1 style="margin-top: 8px; margin-bottom: 4px;">Panduan Kelola Menu (/admin/menu)</h1>
-          <p style="margin: 0; font-weight: 600;">FreeNow Bakery & Ice Cream — Versi Sistem Aktif</p>
+          <span class="badge">ADMIN OPERATIONAL SOP</span>
+          <h1 style="margin-top: 8px; margin-bottom: 4px;">Menu Catalog Management Guide (/admin/menu)</h1>
+          <p style="margin: 0; font-weight: 600;">Coffeehouse Lab — Roastery & Artisan Slow Bar</p>
         </div>
 
-        <h2>1. Pengaturan Harga Packaging (Custom Bulk Box)</h2>
+        <h2>1. Tasting Box Packaging Surcharge</h2>
         <div class="step-box">
-          <p><strong>Fungsi:</strong> Menentukan biaya ekstra per kotak saat pembeli memilih Custom Bulk Box (maksimal 4 produk/box).</p>
+          <p><strong>Purpose:</strong> Sets the extra packaging fee per box when patrons order Custom Tasting / Bulk Boxes (up to 4 items per box).</p>
           <ol>
-            <li>Buka kartu <strong>"Harga Packaging Custom Bulk Box"</strong> di bagian atas halaman.</li>
-            <li>Ketik nominal harga di kolom input <strong>Rp</strong> (contoh: <code>5000</code>).</li>
-            <li>Klik tombol <strong>Simpan</strong>.</li>
+            <li>Locate the <strong>"Custom Tasting Box Packaging Fee"</strong> card at the top of the menu page.</li>
+            <li>Enter the numeric amount in the <strong>Rp</strong> input field (e.g. <code>5000</code>).</li>
+            <li>Click <strong>Save Packaging Fee</strong>.</li>
           </ol>
         </div>
 
-        <h2>2. Kelola Kategori Produk (CRUD & Urutan)</h2>
+        <h2>2. Category Management (Structure & Hierarchy)</h2>
         <div class="step-box">
           <ul>
-            <li><strong>Tambah Kategori:</strong> Buka modal "Kelola Kategori", isi nama dan emoji, lalu klik "+ Tambah Kategori".</li>
-            <li><strong>Ubah Urutan (Drag & Drop):</strong> Tarik ikon grip di sebelah kiri kategori ke atas/bawah. Urutan otomatis tersimpan dan sinkron ke website pembeli.</li>
-            <li><strong>Edit:</strong> Klik ikon pensil untuk mengubah nama dan emoji.</li>
-            <li><strong>Hapus:</strong> Klik ikon tempat sampah. <em>Pastikan tidak ada menu yang sedang memakai kategori ini sebelum menghapus!</em></li>
+            <li><strong>Add Category:</strong> Open "Manage Categories", enter the title and an emoji badge, then click "+ Add Category".</li>
+            <li><strong>Reorder (Drag & Drop):</strong> Drag the grip icon on the left of any category up or down. Changes synchronize live to the customer menu and POS.</li>
+            <li><strong>Edit:</strong> Click the pencil icon to rename or update the emoji.</li>
+            <li><strong>Delete:</strong> Click the trash icon. <em>Ensure no active menu items use this category before deleting!</em></li>
           </ul>
         </div>
 
-        <h2>3. Kelola Topping (CRUD Topping)</h2>
+        <h2>3. Modifiers & Add-ons (Dairy, Syrups & Roasts)</h2>
         <div class="step-box">
           <ul>
-            <li><strong>Tambah Topping:</strong> Buka modal "Kelola Topping", masukkan nama, emoji, dan harga tambahan (Rp), klik "+ Tambah Topping".</li>
-            <li><strong>Edit:</strong> Klik ikon pensil untuk memperbarui nama, emoji, atau harga.</li>
-            <li><strong>Hapus:</strong> Klik ikon tempat sampah untuk menghapus topping permanen.</li>
+            <li><strong>Add Modifier:</strong> Open "Manage Add-ons", specify name, emoji, and price surcharge in IDR (0 if complimentary), then save.</li>
+            <li><strong>Edit:</strong> Click the pencil icon to update title, emoji, or pricing.</li>
+            <li><strong>Delete:</strong> Remove modifier permanently.</li>
           </ul>
         </div>
 
-        <h2>4. Manajemen Produk Menu (CRUD & Stok)</h2>
+        <h2>4. Product Management (Creation, Roasts & Live Availability)</h2>
         <div class="step-box">
           <ol>
-            <li><strong>Tambah Menu:</strong> Klik tombol "+ Tambah Produk". Isi Nama, Harga Jual, Harga Asli (opsional untuk efek diskon/coret), Kategori, dan Deskripsi.</li>
-            <li><strong>Upload Foto:</strong> Pilih file gambar dari komputer/HP (otomatis diunggah ke ImgBB).</li>
-            <li><strong>Hubungkan Topping & Stok Topping:</strong> Klik topping yang bisa dipilih untuk menu ini. Atur status per-topping: <em>✓ Tersedia</em> atau <em>❌ Habis</em>.</li>
-            <li><strong>Menu Unggulan:</strong> Centang "Jadikan Produk Unggulan 🌟" agar tampil di beranda depan.</li>
-            <li><strong>Toggle Stok Cepat (1-Klik):</strong> Di kartu produk, klik tombol "Tersedia" atau "Habis" di pojok kiri bawah tanpa perlu membuka menu edit.</li>
+            <li><strong>New Item:</strong> Click "+ Add Product". Provide Product Name, Selling Price, Base Price (optional for sale display), Category, and Description.</li>
+            <li><strong>Photography:</strong> Upload 1:1 square coffee photography (auto-hosted on cloud storage).</li>
+            <li><strong>Connect Modifiers:</strong> Select compatible modifiers (Oat milk, vanilla syrup, single-origin shot). Toggle availability per modifier: <em>✓ Available</em> or <em>❌ Sold Out</em>.</li>
+            <li><strong>Featured Item:</strong> Toggle "Feature on Homepage 🌟" to spotlight top roasts or signature drinks.</li>
+            <li><strong>One-Click Stock Toggle:</strong> On any product card, toggle the status button between "Available" and "Sold Out" instantly without opening the edit modal.</li>
           </ol>
         </div>
 
         <div class="warning-box">
-          <strong>Perhatian:</strong> Menghapus produk bersifat permanen. Jika produk hanya kosong sementara, gunakan tombol status <strong>"Habis"</strong> daripada menghapusnya.
+          <strong>Notice:</strong> Deleting a product is irreversible. If an item is temporarily unavailable or waiting for fresh coffee beans, switch its status to <strong>"Sold Out"</strong> instead of deleting it.
         </div>
 
         <script>
@@ -186,24 +185,24 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-amber-100 overflow-hidden"
+        className="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-gray-100 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="p-4 sm:p-6 border-b border-gray-100 bg-gradient-to-r from-[#F8F3E8] to-white flex items-center justify-between gap-4 shrink-0">
+        <div className="p-4 sm:p-6 border-b border-gray-100 bg-gradient-to-r from-[#F4FBF7] to-white flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#362321] text-amber-300 flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-[#1E3932] text-[#D2A049] flex items-center justify-center shadow-md">
               <BookOpen size={20} />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-800 text-[#362321] flex items-center gap-2">
-                Panduan Operasional Menu
-                <span className="text-[10px] font-700 uppercase bg-[#C8A36E]/20 text-[#845d28] px-2 py-0.5 rounded-full">
-                  Admin Guide
+              <h2 className="text-lg sm:text-xl font-bold text-[#1E3932] flex items-center gap-2">
+                Menu Operations Guide
+                <span className="text-[10px] font-bold uppercase bg-[#007042]/10 text-[#007042] px-2 py-0.5 rounded-full">
+                  Coffeehouse Lab SOP
                 </span>
               </h2>
               <p className="text-xs text-gray-500 mt-0.5">
-                Petunjuk lengkap penggunaan halaman Menu
+                Standard operating procedures for managing the roastery & artisan catalog
               </p>
             </div>
           </div>
@@ -211,11 +210,11 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrintFullGuide}
-              className="bg-white hover:bg-amber-50 text-[#362321] border border-amber-200/80 px-3 py-2 rounded-xl text-xs sm:text-sm font-700 shadow-sm transition-all flex items-center gap-1.5"
-              title="Cetak panduan atau simpan ke format PDF"
+              className="bg-white hover:bg-emerald-50 text-[#1E3932] border border-emerald-200/80 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5"
+              title="Print standard guide or export as PDF"
             >
-              <Printer size={16} className="text-[#C8A36E]" />
-              <span className="hidden sm:inline">Cetak / Simpan PDF</span>
+              <Printer size={16} className="text-[#007042]" />
+              <span className="hidden sm:inline">Print / Save PDF</span>
             </button>
             <button
               onClick={onClose}
@@ -227,115 +226,115 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
         </div>
 
         {/* Tab Navigation */}
-        <div className="bg-[#FAF7F2] border-b border-amber-100/60 px-4 sm:px-6 flex gap-2 overflow-x-auto no-scrollbar shrink-0 py-2.5">
+        <div className="bg-[#FAF7F2] border-b border-gray-100 px-4 sm:px-6 flex gap-2 overflow-x-auto no-scrollbar shrink-0 py-2.5">
           <button
             onClick={() => setActiveTab("overview")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "overview"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <Sparkles size={14} className={activeTab === "overview" ? "text-amber-300" : "text-amber-600"} />
-            Ringkasan
+            <Sparkles size={14} className={activeTab === "overview" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Overview
           </button>
           <button
             onClick={() => setActiveTab("packaging")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "packaging"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <Package size={14} className={activeTab === "packaging" ? "text-amber-300" : "text-amber-600"} />
-            Harga Box
+            <Package size={14} className={activeTab === "packaging" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Packaging Fee
           </button>
           <button
             onClick={() => setActiveTab("categories")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "categories"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <Layers size={14} className={activeTab === "categories" ? "text-amber-300" : "text-amber-600"} />
-            Kategori
+            <Layers size={14} className={activeTab === "categories" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Categories
           </button>
           <button
             onClick={() => setActiveTab("toppings")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "toppings"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <Tag size={14} className={activeTab === "toppings" ? "text-amber-300" : "text-amber-600"} />
-            Topping
+            <Tag size={14} className={activeTab === "toppings" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Modifiers & Add-ons
           </button>
           <button
             onClick={() => setActiveTab("products")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "products"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <ShoppingBag size={14} className={activeTab === "products" ? "text-amber-300" : "text-amber-600"} />
-            Produk Menu
+            <ShoppingBag size={14} className={activeTab === "products" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Products & Roasts
           </button>
           <button
             onClick={() => setActiveTab("tips")}
-            className={`px-3.5 py-2 rounded-xl text-xs font-700 transition-all shrink-0 flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
               activeTab === "tips"
-                ? "bg-[#362321] text-white shadow-sm"
-                : "bg-white text-gray-600 hover:bg-amber-50/60 border border-gray-200/70"
+                ? "bg-[#007042] text-white shadow-sm"
+                : "bg-white text-gray-600 hover:bg-emerald-50/60 border border-gray-200/70"
             }`}
           >
-            <Flame size={14} className={activeTab === "tips" ? "text-amber-300" : "text-amber-600"} />
-            SOP & Tips Kasir
+            <Coffee size={14} className={activeTab === "tips" ? "text-[#D2A049]" : "text-emerald-700"} />
+            Barista SOP & Tips
           </button>
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6 text-[#362321]">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-6 text-[#1E3932]">
           {/* TAB 1: OVERVIEW */}
           {activeTab === "overview" && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="bg-amber-50/50 border border-amber-200/60 p-4 rounded-2xl">
-                <h3 className="font-800 text-sm sm:text-base text-[#362321] flex items-center gap-2">
-                  🍰 Selamat Datang di Panel Manajemen Menu
+              <div className="bg-[#F4FBF7] border border-[#C7EAD8] p-4 rounded-2xl">
+                <h3 className="font-bold text-sm sm:text-base text-[#1E3932] flex items-center gap-2">
+                  ☕ Welcome to Coffeehouse Lab Menu Management
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
-                  Halaman ini adalah pusat kontrol utama untuk seluruh katalog toko Anda di FreeNow Bakery & Ice Cream.
-                  Setiap perubahan (harga, stok habis, menu baru) akan <strong>langsung terlihat secara real-time</strong> di website pemesanan pelanggan dan sistem kasir (POS).
+                  This console is the central control point for your coffee roastery catalog, artisan drinks, and kitchen items.
+                  Any modification (pricing, sold-out toggles, new seasonal beans) will <strong>reflect in real-time</strong> across the patron web ordering app and the staff POS.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-700 text-sm text-[#362321] mb-3">Tata Letak & Komponen Utama:</h4>
+                <h4 className="font-bold text-sm text-[#1E3932] mb-3">Key Sections & Controls:</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-3.5 bg-gray-50 rounded-xl border border-gray-100">
-                    <span className="font-700 text-xs text-[#C8A36E] uppercase">1. Baris Aksi Atas</span>
+                    <span className="font-bold text-xs text-[#007042] uppercase">1. Quick Actions</span>
                     <p className="text-xs text-gray-600 mt-1">
-                      Akses cepat untuk membuka modal <strong>Kelola Kategori</strong>, <strong>Kelola Topping</strong>, dan tombol <strong>+ Tambah Produk</strong>.
+                      Instantly launch modals for <strong>Manage Categories</strong>, <strong>Manage Add-ons</strong>, and <strong>+ Add Product</strong>.
                     </p>
                   </div>
                   <div className="p-3.5 bg-gray-50 rounded-xl border border-gray-100">
-                    <span className="font-700 text-xs text-[#C8A36E] uppercase">2. Kotak Harga Packaging</span>
+                    <span className="font-bold text-xs text-[#007042] uppercase">2. Tasting Box Packaging</span>
                     <p className="text-xs text-gray-600 mt-1">
-                      Mengatur tarif biaya packaging untuk paket Custom Bulk Box pelanggan.
+                      Configure custom packaging fees for bundle packs and Tasting Boxes.
                     </p>
                   </div>
                   <div className="p-3.5 bg-gray-50 rounded-xl border border-gray-100">
-                    <span className="font-700 text-xs text-[#C8A36E] uppercase">3. Filter & Pencarian</span>
+                    <span className="font-bold text-xs text-[#007042] uppercase">3. Filters & Real-time Search</span>
                     <p className="text-xs text-gray-600 mt-1">
-                      Cari produk berdasarkan nama, filter status (Tersedia/Habis), urutkan harga/terbaru, dan tab kategori.
+                      Quickly locate items by roast, category, price order, or availability status.
                     </p>
                   </div>
                   <div className="p-3.5 bg-gray-50 rounded-xl border border-gray-100">
-                    <span className="font-700 text-xs text-[#C8A36E] uppercase">4. Kartu Produk Interaktif</span>
+                    <span className="font-bold text-xs text-[#007042] uppercase">4. Interactive Product Cards</span>
                     <p className="text-xs text-gray-600 mt-1">
-                      Lihat foto produk, badge unggulan, harga diskon, topping terhubung, dan tombol 1-klik untuk toggle status ketersediaan.
+                      Preview high-res photography, star badges, discount cross-outs, modifiers, and one-click availability toggles.
                     </p>
                   </div>
                 </div>
@@ -346,32 +345,32 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
           {/* TAB 2: PACKAGING */}
           {activeTab === "packaging" && (
             <div className="space-y-4 animate-in fade-in duration-150">
-              <div className="flex items-start gap-3 bg-amber-50/60 p-4 rounded-2xl border border-amber-200/80">
-                <Package className="text-[#C8A36E] shrink-0 mt-0.5" size={24} />
+              <div className="flex items-start gap-3 bg-[#F4FBF7] p-4 rounded-2xl border border-[#C7EAD8]">
+                <Package className="text-[#007042] shrink-0 mt-0.5" size={24} />
                 <div>
-                  <h3 className="font-800 text-sm sm:text-base text-[#362321]">
-                    Harga Packaging Custom Bulk Box
+                  <h3 className="font-bold text-sm sm:text-base text-[#1E3932]">
+                    Custom Tasting Box Packaging Fee
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                    Biaya tambahan untuk setiap 1 box kemasan khusus. Pelanggan dapat mengisi hingga maksimal <strong>4 produk per box</strong>.
+                    Supplementary packaging fee applied when patrons create custom gift or tasting flights. Holds up to <strong>4 items per box</strong>.
                   </p>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <h4 className="font-700 text-xs uppercase tracking-wider text-gray-500">Langkah Pengaturan:</h4>
+                <h4 className="font-bold text-xs uppercase tracking-wider text-gray-500">How to Update:</h4>
                 <div className="bg-gray-50 border border-gray-200/70 p-4 rounded-2xl space-y-3 text-xs sm:text-sm">
                   <div className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#362321] text-white flex items-center justify-center font-700 text-xs shrink-0">1</span>
-                    <p>Temukan kartu <strong>"Harga Packaging Custom Bulk Box"</strong> di bawah judul Daftar Menu.</p>
+                    <span className="w-6 h-6 rounded-full bg-[#1E3932] text-white flex items-center justify-center font-bold text-xs shrink-0">1</span>
+                    <p>Find the <strong>"Custom Tasting Box Packaging Fee"</strong> card positioned above the menu grid.</p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#362321] text-white flex items-center justify-center font-700 text-xs shrink-0">2</span>
-                    <p>Ketikkan nominal angka di sebelah simbol <strong>Rp</strong> (misal: ketik <code>5000</code> untuk lima ribu rupiah).</p>
+                    <span className="w-6 h-6 rounded-full bg-[#1E3932] text-white flex items-center justify-center font-bold text-xs shrink-0">2</span>
+                    <p>Enter the integer amount next to the <strong>Rp</strong> prefix (e.g. <code>5000</code> for five thousand IDR).</p>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#362321] text-white flex items-center justify-center font-700 text-xs shrink-0">3</span>
-                    <p>Klik tombol hitam <strong>Simpan</strong> di sampingnya. Nilai otomatis tersimpan di database.</p>
+                    <span className="w-6 h-6 rounded-full bg-[#1E3932] text-white flex items-center justify-center font-bold text-xs shrink-0">3</span>
+                    <p>Click <strong>Save Packaging Fee</strong>. The database synchronizes the rate across all active orders.</p>
                   </div>
                 </div>
               </div>
@@ -381,50 +380,50 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
           {/* TAB 3: CATEGORIES */}
           {activeTab === "categories" && (
             <div className="space-y-4 animate-in fade-in duration-150">
-              <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-amber-200/70">
-                <h3 className="font-800 text-sm sm:text-base text-[#362321] flex items-center gap-2">
-                  <Layers className="text-[#C8A36E]" size={18} />
-                  Manajemen Kategori Produk
+              <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-gray-200">
+                <h3 className="font-bold text-sm sm:text-base text-[#1E3932] flex items-center gap-2">
+                  <Layers className="text-[#007042]" size={18} />
+                  Category Organization & Ordering
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                  Kategori mengelompokkan produk di etalase pembeli dan kasir (misal: 🥐 Bakery, 🍦 Ice Cream, 🍰 Cakes).
+                  Categories classify items on patron interfaces and POS terminals (e.g., ☕ Espresso Bar, 🧪 Slow Bar / V60, 🥐 Artisanal Pastries, 🍵 Tea & Botanicals).
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                 <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-2">
-                  <h4 className="font-700 text-[#362321] flex items-center gap-1.5">
-                    <span className="text-base">➕</span> Tambah Kategori Baru
+                  <h4 className="font-bold text-[#1E3932] flex items-center gap-1.5">
+                    <span className="text-base">➕</span> Add Category
                   </h4>
                   <p className="text-gray-600 text-xs leading-relaxed">
-                    Klik <strong>Kelola Kategori</strong>. Pada formulir atas, isi <strong>Nama Kategori</strong> (misal: <em>Minuman Dingin</em>) dan <strong>Emoji</strong> (misal: <em>🥤</em>). Klik <strong>Tambah Kategori</strong>.
+                    Click <strong>Manage Categories</strong>. Provide the category label and an emoji representation (e.g. <em>Cold Brew</em> with <em>🧊</em>). Save to activate.
                   </p>
                 </div>
 
                 <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-2">
-                  <h4 className="font-700 text-[#362321] flex items-center gap-1.5">
-                    <ArrowUpDown size={16} className="text-[#C8A36E]" /> Urutan (Drag & Drop)
+                  <h4 className="font-bold text-[#1E3932] flex items-center gap-1.5">
+                    <ArrowUpDown size={16} className="text-[#007042]" /> Drag & Drop Hierarchy
                   </h4>
                   <p className="text-gray-600 text-xs leading-relaxed">
-                    Tahan ikon titik pegangan (<code className="font-mono text-gray-400">⋮⋮</code>) di kiri nama kategori, lalu geser ke atas atau ke bawah. Urutan tab di halaman pembeli akan langsung tersinkron otomatis!
+                    Grab the drag handle icon (<code className="font-mono text-gray-400">⋮⋮</code>) and slide categories up or down. Tab order refreshes automatically for patrons.
                   </p>
                 </div>
 
                 <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-2">
-                  <h4 className="font-700 text-[#362321] flex items-center gap-1.5">
-                    <span className="text-base">✏️</span> Edit Kategori
+                  <h4 className="font-bold text-[#1E3932] flex items-center gap-1.5">
+                    <span className="text-base">✏️</span> Edit Category
                   </h4>
                   <p className="text-gray-600 text-xs leading-relaxed">
-                    Klik tombol pensil biru pada kategori yang ingin diedit, perbarui data pada formulir, lalu klik <strong>Simpan Perubahan</strong>.
+                    Click the edit pencil on any category row to adjust names or emoji iconography.
                   </p>
                 </div>
 
                 <div className="bg-white p-4 rounded-2xl border border-red-100 shadow-sm space-y-2">
-                  <h4 className="font-700 text-red-700 flex items-center gap-1.5">
-                    <AlertTriangle size={16} className="text-red-500" /> Hapus Kategori
+                  <h4 className="font-bold text-red-700 flex items-center gap-1.5">
+                    <AlertTriangle size={16} className="text-red-500" /> Safe Deletion
                   </h4>
                   <p className="text-gray-600 text-xs leading-relaxed">
-                    Klik ikon tempat sampah merah. <strong>Peringatan:</strong> Pastikan tidak ada produk yang masih menggunakan kategori tersebut sebelum dihapus.
+                    Click the trash icon to remove. Make sure no menu items are currently assigned to this category before deleting.
                   </p>
                 </div>
               </div>
@@ -434,25 +433,25 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
           {/* TAB 4: TOPPINGS */}
           {activeTab === "toppings" && (
             <div className="space-y-4 animate-in fade-in duration-150">
-              <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-amber-200/70">
-                <h3 className="font-800 text-sm sm:text-base text-[#362321] flex items-center gap-2">
-                  <Tag className="text-[#C8A36E]" size={18} />
-                  Manajemen Topping (Opsi Tambahan)
+              <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-gray-200">
+                <h3 className="font-bold text-sm sm:text-base text-[#1E3932] flex items-center gap-2">
+                  <Tag className="text-[#007042]" size={18} />
+                  Modifiers, Dairy & Add-ons
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                  Topping adalah tambahan berbayar atau gratis yang bisa dipilih pembeli saat memesan produk tertentu (misal: 🍫 Choco Chips +3k, 🧀 Extra Cheese +4k).
+                  Modifiers allow patrons to tailor their coffee and beverage orders (e.g. 🥛 Oat Milk +8k, ☕ Extra Espresso Shot +5k, 🍯 Lavender Syrup +4k).
                 </p>
               </div>
 
               <div className="space-y-3">
                 <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2 text-xs sm:text-sm">
-                  <h4 className="font-700 text-[#362321]">Cara Menambah & Mengelola Topping:</h4>
+                  <h4 className="font-bold text-[#1E3932]">How to Configure Modifiers:</h4>
                   <ol className="list-decimal list-inside space-y-1.5 text-gray-600">
-                    <li>Klik tombol <strong>Kelola Topping</strong> di atas.</li>
-                    <li>Ketik <strong>Nama Topping</strong> (contoh: <em>Almond Flakes</em>).</li>
-                    <li>Ketik <strong>Emoji</strong> pendukung (contoh: <em>🥜</em>).</li>
-                    <li>Ketik <strong>Harga Topping</strong> dalam rupiah bulat (contoh: <code>3000</code>). Jika gratis isi <code>0</code>.</li>
-                    <li>Klik <strong>Tambah Topping</strong>. Topping sekarang siap ditautkan ke menu produk mana saja.</li>
+                    <li>Click the <strong>Manage Add-ons</strong> button.</li>
+                    <li>Enter the <strong>Modifier Name</strong> (e.g. <em>Almond Milk</em>).</li>
+                    <li>Add a descriptive <strong>Emoji</strong> (e.g. <em>🥛</em>).</li>
+                    <li>Specify the <strong>Price in IDR</strong> (e.g. <code>8000</code>). Enter <code>0</code> for complimentary choices.</li>
+                    <li>Click <strong>+ Add Modifier</strong>. It can now be linked to any eligible beverages or foods.</li>
                   </ol>
                 </div>
               </div>
@@ -462,53 +461,53 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
           {/* TAB 5: PRODUCTS */}
           {activeTab === "products" && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/80">
-                <h3 className="font-800 text-sm sm:text-base text-[#362321] flex items-center gap-2">
-                  <ShoppingBag className="text-[#C8A36E]" size={18} />
-                  Manajemen Produk (CRUD & Kontrol Stok)
+              <div className="bg-[#F4FBF7] p-4 rounded-2xl border border-[#C7EAD8]">
+                <h3 className="font-bold text-sm sm:text-base text-[#1E3932] flex items-center gap-2">
+                  <ShoppingBag className="text-[#007042]" size={18} />
+                  Products & Coffee Roasts
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                  Langkah menambah, mengedit foto, mengatur diskon, dan kontrol ketersediaan menu.
+                  Creation, photography, pricing discounts, modifier linkages, and live stock controls.
                 </p>
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm">
                 <div className="p-4 bg-white rounded-2xl border border-gray-200 shadow-sm space-y-2">
-                  <h4 className="font-700 text-[#362321] text-sm">1. Menambah Produk Baru</h4>
+                  <h4 className="font-bold text-[#1E3932] text-sm">1. Adding a New Item</h4>
                   <ul className="space-y-1.5 text-gray-600 list-disc list-inside">
-                    <li>Klik tombol emas <strong>+ Tambah Produk</strong>.</li>
-                    <li><strong>Nama & Harga Jual:</strong> Isi nama menu dan harga final yang dibayar pembeli.</li>
-                    <li><strong>Harga Asli (Opsional):</strong> Jika sedang promo/diskon, isi harga awal di sini. Sistem akan mencoret harga ini di etalase pembeli.</li>
-                    <li><strong>Gambar Produk:</strong> Pilih file gambar dari galeri/laptop. Gambar otomatis diunggah ke cloud ImgBB.</li>
-                    <li><strong>Jadikan Produk Unggulan 🌟:</strong> Centang opsi ini agar menu tampil di baris teratas beranda depan.</li>
+                    <li>Click the green <strong>+ Add Product</strong> button.</li>
+                    <li><strong>Name & Price:</strong> Specify the roast name and final retail price in IDR.</li>
+                    <li><strong>Original Price (Optional):</strong> Enter the original price to display a promotional strike-through tag.</li>
+                    <li><strong>Photography:</strong> Upload clean 1:1 square photos.</li>
+                    <li><strong>Feature on Homepage 🌟:</strong> Check this option to spotlight this bean or roast on the primary showcase.</li>
                   </ul>
                 </div>
 
-                <div className="p-4 bg-amber-50/40 rounded-2xl border border-amber-200/70 space-y-2">
-                  <h4 className="font-700 text-[#362321] text-sm flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-green-600" />
-                    2. Smart Toppings & Stok Topping per Menu
+                <div className="p-4 bg-emerald-50/40 rounded-2xl border border-emerald-200/70 space-y-2">
+                  <h4 className="font-bold text-[#1E3932] text-sm flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-[#007042]" />
+                    2. Smart Modifiers & Modifier Availability
                   </h4>
                   <p className="text-gray-600 leading-relaxed">
-                    Di dalam form produk, klik pill topping untuk menautkannya ke produk ini. Setelah aktif, akan muncul tombol status:
+                    Within the product editor, click modifier pills to link them. Once enabled, configure item-level availability:
                   </p>
                   <div className="flex gap-2 items-center pt-1">
-                    <span className="bg-green-100 text-green-700 px-2.5 py-1 rounded-full text-xs font-700">✓ Tersedia</span>
-                    <span className="text-gray-400">atau</span>
-                    <span className="bg-red-100 text-red-700 px-2.5 py-1 rounded-full text-xs font-700">❌ Habis</span>
+                    <span className="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-bold">✓ Available</span>
+                    <span className="text-gray-400">or</span>
+                    <span className="bg-red-100 text-red-700 px-2.5 py-1 rounded-full text-xs font-bold">❌ Sold Out</span>
                   </div>
                   <p className="text-gray-500 text-[11px] mt-1">
-                    Jika persediaan topping di dapur sedang kosong sementara untuk menu ini, ubah ke <strong>❌ Habis</strong> agar pelanggan tidak dapat memilihnya.
+                    If dairy alternatives or flavor syrups run out during a shift, toggle to <strong>❌ Sold Out</strong> to prevent orders.
                   </p>
                 </div>
 
                 <div className="p-4 bg-white rounded-2xl border border-gray-200 shadow-sm space-y-2">
-                  <h4 className="font-700 text-[#362321] text-sm">3. Toggle Cepat Stok Habis/Tersedia (1-Klik)</h4>
+                  <h4 className="font-bold text-[#1E3932] text-sm">3. Instant Availability Toggle (1-Click)</h4>
                   <p className="text-gray-600 leading-relaxed">
-                    Tidak perlu membuka form edit. Pada kartu produk di katalog, langsung klik tombol di pojok kiri bawah:
+                    No need to open the edit form. On any catalog card, click the status button directly:
                   </p>
-                  <p className="font-600 text-gray-700">
-                    Tombol <span className="text-red-600 bg-red-50 px-2 py-0.5 rounded">Habis</span> menandai produk kosong (kartu akan berwarna abu-abu & bertuliskan HABIS). Klik <span className="text-green-600 bg-green-50 px-2 py-0.5 rounded">Tersedia</span> untuk mengaktifkannya kembali.
+                  <p className="font-semibold text-gray-700">
+                    Clicking <span className="text-red-700 bg-red-50 px-2 py-0.5 rounded">Sold Out</span> greys out the item with a SOLD OUT watermark. Click <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Available</span> to re-enable it immediately.
                   </p>
                 </div>
               </div>
@@ -518,35 +517,35 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
           {/* TAB 6: TIPS */}
           {activeTab === "tips" && (
             <div className="space-y-4 animate-in fade-in duration-150 text-xs sm:text-sm">
-              <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-amber-200/70">
-                <h3 className="font-800 text-sm sm:text-base text-[#362321] flex items-center gap-2">
-                  <Flame className="text-[#C8A36E]" size={18} />
-                  SOP Harian Staf Kasir & Admin Toko
+              <div className="bg-[#FAF7F2] p-4 rounded-2xl border border-gray-200">
+                <h3 className="font-bold text-sm sm:text-base text-[#1E3932] flex items-center gap-2">
+                  <Coffee className="text-[#007042]" size={18} />
+                  Barista & Shift Lead Standard Routine
                 </h3>
                 <p className="text-xs text-gray-600 mt-1">
-                  Praktik terbaik saat membuka dan menutup operasional harian toko.
+                  Daily best practices for opening, rush hours, and inventory changeovers.
                 </p>
               </div>
 
               <div className="space-y-3">
                 <div className="p-3.5 bg-white rounded-xl border border-gray-200">
-                  <h4 className="font-700 text-[#362321]">☀️ Pagi Hari (Opening Toko):</h4>
+                  <h4 className="font-bold text-[#1E3932]">☀️ Morning Shift (Opening & Calibration):</h4>
                   <p className="text-gray-600 mt-1">
-                    Cek persediaan dapur. Gunakan filter <strong>Status: Habis</strong> untuk melihat menu yang kemarin dinonaktifkan. Aktifkan kembali menu yang sudah matang/siap dijual hari ini.
+                    Calibrate grinders and check roastery batches. Filter by <strong>Status: Sold Out</strong> to review items disabled yesterday, and re-enable items with fresh bean stock ready for service.
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-white rounded-xl border border-gray-200">
-                  <h4 className="font-700 text-[#362321]">🕒 Siang / Jam Sibuk:</h4>
+                  <h4 className="font-bold text-[#1E3932]">🕒 Peak Rush Hours:</h4>
                   <p className="text-gray-600 mt-1">
-                    Jika ada menu kue atau es krim yang stok fisiknya habis di rak, segera klik tombol <strong>"Habis"</strong> pada kartu produk agar pembeli online tidak memesan menu kosong.
+                    If single-origin beans or bakery treats sell out mid-shift, instantly toggle the <strong>Sold Out</strong> button on the product card to prevent customer order backlogs.
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-white rounded-xl border border-gray-200">
-                  <h4 className="font-700 text-[#362321]">📸 Tips Foto Menu:</h4>
+                  <h4 className="font-bold text-[#1E3932]">📸 Bean & Drink Photography Standards:</h4>
                   <p className="text-gray-600 mt-1">
-                    Gunakan foto dengan rasio persegi (1:1) atau 4:3 dengan pencahayaan terang dan latar belakang bersih agar tampilan katalog terlihat menggugah selera.
+                    Use high-resolution 1:1 square images under natural roastery lighting with minimal distraction to spotlight crema, latte art, or roast texture.
                   </p>
                 </div>
               </div>
@@ -557,13 +556,13 @@ export default function MenuGuideModal({ isOpen, onClose }: MenuGuideModalProps)
         {/* Modal Footer */}
         <div className="p-4 border-t border-gray-100 bg-gray-50 flex flex-col sm:flex-row justify-between items-center gap-3 shrink-0">
           <p className="text-[11px] text-gray-500 text-center sm:text-left">
-            💡 <em>Tekan tombol <strong>Cetak / Simpan PDF</strong> di atas untuk mengunduh versi cetak resmi.</em>
+            💡 <em>Click <strong>Print / Save PDF</strong> above to download an operational SOP sheet.</em>
           </p>
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-6 py-2 rounded-xl bg-[#362321] text-white font-700 text-xs hover:bg-[#4a3230] transition-colors"
+            className="w-full sm:w-auto px-6 py-2 rounded-xl bg-[#007042] text-white font-bold text-xs hover:bg-[#1E3932] transition-colors"
           >
-            Tutup Panduan
+            Close Guide
           </button>
         </div>
       </div>

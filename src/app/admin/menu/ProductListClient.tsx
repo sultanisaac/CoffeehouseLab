@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { List, BookOpen, Trash2, UploadCloud, Image as ImageIcon } from "lucide-react";
+import { List, BookOpen, Trash2, UploadCloud, Image as ImageIcon, Plus, Edit2, CheckCircle2 } from "lucide-react";
 import { Product, DynamicCategory, Topping, GlobalSettings } from "@/lib/redis";
 import { formatIDR } from "@/lib/utils";
 import {
@@ -70,7 +70,7 @@ export default function ProductListClient({
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
   const [isCropperOpen, setIsCropperOpen] = useState(false);
   const [cropperSource, setCropperSource] = useState<string | null>(null);
-  const [cropperFileName, setCropperFileName] = useState("product.jpg");
+  const [cropperFileName, setCropperFileName] = useState("offering.jpg");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [selectedToppings, setSelectedToppings] = useState<Topping[]>([]);
 
@@ -149,18 +149,18 @@ export default function ProductListClient({
     e.target.value = "";
   };
 
-  const handleCropComplete = (croppedBlob: Blob, croppedFile: File) => {
+  const handleCropComplete = (_croppedBlob: Blob, croppedFile: File) => {
     setImageFile(croppedFile);
-    const newPreviewUrl = URL.createObjectURL(croppedBlob);
-    setImagePreviewUrl(newPreviewUrl);
-    setFormData((prev) => ({ ...prev, imageUrl: newPreviewUrl }));
+    setImagePreviewUrl(URL.createObjectURL(croppedFile));
     setIsCropperOpen(false);
-    setCropperSource(null);
   };
 
   const handleCropCancel = () => {
     setIsCropperOpen(false);
     setCropperSource(null);
+    if (!imagePreviewUrl && fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   const handleRemoveImage = () => {
@@ -173,62 +173,68 @@ export default function ProductListClient({
   };
 
   const handleToggleTopping = (topping: Topping) => {
-    setSelectedToppings((prev) => {
-      const exists = prev.find((t) => t.id === topping.id);
-      if (exists) return prev.filter((t) => t.id !== topping.id);
-      // Default new topping to available
-      return [...prev, { ...topping, isAvailable: true }];
-    });
+    const exists = selectedToppings.find(t => t.id === topping.id);
+    if (exists) {
+      setSelectedToppings(selectedToppings.filter(t => t.id !== topping.id));
+    } else {
+      setSelectedToppings([...selectedToppings, { ...topping, isAvailable: true }]);
+    }
   };
 
   const handleToggleToppingAvailability = (toppingId: string) => {
-    setSelectedToppings((prev) =>
-      prev.map((t) =>
-        t.id === toppingId ? { ...t, isAvailable: t.isAvailable === false ? true : false } : t
-      )
-    );
+    setSelectedToppings(selectedToppings.map(t => {
+      if (t.id === toppingId) {
+        return { ...t, isAvailable: t.isAvailable === false ? true : false };
+      }
+      return t;
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
     try {
       let finalImageUrl = formData.imageUrl;
 
-      // Handle image upload if a new file is selected
       if (imageFile) {
-        toast.loading("Mengunggah gambar...", { id: "upload" });
-        const uploadData = new FormData();
-        uploadData.append("file", imageFile);
-        finalImageUrl = await uploadImageToImgBB(uploadData);
-        toast.success("Gambar berhasil diunggah!", { id: "upload" });
-      } else if (!finalImageUrl) {
-        throw new Error("Pilih gambar terlebih dahulu");
+        const uploadFormData = new FormData();
+        uploadFormData.append("image", imageFile);
+        const uploadedUrl = await uploadImageToImgBB(uploadFormData);
+        if (uploadedUrl) {
+          finalImageUrl = uploadedUrl;
+        } else {
+          toast.error("Image upload failed, saving with default or existing image.");
+        }
       }
 
-      const productData = {
+      if (!finalImageUrl) {
+        finalImageUrl = "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&auto=format&fit=crop&q=80";
+      }
+
+      const payload = {
         name: formData.name,
         category: formData.category,
-        price: Number(formData.price),
-        ...(formData.originalPrice ? { originalPrice: Number(formData.originalPrice) } : {}),
+        price: parseFloat(formData.price),
+        originalPrice: formData.originalPrice ? parseFloat(formData.originalPrice) : undefined,
         description: formData.description,
         imageUrl: finalImageUrl,
-        isAvailable: formData.isAvailable,
         isFeatured: formData.isFeatured,
+        isAvailable: formData.isAvailable,
         toppings: selectedToppings,
       };
 
       if (editingId) {
-        await editProductAction(editingId, productData);
-        toast.success("Produk diperbarui!");
+        await editProductAction(editingId, payload);
+        toast.success("Offering updated successfully!");
       } else {
-        await addProductAction(productData);
-        toast.success("Produk ditambahkan!");
+        await addProductAction(payload);
+        toast.success("New offering added!");
       }
+
       setIsModalOpen(false);
-    } catch (error: any) {
-      toast.error(error.message || "Terjadi kesalahan", { id: "upload" });
+      resetForm();
+    } catch {
+      toast.error("An error occurred while saving the offering.");
     } finally {
       setIsSubmitting(false);
     }
@@ -238,22 +244,22 @@ export default function ProductListClient({
     setLoadingId(id);
     try {
       await toggleProductAvailability(id, !currentStatus);
-      toast.success(`Produk ditandai ${!currentStatus ? 'Tersedia' : 'Habis'}`);
+      toast.success(`Offering marked as ${!currentStatus ? 'In Stock' : 'Sold Out'}`);
     } catch {
-      toast.error("Gagal mengubah status");
+      toast.error("Failed to update status");
     } finally {
       setLoadingId(null);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Hapus produk ini secara permanen?")) return;
+    if (!confirm("Permanently delete this offering from the catalog?")) return;
     setLoadingId(id);
     try {
       await deleteProductAction(id);
-      toast.success("Produk dihapus!");
+      toast.success("Offering deleted!");
     } catch {
-      toast.error("Gagal menghapus produk");
+      toast.error("Failed to delete offering");
     } finally {
       setLoadingId(null);
     }
@@ -263,71 +269,78 @@ export default function ProductListClient({
     setIsSavingBoxPrice(true);
     try {
       await updateCustomBulkBoxPrice(Number(boxPrice) || 0);
-      toast.success("Harga Custom Bulk Box diperbarui!");
+      toast.success("Tasting Box packaging fee updated!");
     } catch {
-      toast.error("Gagal menyimpan harga box");
+      toast.error("Failed to save packaging fee");
     } finally {
       setIsSavingBoxPrice(false);
     }
   };
 
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-        <h2 className="text-xl md:text-2xl font-800 text-[#362321]">Daftar Menu</h2>
-        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+    <div className="space-y-6">
+      {/* Action Header */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 className="text-2xl font-800 text-[#1E3932] tracking-tight">Menu & Coffee Catalog</h2>
+          <p className="text-xs text-gray-500 font-500 mt-0.5">Manage specialty roasts, slow bar beverages, pairings, and customizations</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           <button
             onClick={() => setIsGuideModalOpen(true)}
-            className="flex-1 sm:flex-none bg-amber-50/60 border border-[#C8A36E]/40 text-[#362321] hover:text-[#845d28] hover:border-[#C8A36E] px-4 py-2 rounded-xl text-sm font-600 shadow-sm hover:bg-amber-100/60 flex items-center justify-center gap-2 transition-all"
-            title="Buka panduan lengkap penggunaan menu"
+            className="flex-1 sm:flex-none bg-[#007042]/10 border border-[#007042]/30 text-[#007042] hover:bg-[#007042]/15 px-4 py-2.5 rounded-xl text-sm font-700 shadow-sm flex items-center justify-center gap-2 transition-all"
+            title="Open comprehensive Coffeehouse Lab menu guide"
           >
-            <BookOpen size={18} className="text-[#C8A36E]" />
-            Panduan Menu
+            <BookOpen size={16} className="text-[#007042]" />
+            Menu Guide
           </button>
           <button
             onClick={() => setIsCategoryModalOpen(true)}
-            className="flex-1 sm:flex-none bg-white border border-[#C8A36E]/30 text-[#362321] px-4 py-2 rounded-xl text-sm font-600 shadow-sm hover:bg-gray-50 flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-none bg-white border border-[#EDEEEE] text-[#1E3932] px-4 py-2.5 rounded-xl text-sm font-700 shadow-sm hover:bg-gray-50 flex items-center justify-center gap-2 transition-all"
           >
-            <List size={18} />
-            Kelola Kategori
+            <List size={16} className="text-[#007042]" />
+            Categories
           </button>
           <button
             onClick={() => setIsToppingModalOpen(true)}
-            className="flex-1 sm:flex-none bg-white border border-[#C8A36E]/30 text-[#362321] px-4 py-2 rounded-xl text-sm font-600 shadow-sm hover:bg-gray-50 flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-none bg-white border border-[#EDEEEE] text-[#1E3932] px-4 py-2.5 rounded-xl text-sm font-700 shadow-sm hover:bg-gray-50 flex items-center justify-center gap-2 transition-all"
           >
-            <List size={18} />
-            Kelola Topping
+            <List size={16} className="text-[#007042]" />
+            Customizations
           </button>
           <button
             onClick={() => handleOpenModal()}
-            className="flex-1 sm:flex-none bg-[#C8A36E] hover:bg-[#b08f60] text-white px-5 py-2.5 rounded-xl font-600 transition-colors shadow-sm"
+            className="flex-1 sm:flex-none bg-[#007042] hover:bg-[#016241] text-white px-5 py-2.5 rounded-full font-700 text-sm transition-all shadow-md active:scale-95 flex items-center justify-center gap-2"
           >
-            + Tambah Produk
+            <Plus size={16} />
+            Add New Item
           </button>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      {/* Tasting Box Packaging Price Card */}
+      <div className="bg-white rounded-2xl p-5 shadow-sm border border-[#EDEEEE] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-sm font-700 text-[#362321]">Harga Packaging Custom Bulk Box</h3>
-          <p className="text-xs text-gray-500 mt-1">Tambahan biaya untuk setiap box (maks 4 produk per box).</p>
+          <h3 className="text-sm font-800 text-[#1E3932]">Curated Tasting Box Packaging Fee</h3>
+          <p className="text-xs text-gray-500 font-500 mt-0.5">Packaging surcharge applied for bespoke tasting gift boxes (up to 4 selections per box).</p>
         </div>
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm font-600">Rp</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs font-700">Rp</span>
             <input 
               type="number"
               value={boxPrice}
               onChange={(e) => setBoxPrice(e.target.value)}
-              className="w-full sm:w-32 pl-9 pr-3 py-2 rounded-xl border border-gray-200 text-sm focus:border-[#C8A36E] focus:outline-none"
+              className="w-full sm:w-36 pl-8 pr-3 py-2 rounded-xl border border-[#EDEEEE] text-sm font-700 text-[#1E3932] focus:border-[#007042] focus:ring-1 focus:ring-[#007042] outline-none"
             />
           </div>
           <button 
             onClick={handleSaveBoxPrice}
             disabled={isSavingBoxPrice}
-            className="bg-[#362321] text-white px-4 py-2 rounded-xl text-sm font-600 hover:bg-[#4a3230] transition-colors disabled:opacity-50"
+            className="bg-[#1E3932] hover:bg-[#007042] text-white px-4 py-2 rounded-xl text-xs font-700 transition-colors disabled:opacity-50"
           >
-            {isSavingBoxPrice ? "..." : "Simpan"}
+            {isSavingBoxPrice ? "..." : "Save"}
           </button>
         </div>
       </div>
@@ -352,54 +365,54 @@ export default function ProductListClient({
       />
 
       {/* Search, Sort, and Filters */}
-      <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 mb-6 flex flex-col gap-4">
-        <div className="flex flex-col md:flex-row gap-4">
+      <div className="bg-white rounded-2xl p-4 shadow-sm border border-[#EDEEEE] flex flex-col gap-4">
+        <div className="flex flex-col md:flex-row gap-3">
           <div className="flex-1">
             <input
               type="text"
-              placeholder="Cari nama produk..."
+              placeholder="Search coffee offerings or pairings..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-[#C8A36E] focus:ring-1 focus:ring-[#C8A36E] outline-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-[#EDEEEE] focus:border-[#007042] focus:ring-1 focus:ring-[#007042] outline-none text-sm font-500"
             />
           </div>
           <div className="flex gap-2 overflow-x-auto no-scrollbar">
             <select
               value={availabilityFilter}
               onChange={(e) => setAvailabilityFilter(e.target.value)}
-              className="px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-600 text-[#362321] outline-none shrink-0"
+              className="px-3.5 py-2.5 rounded-xl border border-[#EDEEEE] text-xs font-700 text-[#1E3932] outline-none shrink-0 bg-white"
             >
-              <option value="ALL">Semua Status</option>
-              <option value="AVAILABLE">Tersedia</option>
-              <option value="UNAVAILABLE">Habis</option>
+              <option value="ALL">All Status</option>
+              <option value="AVAILABLE">In Stock</option>
+              <option value="UNAVAILABLE">Sold Out</option>
             </select>
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
-              className="px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-600 text-[#362321] outline-none shrink-0"
+              className="px-3.5 py-2.5 rounded-xl border border-[#EDEEEE] text-xs font-700 text-[#1E3932] outline-none shrink-0 bg-white"
             >
-              <option value="NEWEST">Terbaru</option>
-              <option value="OLDEST">Terlama</option>
-              <option value="PRICE_LOW">Harga Terendah</option>
-              <option value="PRICE_HIGH">Harga Tertinggi</option>
+              <option value="NEWEST">Newest First</option>
+              <option value="OLDEST">Oldest First</option>
+              <option value="PRICE_LOW">Price: Low to High</option>
+              <option value="PRICE_HIGH">Price: High to Low</option>
             </select>
           </div>
         </div>
 
-        {/* Categories Filter */}
-        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+        {/* Categories Filter Tabs */}
+        <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
           <button
             onClick={() => setCategoryFilter("ALL")}
-            className={`px-4 py-2 rounded-xl text-sm font-600 shrink-0 border transition-colors ${categoryFilter === "ALL" ? "bg-[#362321] text-white border-[#362321]" : "bg-white text-[#5a3b38] border-gray-200 hover:bg-gray-50"
+            className={`px-4 py-2 rounded-full text-xs font-700 shrink-0 border transition-all ${categoryFilter === "ALL" ? "bg-[#007042] text-white border-[#007042] shadow-sm" : "bg-white text-[#3D3935] border-[#EDEEEE] hover:bg-gray-50"
               }`}
           >
-            Semua Kategori
+            All Categories
           </button>
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setCategoryFilter(cat.id)}
-              className={`px-4 py-2 rounded-xl text-sm font-600 shrink-0 border transition-colors ${categoryFilter === cat.id ? "bg-[#362321] text-white border-[#362321]" : "bg-white text-[#5a3b38] border-gray-200 hover:bg-gray-50"
+              className={`px-4 py-2 rounded-full text-xs font-700 shrink-0 border transition-all ${categoryFilter === cat.id ? "bg-[#007042] text-white border-[#007042] shadow-sm" : "bg-white text-[#3D3935] border-[#EDEEEE] hover:bg-gray-50"
                 }`}
             >
               {cat.emoji} {cat.name}
@@ -409,79 +422,87 @@ export default function ProductListClient({
       </div>
 
       {filteredProducts.length === 0 ? (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
-          <span className="text-4xl mb-4 block">🍰</span>
-          <h3 className="text-lg font-700 text-[#362321] mb-2">Belum Ada Produk</h3>
-          <p className="text-gray-500 text-sm">Klik "Tambah Produk" untuk mulai memasukkan menu Anda.</p>
+        <div className="bg-white rounded-2xl shadow-sm border border-[#EDEEEE] p-12 text-center">
+          <span className="text-4xl mb-3 block">☕</span>
+          <h3 className="text-lg font-800 text-[#1E3932] mb-1">No Menu Offerings Found</h3>
+          <p className="text-gray-500 text-xs font-500">Click &ldquo;+ Add New Item&rdquo; above to begin building your specialty coffee catalog.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
           {filteredProducts.map((product) => (
-            <div key={product.id} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
-              <div className="relative h-32 sm:h-48 w-full bg-gray-100">
+            <div key={product.id} className="bg-white rounded-2xl shadow-sm border border-[#EDEEEE] overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+              <div className="relative h-36 sm:h-48 w-full bg-gray-100 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={product.imageUrl}
                   alt={product.name}
-                  className={`w-full h-full object-cover transition-opacity ${product.isAvailable ? 'opacity-100' : 'opacity-50 grayscale'}`}
+                  className={`w-full h-full object-cover transition-all duration-300 ${product.isAvailable ? 'opacity-100' : 'opacity-40 grayscale'}`}
                 />
                 {!product.isAvailable && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="bg-red-500 text-white font-800 px-4 py-1.5 rounded-lg shadow-lg rotate-[-10deg]">HABIS</span>
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                    <span className="bg-[#7A003C] text-white font-800 text-xs px-3.5 py-1.5 rounded-full shadow-lg tracking-wider">
+                      SOLD OUT
+                    </span>
                   </div>
                 )}
                 {product.isFeatured && (
-                  <div className="absolute top-3 left-3 bg-yellow-400 text-yellow-900 text-xs font-800 px-2.5 py-1 rounded-full shadow-sm">
-                    🌟 Unggulan
+                  <div className="absolute top-3 left-3 bg-[#D2A049] text-white text-[10px] font-800 px-2.5 py-0.5 rounded-full shadow-md tracking-wider">
+                    RESERVE FEATURED
                   </div>
                 )}
               </div>
-              <div className="p-3 sm:p-5 flex-1 flex flex-col">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 sm:gap-2 mb-2">
-                  <h3 className="font-700 text-sm sm:text-lg text-[#362321] line-clamp-2">{product.name}</h3>
-                  <span className="text-[10px] sm:text-xs font-700 text-gray-500 bg-gray-100 px-2 py-1 rounded uppercase shrink-0">
+              <div className="p-4 flex-1 flex flex-col">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1 mb-2">
+                  <h3 className="font-800 text-sm sm:text-base text-[#1E3932] line-clamp-1">{product.name}</h3>
+                  <span className="text-[10px] font-700 text-[#007042] bg-[#007042]/10 px-2 py-0.5 rounded-full uppercase shrink-0">
                     {categories.find(c => c.id === product.category)?.name || product.category}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <p className="text-[#C8A36E] font-800 text-sm sm:text-lg">{formatIDR(product.price)}</p>
+                <div className="flex items-center gap-2 mb-3">
+                  <p className="text-[#007042] font-800 text-sm sm:text-base">{formatIDR(product.price)}</p>
                   {product.originalPrice && (
-                    <p className="text-gray-400 font-500 text-xs sm:text-sm line-through decoration-gray-400">{formatIDR(product.originalPrice)}</p>
+                    <p className="text-gray-400 font-500 text-xs line-through">{formatIDR(product.originalPrice)}</p>
                   )}
                 </div>
 
-                {product.toppings?.length > 0 && (
+                {product.toppings && product.toppings.length > 0 && (
                   <div className="mb-4 flex flex-wrap gap-1">
                     {product.toppings.map(t => (
-                      <span key={t.id} className={`text-[8px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full border ${t.isAvailable === false ? 'bg-red-50 border-red-100 text-red-500 line-through' : 'bg-gray-50 border-gray-100 text-gray-600'}`}>
+                      <span key={t.id} className={`text-[9px] px-2 py-0.5 rounded-full border ${t.isAvailable === false ? 'bg-red-50 border-red-100 text-red-500 line-through' : 'bg-gray-50 border-gray-100 text-gray-600'}`}>
                         {t.emoji} {t.name}
                       </span>
                     ))}
                   </div>
                 )}
 
-                <div className="mt-auto pt-3 sm:pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-2">
+                <div className="mt-auto pt-3 border-t border-[#EDEEEE] flex flex-col sm:flex-row gap-2">
                   <button
                     onClick={() => handleToggleStatus(product.id, product.isAvailable)}
                     disabled={loadingId === product.id}
-                    className={`w-full sm:flex-1 py-1.5 sm:py-2 text-[10px] sm:text-sm font-600 rounded-lg sm:rounded-xl transition-colors ${product.isAvailable ? "bg-red-50 text-red-600 hover:bg-red-100" : "bg-green-50 text-green-600 hover:bg-green-100"
-                      }`}
+                    className={`w-full sm:flex-1 py-2 text-xs font-700 rounded-xl transition-all ${
+                      product.isAvailable 
+                        ? "bg-[#7A003C]/10 text-[#7A003C] hover:bg-[#7A003C]/20" 
+                        : "bg-[#007042]/10 text-[#007042] hover:bg-[#007042]/20"
+                    }`}
                   >
-                    {product.isAvailable ? "Habis" : "Tersedia"}
+                    {product.isAvailable ? "Mark Sold Out" : "Mark In Stock"}
                   </button>
-                  <div className="flex gap-2">
+                  <div className="flex gap-1.5">
                     <button
                       onClick={() => handleOpenModal(product)}
-                      className="flex-1 px-2 sm:px-4 py-1.5 sm:py-2 bg-gray-50 text-gray-700 hover:bg-gray-100 text-[10px] sm:text-sm font-600 rounded-lg sm:rounded-xl transition-colors"
+                      className="flex-1 px-3 py-2 bg-gray-50 text-gray-700 hover:bg-gray-100 text-xs font-700 rounded-xl transition-colors"
+                      title="Edit Offering"
                     >
+                      <Edit2 size={14} className="inline mr-1" />
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(product.id)}
                       disabled={loadingId === product.id}
-                      className="flex-1 px-2 sm:px-4 py-1.5 sm:py-2 bg-gray-50 text-red-600 hover:bg-red-50 text-[10px] sm:text-sm font-600 rounded-lg sm:rounded-xl transition-colors"
+                      className="p-2 bg-red-50 text-[#7A003C] hover:bg-red-100 rounded-xl transition-colors"
+                      title="Delete Offering"
                     >
-                      Hapus
+                      <Trash2 size={14} />
                     </button>
                   </div>
                 </div>
@@ -493,48 +514,48 @@ export default function ProductListClient({
 
       {/* Modal Form */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setIsModalOpen(false)}>
           <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
-            {/* Header */}
-            <div className="p-4 sm:p-5 border-b border-gray-100 flex justify-between items-center bg-white z-10 shrink-0">
-              <h2 className="text-xl font-800 text-[#362321]">{editingId ? "Edit Produk" : "Tambah Produk Baru"}</h2>
+            {/* Modal Header */}
+            <div className="p-5 border-b border-[#EDEEEE] flex justify-between items-center bg-white z-10 shrink-0">
+              <h2 className="text-xl font-800 text-[#1E3932]">{editingId ? "Edit Offering" : "Add New Coffee Offering"}</h2>
               <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-gray-600 text-2xl font-bold">&times;</button>
             </div>
 
             <form onSubmit={handleSubmit} className="flex flex-col overflow-hidden flex-1">
               {/* Scrollable Body */}
-              <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
+              <div className="p-5 space-y-4 overflow-y-auto flex-1 custom-scrollbar">
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-600 text-gray-700 mb-1">Nama Produk</label>
-                    <input required type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-[#C8A36E] focus:ring-1 focus:ring-[#C8A36E] outline-none" placeholder="Contoh: Choco Lava Cake" />
+                    <label className="block text-xs font-700 text-[#1E3932] uppercase tracking-wider mb-1">Offering Name</label>
+                    <input required type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#EDEEEE] focus:border-[#007042] focus:ring-1 focus:ring-[#007042] outline-none text-sm font-500" placeholder="e.g. Single Origin V60 Pour-Over" />
                   </div>
                   <div>
-                    <label className="block text-sm font-600 text-gray-700 mb-1">Harga Jual (Rp)</label>
-                    <input required type="number" value={formData.price} onChange={(e) => setFormData({ ...formData, price: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-[#C8A36E] focus:ring-1 focus:ring-[#C8A36E] outline-none" placeholder="15000" />
+                    <label className="block text-xs font-700 text-[#1E3932] uppercase tracking-wider mb-1">Price (IDR)</label>
+                    <input required type="number" value={formData.price} onChange={(e) => setFormData({ ...formData, price: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#EDEEEE] focus:border-[#007042] focus:ring-1 focus:ring-[#007042] outline-none text-sm font-500" placeholder="38000" />
                   </div>
                   <div>
-                    <label className="block text-sm font-600 text-gray-700 mb-1">Harga Asli / Sebelum Diskon (Opsional)</label>
-                    <input type="number" value={formData.originalPrice} onChange={(e) => setFormData({ ...formData, originalPrice: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-[#C8A36E] focus:ring-1 focus:ring-[#C8A36E] outline-none" placeholder="20000" />
+                    <label className="block text-xs font-700 text-[#1E3932] uppercase tracking-wider mb-1">Original Price (Strike-through, Optional)</label>
+                    <input type="number" value={formData.originalPrice} onChange={(e) => setFormData({ ...formData, originalPrice: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#EDEEEE] focus:border-[#007042] focus:ring-1 focus:ring-[#007042] outline-none text-sm font-500" placeholder="45000" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-600 text-gray-700 mb-1">Kategori</label>
+                    <label className="block text-xs font-700 text-[#1E3932] uppercase tracking-wider mb-1">Category</label>
                     <select
                       value={formData.category}
                       onChange={(e) => {
                         setFormData({ ...formData, category: e.target.value });
                       }}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-[#C8A36E] focus:ring-1 focus:ring-[#C8A36E] outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#EDEEEE] focus:border-[#007042] focus:ring-1 focus:ring-[#007042] outline-none text-sm font-600 bg-white"
                     >
                       {categories.map(c => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-600 text-gray-700 mb-1">Gambar Produk</label>
+                    <label className="block text-xs font-700 text-[#1E3932] uppercase tracking-wider mb-1">Offering Photography</label>
                     <input
                       ref={fileInputRef}
                       type="file"
@@ -544,67 +565,63 @@ export default function ProductListClient({
                     />
 
                     {imagePreviewUrl ? (
-                      <div className="flex items-center gap-3 p-2.5 bg-[#F8F3E8]/40 border border-[#F8F3E8] rounded-2xl">
-                        {/* Thumbnail with Hover Trash Overlay */}
-                        <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-gray-200 group shrink-0 bg-gray-100 shadow-sm">
+                      <div className="flex items-center gap-3 p-2.5 bg-gray-50 border border-[#EDEEEE] rounded-2xl">
+                        <div className="relative w-18 h-18 rounded-xl overflow-hidden border border-[#EDEEEE] group shrink-0 bg-gray-100 shadow-sm">
                           <img
                             src={imagePreviewUrl}
-                            alt="Preview Produk"
+                            alt="Preview Offering"
                             className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-200"
                           />
-                          {/* Hover Overlay with Trash Icon */}
                           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
                             <button
                               type="button"
                               onClick={handleRemoveImage}
-                              className="p-2 bg-red-600 hover:bg-red-700 text-white rounded-full transition-transform transform hover:scale-110 shadow-md cursor-pointer"
-                              title="Hapus gambar"
+                              className="p-1.5 bg-[#7A003C] hover:bg-red-700 text-white rounded-full transition-transform transform hover:scale-110 shadow-md cursor-pointer"
+                              title="Remove Photo"
                             >
-                              <Trash2 size={16} />
+                              <Trash2 size={14} />
                             </button>
                           </div>
                         </div>
 
-                        {/* Action buttons & status beside preview */}
                         <div className="flex flex-col gap-1.5 flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => fileInputRef.current?.click()}
-                              className="px-3 py-1.5 bg-white border border-gray-200 hover:border-[#C8A36E] text-xs font-700 text-[#362321] rounded-xl hover:bg-[#F8F3E8]/50 transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+                              className="px-3 py-1.5 bg-white border border-[#EDEEEE] hover:border-[#007042] text-xs font-700 text-[#1E3932] rounded-xl hover:bg-[#007042]/5 transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
                             >
-                              <UploadCloud size={14} className="text-[#C8A36E]" />
-                              Ganti Foto
+                              <UploadCloud size={14} className="text-[#007042]" />
+                              Change Photo
                             </button>
                             <button
                               type="button"
                               onClick={handleRemoveImage}
-                              className="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-xs font-600 text-red-600 rounded-xl transition-colors flex items-center gap-1 cursor-pointer"
-                              title="Hapus gambar"
+                              className="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-xs font-700 text-[#7A003C] rounded-xl transition-colors flex items-center gap-1 cursor-pointer"
+                              title="Remove Photo"
                             >
                               <Trash2 size={14} />
-                              Hapus
                             </button>
                           </div>
-                          <span className="text-[11px] text-gray-500 truncate flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-green-500 inline-block"></span>
-                            {imageFile ? "Foto 1:1 baru siap disimpan" : "Foto produk tersimpan"}
+                          <span className="text-[11px] text-gray-500 truncate flex items-center gap-1.5 font-500">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#007042] inline-block"></span>
+                            {imageFile ? "1:1 crop ready for upload" : "Stored offering image"}
                           </span>
                         </div>
                       </div>
                     ) : (
                       <div
                         onClick={() => fileInputRef.current?.click()}
-                        className="w-full border-2 border-dashed border-gray-200 hover:border-[#C8A36E] bg-gray-50/50 hover:bg-[#F8F3E8]/20 rounded-2xl p-4 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all group"
+                        className="w-full border-2 border-dashed border-[#EDEEEE] hover:border-[#007042] bg-[#F7F7F7] hover:bg-[#007042]/5 rounded-2xl p-4 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all group"
                       >
-                        <div className="w-10 h-10 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center text-gray-400 group-hover:text-[#C8A36E] group-hover:scale-110 transition-all">
+                        <div className="w-10 h-10 rounded-full bg-white shadow-sm border border-[#EDEEEE] flex items-center justify-center text-gray-400 group-hover:text-[#007042] group-hover:scale-110 transition-all">
                           <UploadCloud size={18} />
                         </div>
-                        <span className="text-xs font-700 text-gray-700 group-hover:text-[#362321]">
-                          Pilih Foto Produk
+                        <span className="text-xs font-700 text-gray-700 group-hover:text-[#1E3932]">
+                          Upload Offering Photo
                         </span>
-                        <span className="text-[11px] text-gray-400">
-                          Format JPG/PNG • Otomatis dipotong rasio 1:1
+                        <span className="text-[10px] text-gray-400 font-500">
+                          JPG/PNG format • 1:1 square crop
                         </span>
                       </div>
                     )}
@@ -612,14 +629,14 @@ export default function ProductListClient({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-600 text-gray-700 mb-1">Deskripsi Singkat</label>
-                  <textarea required rows={2} value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-[#C8A36E] focus:ring-1 focus:ring-[#C8A36E] outline-none resize-none" placeholder="Deskripsi menarik tentang produk ini..." />
+                  <label className="block text-xs font-700 text-[#1E3932] uppercase tracking-wider mb-1">Tasting Notes & Description</label>
+                  <textarea required rows={2} value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} className="w-full px-3.5 py-2.5 rounded-xl border border-[#EDEEEE] focus:border-[#007042] focus:ring-1 focus:ring-[#007042] outline-none text-sm font-500 resize-none" placeholder="Tasting notes (e.g. Jasmine, Meyer lemon, honey finish), origin, roast level..." />
                 </div>
 
-                {/* Smart Toppings Section */}
-                <div className="bg-[#F8F3E8]/50 p-4 rounded-2xl border border-[#F8F3E8]">
-                  <label className="block text-sm font-700 text-[#362321] mb-0.5">Topping Tersedia</label>
-                  <p className="text-xs text-gray-500 mb-3">Pilih topping yang dapat ditambahkan pembeli untuk menu ini.</p>
+                {/* Customizations Section */}
+                <div className="bg-[#F7F7F7] p-4 rounded-2xl border border-[#EDEEEE]">
+                  <label className="block text-xs font-700 text-[#1E3932] uppercase tracking-wider mb-0.5">Available Add-ons & Customizations</label>
+                  <p className="text-xs text-gray-500 font-500 mb-3">Select milk alternatives, espresso shots, or syrups customers can pair with this beverage.</p>
                   <div className="flex flex-wrap gap-2 items-start max-h-40 overflow-y-auto p-1 custom-scrollbar">
                     {toppings.map((topping) => {
                       const selectedT = selectedToppings.find(t => t.id === topping.id);
@@ -629,71 +646,71 @@ export default function ProductListClient({
                         <div key={topping.id} className="flex flex-col gap-1 items-center">
                           <div
                             onClick={() => handleToggleTopping(topping)}
-                            className={`cursor-pointer px-3 py-1.5 rounded-full border text-xs font-600 transition-all ${isSelected
-                                ? "bg-[#362321] border-[#362321] text-white shadow-md"
-                                : "bg-white border-gray-200 text-gray-600 hover:border-[#C8A36E]"
+                            className={`cursor-pointer px-3 py-1.5 rounded-full border text-xs font-700 transition-all ${isSelected
+                                ? "bg-[#007042] border-[#007042] text-white shadow-sm"
+                                : "bg-white border-[#EDEEEE] text-[#3D3935] hover:border-[#007042]"
                               }`}
                           >
-                            {topping.emoji} {topping.name} <span className={isSelected ? "text-gray-300 font-400" : "text-gray-400 font-400"}>+{topping.price / 1000}k</span>
+                            {topping.emoji} {topping.name} <span className={isSelected ? "text-emerald-100 font-500" : "text-gray-400 font-500"}>+{topping.price / 1000}k</span>
                           </div>
                           {isSelected && (
                             <button
                               type="button"
                               onClick={() => handleToggleToppingAvailability(topping.id)}
-                              title="Klik untuk mengubah status"
-                              className={`text-[10px] font-700 px-2 py-0.5 rounded-full text-center transition-colors shadow-sm ${isAvailable ? 'bg-green-100 text-green-700 hover:bg-red-100 hover:text-red-700' : 'bg-red-100 text-red-700 hover:bg-green-100 hover:text-green-700'}`}
+                              title="Toggle add-on availability"
+                              className={`text-[9px] font-800 px-2 py-0.5 rounded-full text-center transition-colors shadow-xs ${isAvailable ? 'bg-[#007042]/10 text-[#007042]' : 'bg-[#7A003C]/10 text-[#7A003C]'}`}
                             >
-                              {isAvailable ? "✓ Tersedia" : "❌ Habis"}
+                              {isAvailable ? "✓ In Stock" : "❌ Sold Out"}
                             </button>
                           )}
                         </div>
-                      )
+                      );
                     })}
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-3 pb-2">
-                  <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-200">
-                    <label className="text-sm font-600 text-[#362321]">
-                      Status Produk
-                      <p className="text-xs text-gray-500 font-400 mt-0.5">Apakah produk ini tersedia untuk dibeli?</p>
-                    </label>
+                  <div className="flex items-center justify-between bg-white p-3.5 rounded-xl border border-[#EDEEEE]">
+                    <div>
+                      <span className="text-sm font-700 text-[#1E3932] block">Inventory Status</span>
+                      <p className="text-xs text-gray-500 font-500 mt-0.5">Is this offering currently available for order?</p>
+                    </div>
                     <div className="flex items-center gap-2">
-                      <span className={`text-xs font-700 ${formData.isAvailable ? 'text-green-600' : 'text-gray-400'}`}>Tersedia</span>
+                      <span className={`text-xs font-700 ${formData.isAvailable ? 'text-[#007042]' : 'text-gray-400'}`}>In Stock</span>
                       <button
                         type="button"
                         onClick={() => setFormData({ ...formData, isAvailable: !formData.isAvailable })}
-                        className={`w-12 h-6 rounded-full relative transition-colors ${formData.isAvailable ? 'bg-green-500' : 'bg-red-500'}`}
+                        className={`w-12 h-6 rounded-full relative transition-colors ${formData.isAvailable ? 'bg-[#007042]' : 'bg-gray-300'}`}
                       >
                         <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all ${formData.isAvailable ? 'left-7' : 'left-1'}`} />
                       </button>
-                      <span className={`text-xs font-700 ${!formData.isAvailable ? 'text-red-600' : 'text-gray-400'}`}>Habis</span>
+                      <span className={`text-xs font-700 ${!formData.isAvailable ? 'text-[#7A003C]' : 'text-gray-400'}`}>Sold Out</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-gray-200">
-                    <label htmlFor="isFeatured" className="text-sm font-600 text-[#362321] cursor-pointer">
-                      Jadikan Produk Unggulan 🌟
-                      <p className="text-xs text-gray-500 font-400 mt-0.5">Tampilkan di halaman utama</p>
+                  <div className="flex items-center justify-between bg-white p-3.5 rounded-xl border border-[#EDEEEE]">
+                    <label htmlFor="isFeatured" className="text-sm font-700 text-[#1E3932] cursor-pointer">
+                      Feature in Reserve Showcase 🌟
+                      <p className="text-xs text-gray-500 font-500 mt-0.5">Highlight on homepage tasting flights and menu book headers</p>
                     </label>
                     <input
                       type="checkbox"
                       id="isFeatured"
                       checked={formData.isFeatured}
                       onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                      className="w-5 h-5 accent-[#C8A36E] rounded cursor-pointer"
+                      className="w-5 h-5 accent-[#007042] rounded cursor-pointer"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Fixed Footer */}
-              <div className="p-4 sm:p-5 border-t border-gray-100 flex gap-3 bg-white shrink-0">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-700 font-600 hover:bg-gray-50 transition-colors">
-                  Batal
+              {/* Modal Actions */}
+              <div className="p-5 border-t border-[#EDEEEE] flex gap-3 bg-white shrink-0">
+                <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 px-4 py-2.5 rounded-full border border-[#EDEEEE] text-gray-700 font-700 text-sm hover:bg-gray-50 transition-colors">
+                  Cancel
                 </button>
-                <button type="submit" disabled={isSubmitting} className="flex-1 px-4 py-2.5 rounded-xl bg-[#362321] text-white font-600 hover:bg-[#2a1b1a] transition-colors shadow-lg disabled:opacity-50">
-                  {isSubmitting ? "Menyimpan..." : "Simpan Produk"}
+                <button type="submit" disabled={isSubmitting} className="flex-1 px-4 py-2.5 rounded-full bg-[#007042] hover:bg-[#016241] text-white font-700 text-sm transition-all shadow-md active:scale-95 disabled:opacity-50">
+                  {isSubmitting ? "Saving Offering..." : "Save Offering"}
                 </button>
               </div>
 
@@ -702,14 +719,14 @@ export default function ProductListClient({
         </div>
       )}
 
-      {/* Image Cropper Modal (1:1 Ratio for Products) */}
+      {/* Image Cropper Modal (1:1 Square Ratio for Products) */}
       <ImageCropperModal
         isOpen={isCropperOpen}
         imageSrc={cropperSource}
         fileName={cropperFileName}
         aspectRatio={1}
-        aspectRatioLabel="1:1 (Persegi)"
-        title="Atur Foto Produk (1:1)"
+        aspectRatioLabel="1:1 (Square)"
+        title="Crop Offering Photo (1:1)"
         onCropComplete={handleCropComplete}
         onCancel={handleCropCancel}
       />

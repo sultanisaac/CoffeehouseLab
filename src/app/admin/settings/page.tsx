@@ -14,8 +14,8 @@ export default async function SettingsPage() {
   return (
     <div className="max-w-[1400px] mx-auto">
       <div className="mb-8">
-        <h1 className="text-2xl font-800 text-[#362321]">Pengaturan</h1>
-        <p className="text-sm text-gray-500 mt-1">Kelola akses login Admin dan Akun POS Cabang.</p>
+        <h1 className="text-2xl font-extrabold text-[#1E3932]">Settings</h1>
+        <p className="text-sm text-gray-500 mt-1">Manage Admin access credentials and Branch POS cashier accounts.</p>
       </div>
       
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 items-start">

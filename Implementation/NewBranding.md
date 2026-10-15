@@ -238,8 +238,8 @@ graph TD
 | **Phase 3** | About Heritage Page | `src/app/(public)/about/page.tsx` | Bean sourcing story, roastery lab values |
 | **Phase 4** | FAQ Coffee Guide | `src/app/(public)/faq/page.tsx` | Coffee questions, clean direct accordion | ✅ Completed |
 | **Phase 5** | Career Barista Culture | `src/app/(public)/career/page.tsx` & `[slug]` | Coffeehouse Lab roles, compact hero, WhatsApp flow | ✅ Completed |
-| **Phase 6** | Contact Concierge | `src/app/(public)/contact/page.tsx` | Inquiries, private cuppings, direct links |
-| **Phase 7** | Digital Menu Book | `src/app/book/page.tsx` & client | Flipbook/catalog of espresso, pour-overs, pairings |
+| **Phase 6** | Contact Concierge | `src/app/(public)/contact/page.tsx` | Inquiries, private cuppings, direct links | ✅ Completed |
+| **Phase 7** | Digital Menu Book | `src/app/book/page.tsx` & client | Flipbook/catalog of espresso, pour-overs, pairings | ✅ Completed |
 
 ---
 

@@ -21,12 +21,12 @@ function InstagramIcon({ size = 18 }: { size?: number }) {
 }
 
 const footerLinks = [
-  { href: "/book", label: "Menu Book" },
-  { href: "/branches", label: "Cabang & Sanctuary" },
-  { href: "/about", label: "Tentang Kami" },
-  { href: "/contact", label: "Kontak" },
-  { href: "/faq", label: "FAQ Kopi" },
-  { href: "/career", label: "Karir Barista" },
+  { href: "/book", label: "Digital Menu" },
+  { href: "/branches", label: "Locations & Sanctuary" },
+  { href: "/about", label: "Our Story" },
+  { href: "/contact", label: "Contact Us" },
+  { href: "/faq", label: "Coffee FAQ" },
+  { href: "/career", label: "Careers" },
 ];
 
 export default function Footer() {
@@ -69,7 +69,7 @@ export default function Footer() {
               <strong className="text-white font-600">Crafted with Precision. Roasted with Passion.</strong>
               <br />
               <span className="text-xs mt-2 block" style={{ color: "rgba(255,255,255,0.45)" }}>
-                Third Place Coffee Sanctuary in Jakarta Pusat
+                Third Place Coffee Sanctuary in Central Jakarta
               </span>
             </p>
             {/* Socials */}
@@ -86,7 +86,7 @@ export default function Footer() {
                 <InstagramIcon size={18} />
               </a>
               <a
-                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Coffeehouse Lab! Saya ingin bertanya seputar produk & reservasi meja 😊")}`}
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hello Coffeehouse Lab! I would like to inquire about coffee beans & table reservations 😊")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110 hover:bg-[#007042]"
@@ -116,7 +116,7 @@ export default function Footer() {
               className="font-700 text-xs uppercase tracking-widest mb-6"
               style={{ color: "#D2A049" }}
             >
-              Navigasi Halaman
+              Navigation
             </h3>
             <div className="grid grid-cols-2 gap-3.5">
               {footerLinks.map((link) => (
@@ -138,7 +138,7 @@ export default function Footer() {
               className="font-700 text-xs uppercase tracking-widest mb-6"
               style={{ color: "#D2A049" }}
             >
-              Info Roastery & Sanctuary
+              Roastery & Sanctuary
             </h3>
             <div className="flex flex-col gap-4">
               <div className="flex items-start gap-3">
@@ -150,20 +150,20 @@ export default function Footer() {
                   className="text-sm transition-colors hover:text-white leading-relaxed" 
                   style={{ color: "rgba(255,255,255,0.72)" }}
                 >
-                  Jl. Cikini Raya No. 45, Menteng, Jakarta Pusat,<br />
+                  Jl. Cikini Raya No. 45, Menteng, Central Jakarta,<br />
                   DKI Jakarta 10330, Indonesia
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <Clock size={17} style={{ color: "#5CA61F", flexShrink: 0 }} />
                 <span className="text-sm" style={{ color: "rgba(255,255,255,0.72)" }}>
-                  Setiap hari, 07.00 – 23.00 WIB
+                  Open Daily, 07:00 – 23:00 WIB
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <MessageCircle size={17} style={{ color: "#5CA61F", flexShrink: 0 }} />
                 <a
-                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Coffeehouse Lab! Saya ingin bertanya seputar produk & reservasi meja 😊")}`}
+                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hello Coffeehouse Lab! I would like to inquire about coffee beans & table reservations 😊")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm transition-colors hover:text-white"
@@ -196,11 +196,11 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-6">
             <Link href="/terms" className="text-xs transition-colors hover:text-white" style={{ color: "rgba(255,255,255,0.5)" }}>
-              Syarat & Ketentuan
+              Terms of Service
             </Link>
             <span style={{ color: "rgba(255,255,255,0.2)" }}>|</span>
             <Link href="/privacy" className="text-xs transition-colors hover:text-white" style={{ color: "rgba(255,255,255,0.5)" }}>
-              Kebijakan Privasi
+              Privacy Policy
             </Link>
           </div>
         </div>
