@@ -29,7 +29,15 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/branches`,
     type: "website",
     locale: "en_US",
-    images: [{ url: "/hero-section/Meta%20Data.png", width: 1200, height: 630, alt: "Coffeehouse Lab Sanctuaries & Roasteries" }],
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Coffeehouse Lab Sanctuaries & Roasteries",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -37,7 +45,7 @@ export const metadata: Metadata = {
     description: PAGE_DESCRIPTION,
     creator: "@coffeehouselab",
     site: "@coffeehouselab",
-    images: ["/hero-section/Meta%20Data.png"],
+    images: [`${SITE_URL}/og-image.png`],
   },
 };
 

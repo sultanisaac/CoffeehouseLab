@@ -14,14 +14,15 @@ export const metadata: Metadata = {
     "Coffeehouse Lab Cikini",
     "F&B Hospitality Jobs Jakarta",
   ],
-  alternates: { canonical: "https://coffeehouselab.com/career" },
+  alternates: { canonical: "https://coffeehouselab.vercel.app/career" },
   openGraph: {
     title: "Careers & Craft | Coffeehouse Lab",
     description: "Grow your craft alongside dedicated roasters, Q-graders, and hospitality artisans in Central Jakarta.",
-    url: "https://coffeehouselab.com/career",
+    url: "https://coffeehouselab.vercel.app/career",
     type: "website",
-    locale: "en_ID",
-    images: [{ url: "/Karir/career section.jpg", width: 1200, height: 630, alt: "Careers at Coffeehouse Lab" }],
+    locale: "en_US",
+    alternateLocale: ["id_ID"],
+    images: [{ url: "https://coffeehouselab.vercel.app/og-image.png", width: 1200, height: 630, alt: "Careers at Coffeehouse Lab", type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     description: "Join the Coffeehouse Lab collective in Cikini, Central Jakarta.",
     creator: "@coffeehouselab",
     site: "@coffeehouselab",
-    images: ["/Karir/career section.jpg"],
+    images: ["https://coffeehouselab.vercel.app/og-image.png"],
   },
 };
 

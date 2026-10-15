@@ -13,6 +13,13 @@ export const metadata: Metadata = {
       "Our commitment to protecting your personal information at Coffeehouse Lab Specialty Coffee Roasters & Artisanal Cafe Sanctuary.",
     url: "https://coffeehouselab.vercel.app/privacy",
     type: "website",
+    images: [{ url: "https://coffeehouselab.vercel.app/og-image.png", width: 1200, height: 630, alt: "Privacy Policy | Coffeehouse Lab", type: "image/png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Coffeehouse Lab",
+    description: "Our commitment to protecting your personal information at Coffeehouse Lab.",
+    images: ["https://coffeehouselab.vercel.app/og-image.png"],
   },
   robots: { index: true, follow: true },
 };

@@ -27,14 +27,15 @@ export const metadata: Metadata = {
     "Coffee Sanctuary Cikini",
     "Pour Over Bar Jakarta",
   ],
-  alternates: { canonical: "https://coffeehouselab.com/about" },
+  alternates: { canonical: "https://coffeehouselab.vercel.app/about" },
   openGraph: {
     title: "Our Story & Sanctuary | Coffeehouse Lab",
     description: "Where Roasting Science Meets Botanical Sanctuary in Cikini, Central Jakarta.",
-    url: "https://coffeehouselab.com/about",
+    url: "https://coffeehouselab.vercel.app/about",
     type: "website",
-    locale: "en_ID",
-    images: [{ url: "/tentang kami/About Us.jpg", width: 1200, height: 1600, alt: "Coffeehouse Lab Roastery & Sanctuary" }],
+    locale: "en_US",
+    alternateLocale: ["id_ID"],
+    images: [{ url: "https://coffeehouselab.vercel.app/og-image.png", width: 1200, height: 630, alt: "Coffeehouse Lab Roastery & Sanctuary" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     description: "Bridging Indonesian single origin terroir with empirical roasting science.",
     creator: "@coffeehouselab",
     site: "@coffeehouselab",
-    images: ["/tentang kami/About Us.jpg"],
+    images: ["https://coffeehouselab.vercel.app/og-image.png"],
   },
 };
 
