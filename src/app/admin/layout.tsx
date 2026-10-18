@@ -54,7 +54,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               Coffeehouse<span className="text-[#007042]">Lab</span>
             </h1>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] font-700 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20">
+              Prototype
+            </span>
             <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Toggle Navigation">
               {isMobileMenuOpen ? <X size={24} className="text-[#1E3932]" /> : <Menu size={24} className="text-[#1E3932]" />}
             </button>
@@ -72,7 +75,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <h1 className="text-lg font-800 text-[#1E3932] tracking-tight leading-tight">
                   Coffeehouse<span className="text-[#007042]">Lab</span>
                 </h1>
-                <p className="text-[10px] font-700 text-gray-400 uppercase tracking-wider">Concierge Admin</p>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <p className="text-[10px] font-700 text-gray-400 uppercase tracking-wider">Concierge Admin</p>
+                  <span className="text-[9px] font-700 px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded">DEMO</span>
+                </div>
               </div>
             </Link>
             <button 
@@ -176,7 +182,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <h2 className="font-700 text-[#1E3932] text-lg">
               {NAV_LINKS.find((l) => l.href === pathname)?.name || "Dashboard"}
             </h2>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-700 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                Prototype Sandbox
+              </span>
               <span className="text-xs font-600 px-3 py-1 rounded-full bg-[#007042]/10 text-[#007042]">
                 Concierge Live
               </span>
