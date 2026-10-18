@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CheckCircle, ArrowLeft, Download } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Pesanan Berhasil!",
+  title: "Order Successful!",
 };
 
 export default function SuccessPage({
@@ -28,7 +28,7 @@ export default function SuccessPage({
         </div>
 
         <h1 className="text-3xl font-700 mb-2" style={{ color: "#362321" }}>
-          Pesanan Kamu Berhasil! 🎉
+          Order Successful! 🎉
         </h1>
         <p className="text-sm mb-6" style={{ color: "#5a3b38" }}>
           Order ID: <strong style={{ color: "#A60A0C" }}>{orderId}</strong>
@@ -39,7 +39,7 @@ export default function SuccessPage({
           style={{ background: "#FFFFFA", border: "1px solid rgba(200,163,110,0.2)" }}
         >
           <p className="text-sm leading-relaxed" style={{ color: "#5a3b38" }}>
-            📱 Kami akan menghubungi kamu via <strong>WhatsApp</strong> dalam beberapa menit untuk konfirmasi pesanan dan info pengiriman.
+            📱 We will contact you via <strong>WhatsApp</strong> shortly to confirm your order details and pickup readiness.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export default function SuccessPage({
             style={{ background: "#FFFFFF", color: "#A60A0C", border: "1px solid rgba(166,10,12,0.2)" }}
           >
             <ArrowLeft size={18} className="mr-2" />
-            Kembali ke Beranda
+            Back to Home
           </Link>
         </div>
       </div>
