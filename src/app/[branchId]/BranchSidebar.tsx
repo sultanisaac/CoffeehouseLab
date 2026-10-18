@@ -33,7 +33,10 @@ export default function BranchSidebar({ children }: { children: React.ReactNode 
             </div>
             <div>
               <h1 className="font-800 text-sm text-[#1E3932] leading-tight">{branch.name}</h1>
-              <p className="text-[10px] text-gray-400 font-600 uppercase tracking-wider">Sanctuary POS</p>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <p className="text-[10px] text-gray-400 font-600 uppercase tracking-wider">Sanctuary POS</p>
+                <span className="text-[9px] font-700 px-1.5 py-0.2 bg-amber-100 text-amber-800 rounded">DEMO</span>
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -69,6 +72,7 @@ export default function BranchSidebar({ children }: { children: React.ReactNode 
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="w-2 h-2 rounded-full" style={{ background: primaryColor }} />
                   <span className="text-[10px] font-700 text-gray-400 uppercase tracking-wider">Sanctuary POS</span>
+                  <span className="text-[9px] font-700 px-1.5 py-0.2 bg-amber-100 text-amber-800 rounded">DEMO</span>
                 </div>
               </div>
             </div>

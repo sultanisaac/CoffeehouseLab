@@ -20,11 +20,27 @@ const navLinks = [
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [showNotice, setShowNotice] = useState(true);
   const pathname = usePathname();
   const { totalItems, openCart } = useCart();
 
   // Transparent on hero pages, solid otherwise
   const isTransparentPage = pathname === "/";
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("dismissed_prototype_notice") === "true") {
+        setShowNotice(false);
+      }
+    } catch {}
+  }, []);
+
+  const handleDismiss = () => {
+    setShowNotice(false);
+    try {
+      sessionStorage.setItem("dismissed_prototype_notice", "true");
+    } catch {}
+  };
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 60);
@@ -57,6 +73,28 @@ export default function Navbar() {
             : "none",
         }}
       >
+        {/* Prototype Announcement Banner */}
+        {showNotice && (
+          <div className="bg-[#1E3932] text-white text-[11px] sm:text-xs py-1.5 px-4 border-b border-[#D2A049]/30 flex items-center justify-between shadow-sm">
+            <div className="flex-1 flex items-center justify-center gap-2 text-center flex-wrap">
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#D2A049] text-[#1E3932] uppercase tracking-wider">
+                🧪 Prototype Demo
+              </span>
+              <span className="opacity-90 font-medium text-amber-100">
+                This website is an interactive prototype for showcase purposes. Orders and payments are simulated.
+              </span>
+            </div>
+            <button
+              onClick={handleDismiss}
+              className="p-1 hover:bg-white/10 rounded-full text-white/70 hover:text-white transition-colors shrink-0 ml-2"
+              title="Dismiss notice"
+              aria-label="Dismiss notice"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
+
         {/* Top 10px Siren Green Accent Bar */}
         <div className="top-accent-bar" />
 

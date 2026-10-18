@@ -186,9 +186,20 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Prototype Disclaimer Banner */}
+        <div 
+          className="mt-12 p-4 rounded-2xl text-xs leading-relaxed flex items-start gap-3 backdrop-blur-sm"
+          style={{ background: "rgba(255, 255, 255, 0.05)", border: "1px solid rgba(210, 160, 73, 0.25)" }}
+        >
+          <span className="text-base leading-none shrink-0 mt-0.5">🧪</span>
+          <p style={{ color: "rgba(255, 255, 255, 0.72)" }}>
+            <strong className="text-[#D2A049] font-bold">Prototype Notice:</strong> This website is an interactive concept prototype developed for demonstration and portfolio purposes. Online ordering, checkout flows, and payment systems are simulated and do not process actual monetary transactions or fulfill physical deliveries.
+          </p>
+        </div>
+
         {/* Bottom Bar */}
         <div
-          className="flex flex-col md:flex-row items-center justify-between gap-3 mt-14 pt-8"
+          className="flex flex-col md:flex-row items-center justify-between gap-3 mt-10 pt-8"
           style={{ borderTop: "1px solid rgba(255,255,255,0.12)" }}
         >
           <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
