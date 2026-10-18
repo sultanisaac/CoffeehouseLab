@@ -48,29 +48,29 @@ export default function CheckoutPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (items.length === 0) {
-      toast.error("Keranjang kamu kosong!");
+      toast.error("Your cart is empty!");
       return;
     }
 
     if (!selectedBranch) {
-      toast.error("Pilih cabang pengiriman/pengambilan.");
+      toast.error("Please select a pickup branch.");
       return;
     }
 
     if (!form.name.trim()) {
-      toast.error("Nama lengkap harus diisi.");
+      toast.error("Full name is required.");
       return;
     }
 
     const phoneStr = form.whatsapp.trim();
     if (!phoneStr) {
-      toast.error("Nomor WhatsApp harus diisi.");
+      toast.error("WhatsApp number is required.");
       return;
     }
 
     const digits = phoneStr.replace(/\D/g, "");
     if (digits.length < 9 || digits.length > 15) {
-      toast.error("Nomor WhatsApp tidak valid. Masukkan nomor yang benar.");
+      toast.error("Invalid WhatsApp number. Please enter a valid phone number.");
       return;
     }
 
@@ -117,7 +117,7 @@ export default function CheckoutPage() {
       }
     } catch (error: any) {
       console.error("Checkout error:", error);
-      toast.error(error.message || "Gagal memproses pesanan. Coba lagi.");
+      toast.error(error.message || "Failed to process order. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -128,9 +128,9 @@ export default function CheckoutPage() {
       <div className="pt-[72px] min-h-screen flex items-center justify-center" style={{ background: "#F5F7FB" }}>
         <div className="text-center">
           <div className="text-6xl mb-4">🛒</div>
-          <h2 className="text-xl font-700 mb-2" style={{ color: "#362321" }}>Keranjang Kosong</h2>
-          <p className="text-sm mb-6" style={{ color: "#5a3b38" }}>Tambahkan produk dulu sebelum checkout.</p>
-          <a href="/book" className="btn-primary px-8 py-3">Lihat Menu</a>
+          <h2 className="text-xl font-700 mb-2" style={{ color: "#362321" }}>Your Cart is Empty</h2>
+          <p className="text-sm mb-6" style={{ color: "#5a3b38" }}>Add items to your cart before proceeding to checkout.</p>
+          <a href="/book" className="btn-primary px-8 py-3">View Menu</a>
         </div>
       </div>
     );
@@ -146,27 +146,27 @@ export default function CheckoutPage() {
           <div className="flex flex-col gap-6">
             {/* Customer Info */}
             <div className="rounded-2xl p-6" style={{ background: "#FFFFFA", border: "1px solid rgba(200,163,110,0.15)" }}>
-              <h2 className="font-700 text-lg mb-5" style={{ color: "#362321" }}>Detail Pemesan</h2>
+              <h2 className="font-700 text-lg mb-5" style={{ color: "#362321" }}>Customer Details</h2>
               <div className="flex flex-col gap-4">
                 <div>
-                  <label className="form-label" htmlFor="checkout-name">Nama Lengkap *</label>
-                  <input id="checkout-name" type="text" required className="form-input" placeholder="Nama kamu" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                  <label className="form-label" htmlFor="checkout-name">Full Name *</label>
+                  <input id="checkout-name" type="text" required className="form-input" placeholder="Your full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                 </div>
                 <div>
-                  <label className="form-label" htmlFor="checkout-wa">Nomor WhatsApp *</label>
-                  <input id="checkout-wa" type="tel" required className="form-input" placeholder="08123456789" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} />
+                  <label className="form-label" htmlFor="checkout-wa">WhatsApp Number *</label>
+                  <input id="checkout-wa" type="tel" required className="form-input" placeholder="e.g. 08123456789" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} />
                 </div>
               </div>
             </div>
 
             {/* Pick Up Method */}
             <div className="rounded-2xl p-6" style={{ background: "#FFFFFA", border: "1px solid rgba(200,163,110,0.15)" }}>
-              <h2 className="font-700 text-lg mb-5" style={{ color: "#362321" }}>Metode Pengiriman</h2>
+              <h2 className="font-700 text-lg mb-5" style={{ color: "#362321" }}>Fulfillment & Location</h2>
 
               {branches.length > 0 && (
                 <div>
                   <label className="form-label" htmlFor="checkout-branch">
-                    Pilih Cabang Pengambilan *
+                    Select Pickup Branch *
                   </label>
                   <select id="checkout-branch" required className="form-input" value={selectedBranch} onChange={(e) => setSelectedBranch(e.target.value)}>
                     {branches.map(b => (
@@ -176,8 +176,8 @@ export default function CheckoutPage() {
                 </div>
               )}
               <div className="mt-4">
-                <label className="form-label" htmlFor="checkout-notes">Catatan Pesanan (opsional)</label>
-                <input id="checkout-notes" type="text" className="form-input" placeholder="misal: tanpa bawang, tolong bungkus rapi, dll." value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
+                <label className="form-label" htmlFor="checkout-notes">Order Notes (optional)</label>
+                <input id="checkout-notes" type="text" className="form-input" placeholder="e.g. less sweet, oat milk preference, pack securely, etc." value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
               </div>
             </div>
 
@@ -187,11 +187,11 @@ export default function CheckoutPage() {
           <div className="flex flex-col gap-6">
             {/* Payment Method */}
             <div className="rounded-2xl p-6" style={{ background: "#FFFFFA", border: "1px solid rgba(200,163,110,0.15)" }}>
-              <h2 className="font-700 text-lg mb-5" style={{ color: "#362321" }}>Metode Pembayaran</h2>
+              <h2 className="font-700 text-lg mb-5" style={{ color: "#362321" }}>Payment Method</h2>
               <div className="grid grid-cols-2 gap-3">
                 {([
-                  { id: "QRIS", label: "Bayar Online", sub: "Segera Hadir", disabled: true },
-                  { id: "PAY_LATER", label: "Bayar di Kasir", sub: "Tunai / QR Toko", disabled: false },
+                  { id: "QRIS", label: "Pay Online", sub: "Coming Soon", disabled: true },
+                  { id: "PAY_LATER", label: "Pay at Cashier", sub: "Cash / In-Store QR", disabled: false },
                 ] as const).map((opt) => (
                   <button
                     key={opt.id}
@@ -214,7 +214,7 @@ export default function CheckoutPage() {
 
             <div className="rounded-2xl p-6 sticky top-24" style={{ background: "#FFFFFA", border: "1px solid rgba(200,163,110,0.15)" }}>
               <h2 className="font-700 text-lg mb-5 flex items-center gap-2" style={{ color: "#362321" }}>
-                <ShoppingBag size={18} style={{ color: "#A60A0C" }} /> Ringkasan Pesanan
+                <ShoppingBag size={18} style={{ color: "#A60A0C" }} /> Order Summary
               </h2>
               <div className="flex flex-col gap-3 mb-5">
                 {items.map((item) => (
@@ -242,10 +242,10 @@ export default function CheckoutPage() {
                 disabled={loading}
                 className="btn-primary w-full py-4 text-base justify-center mt-2"
               >
-                {loading ? "Memproses..." : "📥 Pesan & Bayar di Kasir"}
+                {loading ? "Processing..." : "📥 Place Order & Pay at Cashier"}
               </button>
               <p className="text-xs text-center mt-3" style={{ color: "#5a3b38" }}>
-                Bayar langsung saat pesanan diambil di toko
+                Pay directly when collecting your order at the store
               </p>
             </div>
           </div>
